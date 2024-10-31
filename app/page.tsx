@@ -22,6 +22,7 @@ export default function Home() {
           </li>
           <li>Save and see your changes instantly.</li>
           <li>Just testing</li>
+          <li>PR testing</li>
         </ol>
 
         <div className="flex gap-4 items-center flex-col sm:flex-row">
