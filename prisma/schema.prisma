@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        String   @id @default(dbgenerated("uuid_generate_v4()"))
+  clerkId   String   @unique
+  email     String   @unique
+  firstName String?
+  lastName  String?
+  password  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tables Table[]
+
+  @@map("users")
+}
+
+model Table {
+  id     String @id @default(dbgenerated("uuid_generate_v4()"))
+  name   String
+  type   String
+  season String
+  parent String
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
+
+  participants Participant[]
+  stats        Stats[]
+}
+
+model Participant {
+  id   String @id @default(dbgenerated("uuid_generate_v4()"))
+  name String
+
+  tableId String
+  table   Table  @relation(fields: [tableId], references: [id])
+}
+
+model Stats {
+  id    String @id @default(dbgenerated("uuid_generate_v4()"))
+  stats Json
+
+  tableId String
+  table   Table  @relation(fields: [tableId], references: [id])
+}
