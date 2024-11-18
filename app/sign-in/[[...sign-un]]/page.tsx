@@ -1,9 +1,17 @@
 import { SignIn } from "@clerk/nextjs";
+import { Box } from "@mui/material";
 
 export default function SignInPage() {
   return (
-    <div className="flex items-center justify-center h-full">
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100%",
+      }}
+    >
       <SignIn signUpUrl="/sign-up" />
-    </div>
+    </Box>
   );
 }
