@@ -1,10 +1,15 @@
 import logo from "@/app/favicon.ico";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { getUserByClerkID } from "@/utils/auth";
+import { SignedOut } from "@clerk/nextjs";
 import { AppBar, Toolbar, Typography } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
+import { CustomUserButton } from "../CustomUserButton/CustomUserButton.client";
 
-export const Header = () => {
+export const Header = async () => {
+  const user = await getUserByClerkID();
+  console.log("user", user);
+
   return (
     <AppBar component="nav" position="static">
       <Toolbar
@@ -19,9 +24,9 @@ export const Header = () => {
         <Link href="/">
           <Image src={logo} alt="stats manager" width={24} height={24} />
         </Link>
-        <SignedIn>
-          <UserButton />
-        </SignedIn>
+
+        <CustomUserButton user={user} />
+
         <SignedOut>
           <Link href="/sign-in">
             <Typography>Sign in</Typography>
