@@ -8,7 +8,6 @@ import { CustomUserButton } from "../CustomUserButton/CustomUserButton.client";
 
 export const Header = async () => {
   const user = await getUserByClerkID();
-  console.log("user", user);
 
   return (
     <AppBar component="nav" position="static">

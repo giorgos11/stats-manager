@@ -1,5 +1,6 @@
 import { prisma } from "@/utils/db";
 import { currentUser } from "@clerk/nextjs/server";
+import { Box, CircularProgress } from "@mui/material";
 import { redirect } from "next/navigation";
 
 const createNewUser = async () => {
@@ -21,13 +22,24 @@ const createNewUser = async () => {
       },
     });
   }
-
   redirect("/");
 };
 
 const NewUser = async () => {
   await createNewUser();
-  return <div>...loading</div>;
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        height: "100%",
+      }}
+    >
+      <CircularProgress />
+    </Box>
+  );
 };
 
 export default NewUser;

@@ -6,7 +6,7 @@ export const getUserByClerkID = async () => {
 
   if (!userId) return null;
 
-  const user = await prisma.user.findUniqueOrThrow({
+  const user = await prisma.user.findUnique({
     where: {
       clerkId: userId ?? "",
     },
