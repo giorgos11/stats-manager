@@ -11,8 +11,8 @@ export const metadata = {
 };
 
 import theme from "@/theme/theme.constants.client";
-import { Header } from "./components/Header/Header.component";
-import { SnackbarProvider } from "./components/Snackbars/SnackbarProvider.context.client";
+import { Header } from "../components/Header/Header.component";
+import { SnackbarProvider } from "../components/Snackbars/SnackbarProvider.context.client";
 
 export default function RootLayout({
   children,
