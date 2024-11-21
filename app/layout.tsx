@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata = {
   title: "Stats Manager",
   description:
-    "Game stats, leagues, standings and every other stat you can think of all in once place!",
+    "Game stats, leagues, standings and every other stat you want to store, all of them in once place!",
 };
 
 import theme from "@/theme/theme.constants.client";
