@@ -9,22 +9,24 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(dbgenerated("uuid_generate_v4()"))
+  id        String   @id @default(dbgenerated("gen_random_uuid()"))
   clerkId   String   @unique
   email     String   @unique
+  url       String   @unique @default(uuid())
   firstName String?
   lastName  String?
   password  String?
+  plan      String   @default("free")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  tables Table[]
+  tables Tables[]
 
   @@map("users")
 }
 
-model Table {
-  id     String @id @default(dbgenerated("uuid_generate_v4()"))
+model Tables {
+  id     String @id @default(dbgenerated("gen_random_uuid()"))
   name   String
   type   String
   season String
@@ -38,17 +40,17 @@ model Table {
 }
 
 model Participant {
-  id   String @id @default(dbgenerated("uuid_generate_v4()"))
+  id   String @id @default(dbgenerated("gen_random_uuid()"))
   name String
 
   tableId String
-  table   Table  @relation(fields: [tableId], references: [id])
+  table   Tables  @relation(fields: [tableId], references: [id])
 }
 
 model Stats {
-  id    String @id @default(dbgenerated("uuid_generate_v4()"))
+  id    String @id @default(dbgenerated("gen_random_uuid()"))
   stats Json
 
   tableId String
-  table   Table  @relation(fields: [tableId], references: [id])
+  table   Tables  @relation(fields: [tableId], references: [id])
 }
