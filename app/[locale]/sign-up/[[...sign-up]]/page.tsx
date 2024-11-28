@@ -11,7 +11,7 @@ export default function SignUpPage() {
         height: "100%",
       }}
     >
-      <SignUp path="/sign-up" routing="path" signInUrl="/sign-in" />
+      <SignUp signInUrl="/sign-in" />
     </Box>
   );
 }
