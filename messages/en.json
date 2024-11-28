@@ -1,5 +1,26 @@
 {
-  "homepage": "Homepage test",
+  "siteName": "Stats Manager",
+  "supportedTables": {
+    "football": "Football",
+    "basketball": "Basketball",
+    "volley": "Volley",
+    "tennis": "Tennis",
+    "custom": "Custom"
+  },
+  "tablesInfo": {
+    "infoTexts": {
+      "fixedTables": {
+        "label": "Fixed tables",
+        "card": "<important>Fixed Tables</important>: Create tables for popular sports/ games. These tables have fixed columns, and the data updates automatically based on fixtures you manage."
+      },
+      "customTables": {
+        "label": "Custom tables/ Player stats",
+        "card": "<important>Custom Tables/ Player stats</important>: Design your own table by selecting the columns you need. Update the data manually to suit your unique requirements—no fixtures required!"
+      }
+    },
+    "createNew": "Create new table now!",
+    "createCustom": "Keep any stat you want!"
+  },
   "meta": {
     "title": "Stats Manager - Track Game Stats & Standings",
     "description": "Manage leagues, standings, and game stats in one place. Your all-in-one tool for tracking and storing stats effortlessly."
