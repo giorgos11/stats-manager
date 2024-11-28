@@ -16,7 +16,7 @@ import { Locale } from "@/types/locale";
 import { Header } from "./components/Header/Header.component";
 import { SnackbarProvider } from "./components/Snackbars/SnackbarProvider.context.client";
 
-const localeMap = {
+const clerkLocaleMap = {
   en: enUS,
   el: elGR,
 };
@@ -55,7 +55,7 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <ClerkProvider localization={localeMap[locale]}>
+    <ClerkProvider localization={clerkLocaleMap[locale]}>
       <html lang={locale}>
         <body>
           <NextIntlClientProvider messages={messages}>
