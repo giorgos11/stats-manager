@@ -1,0 +1,14 @@
+{
+  "homepage": "Homepage test",
+  "meta": {
+    "title": "Stats Manager - Track Game Stats & Standings",
+    "description": "Manage leagues, standings, and game stats in one place. Your all-in-one tool for tracking and storing stats effortlessly."
+  },
+  "header": {
+    "signIn": "Sign in",
+    "userButton": {
+      "profile": "Profile",
+      "signOut": "Sign out"
+    }
+  }
+}

@@ -1,13 +1,16 @@
 import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
-import { SignedOut } from "@clerk/nextjs";
-import { AppBar, Toolbar, Typography } from "@mui/material";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { AppBar, Box, Toolbar, Typography } from "@mui/material";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
 import { CustomUserButton } from "../CustomUserButton/CustomUserButton.client";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher.client";
 
 export const Header = async () => {
   const user = await getUserByClerkID();
+  const t = await getTranslations();
 
   return (
     <AppBar component="nav" position="static">
@@ -24,13 +27,23 @@ export const Header = async () => {
           <Image src={logo} alt="stats manager" width={24} height={24} />
         </Link>
 
-        <CustomUserButton user={user} />
-
-        <SignedOut>
-          <Link href="/sign-in">
-            <Typography>Sign in</Typography>
-          </Link>
-        </SignedOut>
+        <Box
+          sx={{
+            display: "flex",
+            gap: "8px",
+            alignItems: "center",
+          }}
+        >
+          <LanguageSwitcher />
+          <SignedIn>
+            <CustomUserButton user={user} />
+          </SignedIn>
+          <SignedOut>
+            <Link href="/sign-in">
+              <Typography>{t("header.signIn")}</Typography>
+            </Link>
+          </SignedOut>
+        </Box>
       </Toolbar>
     </AppBar>
   );
