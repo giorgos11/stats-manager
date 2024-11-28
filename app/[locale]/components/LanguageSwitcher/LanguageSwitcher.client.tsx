@@ -36,9 +36,9 @@ const LanguageSwitcher = () => {
         display: "flex",
         gap: "4px",
         alignItems: "center",
+        minWidth: "84px",
       }}
     >
-      <LanguageIcon sx={{ width: "16px", height: "16px" }} />
       <FormControl size="small">
         <Select
           sx={{ fontSize: "14px" }}
@@ -52,6 +52,7 @@ const LanguageSwitcher = () => {
           ))}
         </Select>
       </FormControl>
+      <LanguageIcon sx={{ width: "16px", height: "16px" }} />
     </Box>
   );
 };

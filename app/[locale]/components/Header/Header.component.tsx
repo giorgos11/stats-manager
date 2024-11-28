@@ -34,7 +34,6 @@ export const Header = async () => {
             alignItems: "center",
           }}
         >
-          <LanguageSwitcher />
           <SignedIn>
             <CustomUserButton user={user} />
           </SignedIn>
@@ -43,6 +42,7 @@ export const Header = async () => {
               <Typography>{t("header.signIn")}</Typography>
             </Link>
           </SignedOut>
+          <LanguageSwitcher />
         </Box>
       </Toolbar>
     </AppBar>
