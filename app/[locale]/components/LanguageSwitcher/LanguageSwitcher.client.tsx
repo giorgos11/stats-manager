@@ -36,12 +36,11 @@ const LanguageSwitcher = () => {
         display: "flex",
         gap: "4px",
         alignItems: "center",
-        minWidth: "84px",
       }}
     >
       <FormControl size="small">
         <Select
-          sx={{ fontSize: "14px" }}
+          sx={{ fontSize: "14px", width: "64px" }}
           value={locale || "en"}
           onChange={handleChange}
         >
