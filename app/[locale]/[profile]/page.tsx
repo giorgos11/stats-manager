@@ -27,6 +27,8 @@ export default async function Profile({ params }: IProfile) {
     >
       {!tables?.length && <CreateNewOption />}
       {!!tables?.length && tables.map((table) => <>{table.name}</>)}
+
+      {isAdmin && <>admin options</>}
     </Box>
   );
 }
