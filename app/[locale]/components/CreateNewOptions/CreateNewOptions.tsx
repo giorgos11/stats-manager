@@ -1,5 +1,6 @@
 import { Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
+import { Fragment } from "react";
 import { CreateNewCard } from "../CreateNewCard/CreateNewCard";
 import { prefixedOptions } from "./CreateNewOptions.constants";
 
@@ -13,7 +14,9 @@ export const CreateNewOption = async () => {
       </Typography>
 
       {prefixedOptions.map((prefixedOption) => (
-        <CreateNewCard tableType={prefixedOption} />
+        <Fragment key={prefixedOption}>
+          <CreateNewCard tableType={prefixedOption} />
+        </Fragment>
       ))}
 
       <Typography fontSize="20px" marginTop="16px">

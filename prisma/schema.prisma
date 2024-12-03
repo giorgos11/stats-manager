@@ -26,11 +26,11 @@ model User {
 }
 
 model Tables {
-  id     String @id @default(dbgenerated("gen_random_uuid()"))
-  name   String
-  type   String
-  season String
-  parent String
+  id          String  @id @default(dbgenerated("gen_random_uuid()"))
+  name        String
+  type        String
+  season      String
+  groupedWith String?
 
   userId String?
   user   User?   @relation(fields: [userId], references: [id])
@@ -44,7 +44,7 @@ model Participant {
   name String
 
   tableId String
-  table   Tables  @relation(fields: [tableId], references: [id])
+  table   Tables @relation(fields: [tableId], references: [id])
 }
 
 model Stats {
@@ -52,5 +52,5 @@ model Stats {
   stats Json
 
   tableId String
-  table   Tables  @relation(fields: [tableId], references: [id])
+  table   Tables @relation(fields: [tableId], references: [id])
 }

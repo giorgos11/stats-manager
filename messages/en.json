@@ -31,5 +31,24 @@
       "profile": "Profile",
       "signOut": "Sign out"
     }
-  }
+  },
+  "create": {
+    "football": "Create new football league!",
+    "basketball": "Create new basketball league!",
+    "volley": "Create new volley league!",
+    "tennis": "Create new tennis league!",
+    "custom": "Create new custom table!",
+    "meta": {
+      "descriptions": {
+        "football": "Easily create and manage a custom football table to keep track of team standings and match results. Perfect for football enthusiasts and organizers."
+      }
+    },
+    "new": {
+      "type": "Type",
+      "name": "League Name",
+      "season": "Season",
+      "groupTable": "Group with table"
+    }
+  },
+  "submit": "Submit"
 }

@@ -11,16 +11,16 @@ export async function generateStaticParams() {
 }
 
 interface IProfile {
-  params: Promise<{ profile: string }>;
+  params: Promise<{ profileUrl: string }>;
 }
 
 export default async function Profile({ params }: IProfile) {
-  const { profile } = await params;
+  const { profileUrl } = await params;
 
   const user = await getUserByClerkID();
-  const tables = await getProfileTables({ profile });
+  const tables = await getProfileTables({ profileUrl });
 
-  const isAdmin = user?.url === profile;
+  const isAdmin = user?.url === profileUrl;
 
   return (
     <Box
