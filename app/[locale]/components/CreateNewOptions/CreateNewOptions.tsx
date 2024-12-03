@@ -1,6 +1,7 @@
 import { Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { CreateNewCard } from "../CreateNewCard/CreateNewCard";
+import { prefixedOptions } from "./CreateNewOptions.constants";
 
 export const CreateNewOption = async () => {
   const t = await getTranslations();
@@ -11,10 +12,9 @@ export const CreateNewOption = async () => {
         {t("tablesInfo.infoTexts.fixedTables.label")}
       </Typography>
 
-      <CreateNewCard tableType="football" />
-      <CreateNewCard tableType="basketball" />
-      <CreateNewCard tableType="volley" />
-      <CreateNewCard tableType="tennis" />
+      {prefixedOptions.map((prefixedOption) => (
+        <CreateNewCard tableType={prefixedOption} />
+      ))}
 
       <Typography fontSize="20px" marginTop="16px">
         {t("tablesInfo.infoTexts.customTables.label")}
