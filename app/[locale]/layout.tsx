@@ -27,6 +27,10 @@ export async function generateMetadata({}) {
   return {
     title: t("meta.title"),
     description: t("meta.description"),
+    openGraph: {
+      title: t("meta.title"),
+      description: t("meta.description"),
+    },
   };
 }
 
