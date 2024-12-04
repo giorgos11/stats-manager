@@ -30,6 +30,10 @@ export async function createTable(formData: FormData) {
   }
 
   const user = await getUserByClerkID();
+  if (!user) {
+    throw new Error("Invalid user");
+  }
+
   const tables = await getUserTables();
 
   const isDuplicate = tables.some(
@@ -43,10 +47,6 @@ export async function createTable(formData: FormData) {
     throw new Error("errorMessages.duplicateTable");
   }
 
-  if (!user) {
-    throw new Error("Invalid user");
-  }
-
   const data: TablesWithoutId = {
     name,
     season,
@@ -54,11 +54,6 @@ export async function createTable(formData: FormData) {
     userId: user.id,
     groupedWith,
   };
-
-  if (typeof groupedWith === "string" && groupedWith.trim() !== "") {
-    data.groupedWith = groupedWith;
-  }
-
   try {
     await prisma.tables.create({ data });
     await revalidateProfileTables({ profileUrl: user.url });
@@ -67,6 +62,8 @@ export async function createTable(formData: FormData) {
     redirect(`/${user.url}`);
   } catch (error) {
     console.error("Error creating table:", error);
-    throw new Error("Failed to create the table. Please try again.");
+    throw new Error("Failed to create the table. Please try again.", {
+      cause: error,
+    });
   }
 }
