@@ -47,8 +47,11 @@
       "type": "Type",
       "name": "League Name",
       "season": "Season",
-      "groupTable": "Group with table"
+      "groupTable": "Group with table",
+      "groupTableInfo": "Grouping tables can be particularly helpful when organizing related data, such as player stats alongside a specific league table. This approach ensures easier comparison and enhances readability."
     }
   },
-  "submit": "Submit"
+  "submit": "Submit",
+  "somethingWentWrong": "Something went wrong!",
+  "tryAgain": "Try again"
 }

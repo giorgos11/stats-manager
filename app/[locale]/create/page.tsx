@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { CreateNewOption } from "../components/CreateNewOptions/CreateNewOptions";
+import { CreateNewOption } from "../components/CreateNewOptions/CreateNewOptions.component";
 
 export default async function CreateOptions() {
   return (

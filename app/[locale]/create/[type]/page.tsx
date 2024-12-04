@@ -1,17 +1,8 @@
-import { createTable } from "@/app/actions/create";
-import { TTableTape, supportedTypes } from "@/types/tableType";
-import { getUserTables } from "@/utils/tables";
-import {
-  Box,
-  FormControl,
-  MenuItem,
-  Select,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { supportedTypes } from "@/constants/tableTapes";
+import { TTableTape } from "@/types/tableType";
+import { Box, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
-import Form from "next/form";
-import { SearchButton } from "../../components/SubmitButton/SubmitButton.client";
+import { CreateNewForm } from "../../components/CreateNewForm/CreateNewForm.component";
 
 export async function generateStaticParams() {
   return supportedTypes.map((type) => ({ type }));
@@ -36,11 +27,8 @@ interface ICreateTable {
 }
 
 export default async function CreateTable({ params }: ICreateTable) {
-  const { type } = await params,
-    t = await getTranslations(),
-    tables = await getUserTables();
-
-  //TODO: Move code to "components" for eslint
+  const { type } = await params;
+  const t = await getTranslations();
 
   return (
     <Box
@@ -55,58 +43,7 @@ export default async function CreateTable({ params }: ICreateTable) {
         {t(`create.${type}`)}
       </Typography>
 
-      <Form action={createTable}>
-        <FormControl
-          size="small"
-          sx={{
-            marginY: "20px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
-          }}
-        >
-          <TextField
-            label={t("create.new.type")}
-            name="type"
-            required
-            slotProps={{
-              htmlInput: { readOnly: true },
-            }}
-            value={t(`supportedTables.${type}`).toLocaleLowerCase()}
-            variant="outlined"
-          />
-
-          <TextField
-            label={t("create.new.name")}
-            name="leagueName"
-            required
-            variant="outlined"
-          />
-
-          <TextField
-            label={t("create.new.season")}
-            name="season"
-            required
-            variant="outlined"
-          />
-
-          {Boolean(tables.length) && (
-            <Select name="groupedWith">
-              {tables.map((table) => (
-                <MenuItem
-                  key={table.id}
-                  sx={{ fontSize: "14px" }}
-                  value={table.id}
-                >
-                  {`${table.name}-${table.season}`}
-                </MenuItem>
-              ))}
-            </Select>
-          )}
-
-          <SearchButton />
-        </FormControl>
-      </Form>
+      <CreateNewForm type={type} />
     </Box>
   );
 }

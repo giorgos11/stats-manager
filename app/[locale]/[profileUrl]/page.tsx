@@ -3,7 +3,7 @@ import { getProfileTables } from "@/utils/tables";
 
 import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
-import { CreateNewOption } from "../components/CreateNewOptions/CreateNewOptions";
+import { CreateNewOptions } from "../components/CreateNewOptions/CreateNewOptions.component";
 
 export async function generateStaticParams() {
   const users = await getUsers();
@@ -31,7 +31,7 @@ export default async function Profile({ params }: IProfile) {
         alignItems: "center",
       }}
     >
-      {!tables?.length && <CreateNewOption />}
+      {!tables?.length && <CreateNewOptions />}
       {!!tables?.length && tables.map((table) => <>{table.name}</>)}
 
       {isAdmin && <>admin options</>}

@@ -1,45 +1,57 @@
 "use server";
 
-import { supportedTypes, TTableTape } from "@/types/tableType";
+import { supportedTypes } from "@/constants/tableTapes";
+import { TTableTape } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import {
   revalidateProfileTables,
   revalidateUserTablesById,
 } from "@/utils/tables";
+import { Tables } from "@prisma/client";
 
 import { redirect } from "next/navigation";
 
-export async function createTable(formData: FormData) {
-  const name = formData.get("leagueName");
-  const season = formData.get("season");
-  const groupedWith = formData.get("groupedWith");
-  const type = formData.get("type");
+type TablesWithoutId = Omit<Tables, "id">;
 
-  if (
-    typeof name !== "string" ||
-    typeof season !== "string" ||
-    typeof type !== "string"
-  ) {
-    throw new Error("Invalid form data values");
+export async function createTable(formData: FormData) {
+  const name = formData.get("leagueName") as string;
+  const season = formData.get("season") as string;
+  const groupedWith = (formData.get("groupedWith") as string) ?? "";
+  const type = formData.get("type") as string;
+
+  if (!name || !season || !type) {
+    throw new Error("Empty form data values");
   }
 
   if (!supportedTypes.includes(type as TTableTape)) {
     throw new Error("Invalid type");
   }
 
-  const data: any = { name, season };
+  const user = await getUserByClerkID();
+
+  if (!user) {
+    throw new Error("Invalid user");
+  }
+
+  const data: TablesWithoutId = {
+    name,
+    season,
+    type,
+    userId: user.id,
+    groupedWith,
+  };
+
   if (typeof groupedWith === "string" && groupedWith.trim() !== "") {
     data.groupedWith = groupedWith;
   }
 
   try {
     await prisma.tables.create({ data });
-    const user = await getUserByClerkID();
-    await revalidateProfileTables({ profileUrl: user?.url ?? "" });
+    await revalidateProfileTables({ profileUrl: user.url });
     await revalidateUserTablesById();
 
-    redirect(`/${user?.id}`);
+    redirect(`/${user.url}`);
   } catch (error) {
     console.error("Error creating table:", error);
     throw new Error("Failed to create the table. Please try again.");

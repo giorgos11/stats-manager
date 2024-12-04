@@ -1,10 +1,10 @@
 import { Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { Fragment } from "react";
-import { CreateNewCard } from "../CreateNewCard/CreateNewCard";
+import { CreateNewCard } from "../CreateNewCard/CreateNewCard.component";
 import { prefixedOptions } from "./CreateNewOptions.constants";
 
-export const CreateNewOption = async () => {
+export const CreateNewOptions = async () => {
   const t = await getTranslations();
 
   return (
