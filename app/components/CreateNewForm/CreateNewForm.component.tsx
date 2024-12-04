@@ -37,6 +37,7 @@ export const CreateNewForm = async () => {
             labelId="type"
             label={t("create.new.groupTable")}
             defaultValue=""
+            required
           >
             {supportedTypes.map((type) => (
               <MenuItem key={type} sx={{ fontSize: "14px" }} value={type}>
