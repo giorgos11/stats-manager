@@ -31,11 +31,11 @@ export const CreateNewForm = async () => {
         }}
       >
         <FormControl>
-          <InputLabel id="type">{t("create.new.type")}</InputLabel>
+          <InputLabel id="type">{`${t("create.new.type")} *`}</InputLabel>
           <Select
             name="type"
             labelId="type"
-            label={t("create.new.groupTable")}
+            label={`${t("create.new.type")} *`}
             defaultValue=""
             required
           >
