@@ -1,5 +1,5 @@
 import { createTable } from "@/app/actions/create";
-import { TTableTape } from "@/types/tableType";
+import { supportedTypes } from "@/constants/tableTapes";
 import { getUserTables } from "@/utils/tables";
 import InfoIcon from "@mui/icons-material/Info";
 import {
@@ -14,11 +14,7 @@ import { getTranslations } from "next-intl/server";
 import Form from "next/form";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
 
-interface ICreateNewForm {
-  type: TTableTape;
-}
-
-export const CreateNewForm = async ({ type }: ICreateNewForm) => {
+export const CreateNewForm = async () => {
   const t = await getTranslations();
   const tables = await getUserTables();
 
@@ -34,16 +30,21 @@ export const CreateNewForm = async ({ type }: ICreateNewForm) => {
           width: "300px",
         }}
       >
-        <TextField
-          label={t("create.new.type")}
-          name="type"
-          required
-          slotProps={{
-            htmlInput: { readOnly: true },
-          }}
-          value={t(`supportedTables.${type}`).toLocaleLowerCase()}
-          variant="outlined"
-        />
+        <FormControl>
+          <InputLabel id="type">{t("create.new.type")}</InputLabel>
+          <Select
+            name="type"
+            labelId="type"
+            label={t("create.new.groupTable")}
+            defaultValue=""
+          >
+            {supportedTypes.map((type) => (
+              <MenuItem key={type} sx={{ fontSize: "14px" }} value={type}>
+                {t(`supportedTables.${type}`).toLocaleLowerCase()}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
 
         <TextField
           label={t("create.new.name")}

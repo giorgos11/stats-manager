@@ -5,6 +5,7 @@ import { TTableTape } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import {
+  getUserTables,
   revalidateProfileTables,
   revalidateUserTablesById,
 } from "@/utils/tables";
@@ -29,6 +30,18 @@ export async function createTable(formData: FormData) {
   }
 
   const user = await getUserByClerkID();
+  const tables = await getUserTables();
+
+  const isDuplicate = tables.some(
+    (table) =>
+      table.type.toLocaleLowerCase() === type.toLocaleLowerCase() &&
+      table.name.toLocaleLowerCase() === name.toLocaleLowerCase() &&
+      table.season.toLocaleLowerCase() === season.toLocaleLowerCase(),
+  );
+
+  if (isDuplicate) {
+    throw new Error("errorMessages.duplicateTable");
+  }
 
   if (!user) {
     throw new Error("Invalid user");

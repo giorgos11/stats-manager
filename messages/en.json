@@ -33,16 +33,7 @@
     }
   },
   "create": {
-    "football": "Create new football league!",
-    "basketball": "Create new basketball league!",
-    "volley": "Create new volley league!",
-    "tennis": "Create new tennis league!",
-    "custom": "Create new custom table!",
-    "meta": {
-      "descriptions": {
-        "football": "Easily create and manage a custom football table to keep track of team standings and match results. Perfect for football enthusiasts and organizers."
-      }
-    },
+    "label": "Create a new table!",
     "new": {
       "type": "Type",
       "name": "League Name",
@@ -53,5 +44,8 @@
   },
   "submit": "Submit",
   "somethingWentWrong": "Something went wrong!",
-  "tryAgain": "Try again"
+  "tryAgain": "Try again",
+  "errorMessages": {
+    "duplicateTable": "There is already a table with this name and season for this type. Please modify the data and try again."
+  }
 }

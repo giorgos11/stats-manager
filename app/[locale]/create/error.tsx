@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { DefaultError } from "../../../components/DefaultError/DefaultError.component";
+import { DefaultError } from "../../components/DefaultError/DefaultError.component";
 
 export default function Error({
   error,
@@ -14,5 +14,5 @@ export default function Error({
     console.error(error);
   }, [error]);
 
-  return <DefaultError onClick={reset} />;
+  return <DefaultError onClick={reset} message={error.message} />;
 }
