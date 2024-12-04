@@ -90,7 +90,6 @@ export const CreateNewForm = async ({ type }: ICreateNewForm) => {
             </Tooltip>
           </FormControl>
         )}
-
         <SubmitButton />
       </FormControl>
     </Form>

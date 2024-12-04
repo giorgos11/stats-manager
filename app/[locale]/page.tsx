@@ -1,6 +1,6 @@
 import { Box, Card, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
-import { CreateNewOptions } from "./components/CreateNewOptions/CreateNewOptions.component";
+import { CreateNewOptions } from "../components/CreateNewOptions/CreateNewOptions.component";
 
 export default async function Home() {
   const t = await getTranslations();

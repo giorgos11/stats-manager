@@ -13,8 +13,8 @@ import { getTranslations } from "next-intl/server";
 
 import theme from "@/theme/theme.constants.client";
 import { Locale } from "@/types/locale";
-import { Header } from "./components/Header/Header.component";
-import { SnackbarProvider } from "./components/Snackbars/SnackbarProvider.context.client";
+import { Header } from "../components/Header/Header.component";
+import { SnackbarProvider } from "../components/Snackbars/SnackbarProvider.context.client";
 
 const clerkLocaleMap = {
   en: enUS,

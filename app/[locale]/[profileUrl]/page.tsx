@@ -3,7 +3,7 @@ import { getProfileTables } from "@/utils/tables";
 
 import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
-import { CreateNewOptions } from "../components/CreateNewOptions/CreateNewOptions.component";
+import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
 
 export async function generateStaticParams() {
   const users = await getUsers();

@@ -2,7 +2,7 @@ import { supportedTypes } from "@/constants/tableTapes";
 import { TTableTape } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
-import { CreateNewForm } from "../../components/CreateNewForm/CreateNewForm.component";
+import { CreateNewForm } from "../../../components/CreateNewForm/CreateNewForm.component";
 
 export async function generateStaticParams() {
   return supportedTypes.map((type) => ({ type }));
