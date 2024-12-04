@@ -1,7 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import createIntlMiddleware from "next-intl/middleware";
 
-const protectedRoutes = ["(.*)new-user(.*)", "(.*)create/(.*)"];
+const protectedRoutes = ["(.*)new-user(.*)", "(.*)create(.*)"];
 const isProtectedRoute = createRouteMatcher(protectedRoutes);
 
 // Set up next-intl middleware
