@@ -1,6 +1,6 @@
-import { TTableTape } from "@/types/tableType";
+import { TTableType } from "@/types/tableType";
 
-export const supportedTypes: TTableTape[] = [
+export const supportedTypes: TTableType[] = [
   "football",
   "basketball",
   "volley",

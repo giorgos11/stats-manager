@@ -1,6 +1,6 @@
 {
   "siteName": "Stats Manager",
-  "supportedTables": {
+  "supportedTypes": {
     "football": "Ποδόσφαιρο",
     "basketball": "Μπάσκετ",
     "volley": "Βόλεϊ",
@@ -47,5 +47,7 @@
   "tryAgain": "Προσπάθησε ξανά",
   "errorMessages": {
     "duplicateTable": "Υπάρχει ήδη πίνακας με το ίδιο όνομα και σεζόν σε αυτό το είδος. Άλλαξε κάποιο από τα στοιχεία και προσπάθησε ξανά."
-  }
+  },
+  "viewDetails": "Δείτε Λεπτομέρειες",
+  "edit": "Επεξεργασία"
 }

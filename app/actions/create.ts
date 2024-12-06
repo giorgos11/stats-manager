@@ -1,7 +1,7 @@
 "use server";
 
 import { supportedTypes } from "@/constants/tableTypes";
-import { TTableTape } from "@/types/tableType";
+import { TTableType } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import {
@@ -25,7 +25,7 @@ export async function createTable(formData: FormData) {
     throw new Error("Empty form data values");
   }
 
-  if (!supportedTypes.includes(type as TTableTape)) {
+  if (!supportedTypes.includes(type as TTableType)) {
     throw new Error("Invalid type");
   }
 

@@ -1,4 +1,4 @@
-import { TTableTape } from "@/types/tableType";
+import { TTableType } from "@/types/tableType";
 import QueryStatsIcon from "@mui/icons-material/QueryStats";
 import SportsBasketballIcon from "@mui/icons-material/SportsBasketball";
 import SportsSoccerIcon from "@mui/icons-material/SportsSoccer";
@@ -8,20 +8,20 @@ import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import { Box, Card, Link, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
+export const iconMap = {
+  football: <SportsSoccerIcon sx={{ width: "24px", height: "24px" }} />,
+  basketball: <SportsBasketballIcon sx={{ width: "24px", height: "24px" }} />,
+  volley: <SportsVolleyballIcon sx={{ width: "24px", height: "24px" }} />,
+  tennis: <SportsTennisIcon sx={{ width: "24px", height: "24px" }} />,
+  custom: <QueryStatsIcon sx={{ width: "24px", height: "24px" }} />,
+};
+
 interface ICreateNewCard {
-  tableType: TTableTape;
+  tableType: TTableType;
 }
 
 export const CreateNewCard = async ({ tableType }: ICreateNewCard) => {
   const t = await getTranslations();
-
-  const iconMap = {
-    football: <SportsSoccerIcon sx={{ width: "24px", height: "24px" }} />,
-    basketball: <SportsBasketballIcon sx={{ width: "24px", height: "24px" }} />,
-    volley: <SportsVolleyballIcon sx={{ width: "24px", height: "24px" }} />,
-    tennis: <SportsTennisIcon sx={{ width: "24px", height: "24px" }} />,
-    custom: <QueryStatsIcon sx={{ width: "24px", height: "24px" }} />,
-  };
 
   const textMap = {
     football: t("tablesInfo.createNew"),
@@ -58,7 +58,7 @@ export const CreateNewCard = async ({ tableType }: ICreateNewCard) => {
         >
           {icon}
           <Typography>
-            {t(`supportedTables.${tableType}`)}: {text}
+            {t(`supportedTypes.${tableType}`)}: {text}
           </Typography>
         </Box>
         <Link href={`/create`} sx={{ display: "flex", alignItems: "center" }}>

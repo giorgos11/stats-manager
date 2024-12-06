@@ -1,6 +1,6 @@
-import { getUserByClerkID } from "@/utils/auth";
 import { getProfileTables } from "@/utils/tables";
 
+import { ProfileTables } from "@/app/components/ProfileTables/ProfileTables.component";
 import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
 import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
@@ -16,11 +16,7 @@ interface IProfile {
 
 export default async function Profile({ params }: IProfile) {
   const { profileUrl } = await params;
-
-  const user = await getUserByClerkID();
   const tables = await getProfileTables({ profileUrl });
-
-  const isAdmin = user?.url === profileUrl;
 
   return (
     <Box
@@ -32,9 +28,7 @@ export default async function Profile({ params }: IProfile) {
       }}
     >
       {!tables?.length && <CreateNewOptions />}
-      {!!tables?.length && tables.map((table) => <>{table.name}</>)}
-
-      {isAdmin && <>admin options</>}
+      {!!tables?.length && <ProfileTables profileUrl={profileUrl} />}
     </Box>
   );
 }

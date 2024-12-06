@@ -1,6 +1,6 @@
 {
   "siteName": "Stats Manager",
-  "supportedTables": {
+  "supportedTypes": {
     "football": "Football",
     "basketball": "Basketball",
     "volley": "Volley",
@@ -47,5 +47,7 @@
   "tryAgain": "Try again",
   "errorMessages": {
     "duplicateTable": "There is already a table with this name and season for this type. Please modify the data and try again."
-  }
+  },
+  "viewDetails": "View Details",
+  "edit": "Edit"
 }

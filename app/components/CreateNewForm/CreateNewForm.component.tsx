@@ -41,7 +41,7 @@ export const CreateNewForm = async () => {
           >
             {supportedTypes.map((type) => (
               <MenuItem key={type} sx={{ fontSize: "14px" }} value={type}>
-                {t(`supportedTables.${type}`).toLocaleLowerCase()}
+                {t(`supportedTypes.${type}`).toLocaleLowerCase()}
               </MenuItem>
             ))}
           </Select>

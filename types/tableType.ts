@@ -1,4 +1,4 @@
-export type TTableTape =
+export type TTableType =
   | "football"
   | "basketball"
   | "volley"
