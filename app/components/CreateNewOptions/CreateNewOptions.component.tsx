@@ -1,11 +1,12 @@
+import { supportedTypes } from "@/constants/tableTypes";
 import { Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { Fragment } from "react";
 import { CreateNewCard } from "../CreateNewCard/CreateNewCard.component";
-import { prefixedOptions } from "./CreateNewOptions.constants";
 
 export const CreateNewOptions = async () => {
   const t = await getTranslations();
+  const prefixedOptions = supportedTypes.filter((type) => type !== "custom");
 
   return (
     <>

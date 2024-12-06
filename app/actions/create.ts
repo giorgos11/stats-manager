@@ -1,6 +1,6 @@
 "use server";
 
-import { supportedTypes } from "@/constants/tableTapes";
+import { supportedTypes } from "@/constants/tableTypes";
 import { TTableTape } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
@@ -55,15 +55,13 @@ export async function createTable(formData: FormData) {
     groupedWith,
   };
   try {
-    await prisma.tables.create({ data });
+    const table = await prisma.tables.create({ data });
     await revalidateProfileTables({ profileUrl: user.url });
     await revalidateUserTablesById();
 
-    redirect(`/${user.url}`);
+    redirect(`edit/${table.id}`);
   } catch (error) {
     console.error("Error creating table:", error);
-    throw new Error("Failed to create the table. Please try again.", {
-      cause: error,
-    });
+    throw new Error("Failed to create the table. Please try again.");
   }
 }

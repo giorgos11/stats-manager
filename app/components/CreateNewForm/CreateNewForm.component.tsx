@@ -1,5 +1,5 @@
 import { createTable } from "@/app/actions/create";
-import { supportedTypes } from "@/constants/tableTapes";
+import { supportedTypes } from "@/constants/tableTypes";
 import { getUserTables } from "@/utils/tables";
 import InfoIcon from "@mui/icons-material/Info";
 import {
