@@ -1,5 +1,6 @@
 "use client";
 
+import { p14 } from "@/constants/css";
 import { routing, usePathname, useRouter } from "@/i18n/routing";
 import { Locale } from "@/types/locale";
 import LanguageIcon from "@mui/icons-material/Language";
@@ -40,12 +41,12 @@ const LanguageSwitcher = () => {
     >
       <FormControl size="small">
         <Select
-          sx={{ fontSize: "14px", width: "64px" }}
+          sx={{ fontSize: p14, width: "64px" }}
           value={locale || "en"}
           onChange={handleChange}
         >
           {routing.locales.map((locale) => (
-            <MenuItem sx={{ fontSize: "14px" }} key={locale} value={locale}>
+            <MenuItem sx={{ fontSize: p14 }} key={locale} value={locale}>
               {locale.toUpperCase()}
             </MenuItem>
           ))}

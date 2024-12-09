@@ -79,3 +79,8 @@ export const getUserTables = async () => {
 
   return getUserTablesById({ userId: user.id });
 };
+
+export const getAllTables = async () => {
+  const tables = await prisma.tables.findMany();
+  return tables;
+};

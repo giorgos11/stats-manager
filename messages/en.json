@@ -49,5 +49,11 @@
     "duplicateTable": "There is already a table with this name and season for this type. Please modify the data and try again."
   },
   "viewDetails": "View Details",
-  "edit": "Edit"
+  "edit": "Edit",
+  "accessDenied": "<important>Access Denied:</important> You don't have the necessary permissions to view this content. If you believe this is an error, please contact support or your administrator for assistance.",
+  "participants": {
+    "title": "Add Participants Data",
+    "label": "Participant",
+    "add": "Add Participant"
+  }
 }

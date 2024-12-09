@@ -1,3 +1,4 @@
+import { p18 } from "@/constants/css";
 import { supportedTypes } from "@/constants/tableTypes";
 import { Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
@@ -10,7 +11,7 @@ export const CreateNewOptions = async () => {
 
   return (
     <>
-      <Typography fontSize="20px" marginTop="16px">
+      <Typography fontSize={p18} marginTop="16px">
         {t("tablesInfo.infoTexts.fixedTables.label")}
       </Typography>
 
@@ -20,7 +21,7 @@ export const CreateNewOptions = async () => {
         </Fragment>
       ))}
 
-      <Typography fontSize="20px" marginTop="16px">
+      <Typography fontSize={p18} marginTop="16px">
         {t("tablesInfo.infoTexts.customTables.label")}
       </Typography>
       <CreateNewCard tableType="custom" />
