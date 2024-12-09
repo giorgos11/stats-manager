@@ -59,7 +59,7 @@ export async function createTable(formData: FormData) {
     await revalidateProfileTables({ profileUrl: user.url });
     await revalidateUserTablesById();
 
-    redirect(`edit/${table.id}`);
+    redirect(`participants/${table.id}`); //TODO: test this
   } catch (error) {
     console.error("Error creating table:", error);
     throw new Error("Failed to create the table. Please try again.");
