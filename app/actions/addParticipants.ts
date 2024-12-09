@@ -5,7 +5,10 @@ import { Participant } from "@prisma/client";
 
 type ParticipantsWithoutId = Omit<Participant, "id">;
 
-export async function addParticipants(_currentState: any, formData: FormData) {
+export async function addParticipants(
+  _currentState: string | null,
+  formData: FormData,
+) {
   const tableId = formData.get("tableId") as string;
 
   const participants = [];
