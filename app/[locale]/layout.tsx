@@ -13,7 +13,6 @@ import { getTranslations } from "next-intl/server";
 
 import theme from "@/theme/theme.constants.client";
 import { Locale } from "@/types/locale";
-import { connection } from "next/server";
 import { Header } from "../components/Header/Header.component";
 import { SnackbarProvider } from "../components/Snackbars/SnackbarProvider.context.client";
 
@@ -45,8 +44,6 @@ interface IRootLayout {
 }
 
 export default async function RootLayout({ children, params }: IRootLayout) {
-  await connection(); //TODO: check if this is needed when version is stable
-
   const { locale } = await params;
   // Ensure that the incoming `locale` is valid
   if (!routing.locales.includes(locale)) {
