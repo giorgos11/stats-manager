@@ -4,7 +4,7 @@ import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import EventIcon from "@mui/icons-material/Event";
 import { Box, Button, Card, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
-import { iconMap } from "../CreateNewCard/CreateNewCard.component";
+import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
 
 interface IProfileTables {
   profileUrl: string;
@@ -36,7 +36,7 @@ export const ProfileTables = async ({ profileUrl }: IProfileTables) => {
           }}
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            {iconMap[table.type as TTableType]}
+            <TableTypeIcon type={table.type as TTableType} />
             <Typography
               fontSize="18px"
               fontWeight="500"
