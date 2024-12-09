@@ -18,7 +18,7 @@ export default async function Home() {
       <Typography
         variant="h1"
         fontSize={h1FontSize}
-        paddingTop={p16}
+        paddingTop="16px"
         fontWeight="600"
       >
         {t("siteName")}
