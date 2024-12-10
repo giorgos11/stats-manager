@@ -58,7 +58,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
         "error",
       );
     }
-  }, [message]);
+  }, [message, router, showSnackbar, t, tableId, user.url]);
 
   useEffect(() => {
     if (isPending) {
@@ -68,7 +68,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
         "error",
       );
     }
-  }, []);
+  }, [isPending, showSnackbar, t]);
 
   return (
     <Box

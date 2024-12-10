@@ -10,6 +10,7 @@
     "react/jsx-key": "error", // Warn about missing 'key' props
     "react/prop-types": "off", // Turn off prop-types since you're using TypeScript
     "react/react-in-jsx-scope": "off", // Next.js doesn't require React in scope
-    "jsx-a11y/anchor-is-valid": "warn" // Accessibility checks for <a> tags
+    "jsx-a11y/anchor-is-valid": "warn", // Accessibility checks for <a> tags
+    "react-hooks/exhaustive-deps": "error" // Warn about missing dependencies
   }
 }
