@@ -5,8 +5,8 @@ import { AppBar, Box, Toolbar, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
-import { CustomUserButton } from "../CustomUserButton/CustomUserButton.client";
-import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher.client";
+import { CustomUserButton } from "../CustomUserButton/CustomUserButton.component.client";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher.component.client";
 
 export const Header = async () => {
   const user = await getUserByClerkID();

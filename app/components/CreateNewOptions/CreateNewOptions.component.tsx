@@ -1,9 +1,12 @@
+import { supportedTypes } from "@/constants/tableTypes";
 import { Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
-import { CreateNewCard } from "../CreateNewCard/CreateNewCard";
+import { Fragment } from "react";
+import { CreateNewCard } from "../CreateNewCard/CreateNewCard.component";
 
-export const CreateNewOption = async () => {
+export const CreateNewOptions = async () => {
   const t = await getTranslations();
+  const prefixedOptions = supportedTypes.filter((type) => type !== "custom");
 
   return (
     <>
@@ -11,10 +14,11 @@ export const CreateNewOption = async () => {
         {t("tablesInfo.infoTexts.fixedTables.label")}
       </Typography>
 
-      <CreateNewCard tableType="football" />
-      <CreateNewCard tableType="basketball" />
-      <CreateNewCard tableType="volley" />
-      <CreateNewCard tableType="tennis" />
+      {prefixedOptions.map((prefixedOption) => (
+        <Fragment key={prefixedOption}>
+          <CreateNewCard tableType={prefixedOption} />
+        </Fragment>
+      ))}
 
       <Typography fontSize="20px" marginTop="16px">
         {t("tablesInfo.infoTexts.customTables.label")}

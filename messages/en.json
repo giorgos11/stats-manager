@@ -1,6 +1,6 @@
 {
   "siteName": "Stats Manager",
-  "supportedTables": {
+  "supportedTypes": {
     "football": "Football",
     "basketball": "Basketball",
     "volley": "Volley",
@@ -31,5 +31,23 @@
       "profile": "Profile",
       "signOut": "Sign out"
     }
-  }
+  },
+  "create": {
+    "label": "Create a new table!",
+    "new": {
+      "type": "Type",
+      "name": "League Name",
+      "season": "Season",
+      "groupTable": "Group with table",
+      "groupTableInfo": "Grouping tables can be particularly helpful when organizing related data, such as player stats alongside a specific league table. This approach ensures easier comparison and enhances readability."
+    }
+  },
+  "submit": "Submit",
+  "somethingWentWrong": "Something went wrong!",
+  "tryAgain": "Try again",
+  "errorMessages": {
+    "duplicateTable": "There is already a table with this name and season for this type. Please modify the data and try again."
+  },
+  "viewDetails": "View Details",
+  "edit": "Edit"
 }

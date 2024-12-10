@@ -26,31 +26,27 @@ model User {
 }
 
 model Tables {
-  id     String @id @default(dbgenerated("gen_random_uuid()"))
-  name   String
-  type   String
-  season String
-  parent String
-
-  userId String?
-  user   User?   @relation(fields: [userId], references: [id])
-
+  id           String        @id @default(dbgenerated("gen_random_uuid()"))
+  name         String
+  type         String
+  season       String
+  groupedWith  String?
+  userId       String
+  user         User         @relation(fields: [userId], references: [id])
   participants Participant[]
   stats        Stats[]
 }
 
 model Participant {
-  id   String @id @default(dbgenerated("gen_random_uuid()"))
-  name String
-
+  id      String @id @default(dbgenerated("gen_random_uuid()"))
+  name    String
   tableId String
-  table   Tables  @relation(fields: [tableId], references: [id])
+  table   Tables @relation(fields: [tableId], references: [id])
 }
 
 model Stats {
-  id    String @id @default(dbgenerated("gen_random_uuid()"))
-  stats Json
-
+  id      String @id @default(dbgenerated("gen_random_uuid()"))
+  stats   Json
   tableId String
-  table   Tables  @relation(fields: [tableId], references: [id])
+  table   Tables @relation(fields: [tableId], references: [id])
 }

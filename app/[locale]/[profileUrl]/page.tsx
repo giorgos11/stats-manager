@@ -1,9 +1,9 @@
-import { getUserByClerkID } from "@/utils/auth";
 import { getProfileTables } from "@/utils/tables";
 
+import { ProfileTables } from "@/app/components/ProfileTables/ProfileTables.component";
 import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
-import { CreateNewOption } from "../components/CreateNewOptions/CreateNewOptions";
+import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
 
 export async function generateStaticParams() {
   const users = await getUsers();
@@ -11,16 +11,12 @@ export async function generateStaticParams() {
 }
 
 interface IProfile {
-  params: Promise<{ profile: string }>;
+  params: Promise<{ profileUrl: string }>;
 }
 
 export default async function Profile({ params }: IProfile) {
-  const { profile } = await params;
-
-  const user = await getUserByClerkID();
-  const tables = await getProfileTables({ profile });
-
-  const isAdmin = user?.url === profile;
+  const { profileUrl } = await params;
+  const tables = await getProfileTables({ profileUrl });
 
   return (
     <Box
@@ -31,10 +27,8 @@ export default async function Profile({ params }: IProfile) {
         alignItems: "center",
       }}
     >
-      {!tables?.length && <CreateNewOption />}
-      {!!tables?.length && tables.map((table) => <>{table.name}</>)}
-
-      {isAdmin && <>admin options</>}
+      {!tables?.length && <CreateNewOptions />}
+      {!!tables?.length && <ProfileTables profileUrl={profileUrl} />}
     </Box>
   );
 }
