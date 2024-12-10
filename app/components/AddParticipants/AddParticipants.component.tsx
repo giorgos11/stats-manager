@@ -12,19 +12,23 @@ import {
   TextField,
 } from "@mui/material";
 import { red } from "@mui/material/colors";
+import { User } from "@prisma/client";
 import { useTranslations } from "next-intl";
 import Form from "next/form";
-import { useActionState, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
+import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
 
 interface IAddParticipants {
   tableId: string;
+  user: User;
 }
 
-export const AddParticipants = ({ tableId }: IAddParticipants) => {
+export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
   const t = useTranslations();
-
+  const router = useRouter();
   const [participants, setParticipants] = useState([""]);
-
+  const { showSnackbar } = useSnackbar();
   const [message, formAction, isPending] = useActionState(
     addParticipants,
     null,
@@ -41,7 +45,30 @@ export const AddParticipants = ({ tableId }: IAddParticipants) => {
     setParticipants(updatedParticipants);
   };
 
-  console.log("message", message); //TODO handle error and success
+  useEffect(() => {
+    if (message === "success") {
+      router.push(`/${user.url}/${tableId}`);
+      return;
+    }
+
+    if (message === "error") {
+      showSnackbar(
+        `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
+        true,
+        "error",
+      );
+    }
+  }, [message]);
+
+  useEffect(() => {
+    if (isPending) {
+      showSnackbar(
+        `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
+        false,
+        "error",
+      );
+    }
+  }, []);
 
   return (
     <Box

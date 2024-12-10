@@ -10,10 +10,11 @@ export const useSnackbar = () => {
 
   const showSnackbar = (
     message: string,
-    severity?: SnackbarContextI["severity"]
+    isVisible: boolean,
+    severity?: SnackbarContextI["severity"],
   ) => {
     setMessage(message);
-    setIsOpen(true);
+    setIsOpen(isVisible);
     setSeverity(severity ?? "success");
   };
 

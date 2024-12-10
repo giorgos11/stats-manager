@@ -1,6 +1,7 @@
 import { AccessDenied } from "@/app/components/AccessDenied/AccessDenied.component";
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component";
 import { p18 } from "@/constants/css";
+import { getUserByClerkID } from "@/utils/auth";
 import { getAllTables, getUserTables } from "@/utils/tables";
 
 import { Box, Typography } from "@mui/material";
@@ -19,10 +20,11 @@ export default async function Participants({ params }: IParticipants) {
   const { tableId } = await params;
   const userTables = await getUserTables();
   const t = await getTranslations();
+  const user = await getUserByClerkID();
 
   const userTable = userTables.find((table) => table.id === tableId);
 
-  if (!userTable) {
+  if (!userTable || !user) {
     return <AccessDenied />;
   }
 
@@ -43,7 +45,7 @@ export default async function Participants({ params }: IParticipants) {
       >
         {t("participants.title")}
       </Typography>
-      <AddParticipants tableId={tableId} />
+      <AddParticipants tableId={tableId} user={user} />
     </Box>
   );
 }

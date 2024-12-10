@@ -25,7 +25,7 @@ export const DefaultError = ({ onClick, message }: IDefaultError) => {
       }}
     >
       <Typography fontSize={p18} textAlign="center">
-        {t("somethingWentWrong")}
+        {t("errorMessages.somethingWentWrong")}
       </Typography>
       {showMessage && (
         <Typography fontSize={p16} textAlign="center">
@@ -33,7 +33,7 @@ export const DefaultError = ({ onClick, message }: IDefaultError) => {
         </Typography>
       )}
       <Button onClick={onClick} variant="contained">
-        {t("tryAgain")}
+        {t("errorMessages.tryAgain")}
       </Button>
     </Box>
   );

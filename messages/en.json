@@ -43,9 +43,9 @@
     }
   },
   "submit": "Submit",
-  "somethingWentWrong": "Something went wrong!",
-  "tryAgain": "Try again",
   "errorMessages": {
+    "somethingWentWrong": "Something went wrong!",
+    "tryAgain": "Try again",
     "duplicateTable": "There is already a table with this name and season for this type. Please modify the data and try again."
   },
   "viewDetails": "View Details",
