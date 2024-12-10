@@ -1,4 +1,5 @@
 import { createTable } from "@/app/actions/create";
+import { p14 } from "@/constants/css";
 import { supportedTypes } from "@/constants/tableTypes";
 import { getUserTables } from "@/utils/tables";
 import InfoIcon from "@mui/icons-material/Info";
@@ -40,7 +41,7 @@ export const CreateNewForm = async () => {
             required
           >
             {supportedTypes.map((type) => (
-              <MenuItem key={type} sx={{ fontSize: "14px" }} value={type}>
+              <MenuItem key={type} sx={{ fontSize: p14 }} value={type}>
                 {t(`supportedTypes.${type}`).toLocaleLowerCase()}
               </MenuItem>
             ))}
@@ -77,7 +78,7 @@ export const CreateNewForm = async () => {
               {tables.map((table) => (
                 <MenuItem
                   key={table.id}
-                  sx={{ fontSize: "14px" }}
+                  sx={{ fontSize: p14 }}
                   value={table.id}
                 >
                   {`${table.name}-${table.season}`}

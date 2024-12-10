@@ -1,0 +1,49 @@
+import { AccessDenied } from "@/app/components/AccessDenied/AccessDenied.component";
+import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component";
+import { p18 } from "@/constants/css";
+import { getAllTables, getUserTables } from "@/utils/tables";
+
+import { Box, Typography } from "@mui/material";
+import { getTranslations } from "next-intl/server";
+
+export async function generateStaticParams() {
+  const tables = await getAllTables();
+  return tables.map((table) => ({ tableId: table.id }));
+}
+
+interface IParticipants {
+  params: Promise<{ tableId: string }>;
+}
+
+export default async function Participants({ params }: IParticipants) {
+  const { tableId } = await params;
+  const userTables = await getUserTables();
+  const t = await getTranslations();
+
+  const userTable = userTables.find((table) => table.id === tableId);
+
+  if (!userTable) {
+    return <AccessDenied />;
+  }
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        alignItems: "center",
+      }}
+    >
+      <Typography
+        fontWeight={500}
+        fontSize={p18}
+        textAlign="center"
+        padding="16px"
+      >
+        {t("participants.title")}
+      </Typography>
+      <AddParticipants tableId={tableId} />
+    </Box>
+  );
+}

@@ -1,3 +1,4 @@
+import { p16, p18 } from "@/constants/css";
 import { TTableType } from "@/types/tableType";
 import { getProfileTables } from "@/utils/tables";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
@@ -38,7 +39,7 @@ export const ProfileTables = async ({ profileUrl }: IProfileTables) => {
           <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <TableTypeIcon type={table.type as TTableType} />
             <Typography
-              fontSize="18px"
+              fontSize={p18}
               fontWeight="500"
               sx={{ textDecoration: "underline" }}
             >
@@ -47,11 +48,11 @@ export const ProfileTables = async ({ profileUrl }: IProfileTables) => {
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <EmojiEventsIcon />
-            <Typography fontSize="16px">{table.name}</Typography>
+            <Typography fontSize={p16}>{table.name}</Typography>
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <EventIcon />
-            <Typography fontSize="16px">{table.season}</Typography>
+            <Typography fontSize={p16}>{table.season}</Typography>
           </Box>
 
           <Button

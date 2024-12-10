@@ -1,3 +1,4 @@
+import { h1FontSize, p16 } from "@/constants/css";
 import { Box, Card, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { CreateNewOptions } from "../components/CreateNewOptions/CreateNewOptions.component";
@@ -14,7 +15,12 @@ export default async function Home() {
         alignItems: "center",
       }}
     >
-      <Typography variant="h1" fontSize="24px" padding="16px" fontWeight="600">
+      <Typography
+        variant="h1"
+        fontSize={h1FontSize}
+        paddingTop="16px"
+        fontWeight="600"
+      >
         {t("siteName")}
       </Typography>
       <Card
@@ -23,7 +29,7 @@ export default async function Home() {
           padding: "8px",
         }}
       >
-        <Typography variant="h2" fontSize="16px">
+        <Typography fontSize={p16}>
           {t.rich("tablesInfo.infoTexts.fixedTables.card", {
             important: (chunks) => <b>{chunks}</b>,
           })}
@@ -35,7 +41,7 @@ export default async function Home() {
           padding: "8px",
         }}
       >
-        <Typography variant="h2" fontSize="16px">
+        <Typography fontSize={p16}>
           {t.rich("tablesInfo.infoTexts.customTables.card", {
             important: (chunks) => <b>{chunks}</b>,
           })}
