@@ -1,3 +1,6 @@
+import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
+import { getUserByClerkID } from "@/utils/auth";
+import { getTableAndGroupedTablesById } from "@/utils/tables";
 import { Box } from "@mui/material";
 
 interface ITableView {
@@ -6,7 +9,16 @@ interface ITableView {
 
 export default async function TableView({ params }: ITableView) {
   const { profileUrl, tableId } = await params;
-  // const tables = getTableAndGroupedTablesById({tableId});
+  const user = await getUserByClerkID();
+  const isAdmin = user?.url === profileUrl;
+  const tables = await getTableAndGroupedTablesById({ tableId });
+  const table = tables.find((table) => table.id === tableId);
+  const groupedTables = tables.filter((table) => table.id !== tableId);
+
+  if (!table) return null;
+
+  console.log("table", table);
+  console.log("groupedTables", groupedTables);
 
   return (
     <Box
@@ -15,9 +27,12 @@ export default async function TableView({ params }: ITableView) {
         flexDirection: "column",
         gap: "8px",
         alignItems: "center",
+        paddingTop: "16px",
       }}
     >
-      {profileUrl}, {tableId}
+      {table.type !== "custom" && (
+        <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
+      )}
     </Box>
   );
 }

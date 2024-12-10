@@ -7,3 +7,7 @@ export const supportedTypes: TTableType[] = [
   "tennis",
   "custom",
 ];
+
+export const prefixedOptions = supportedTypes.filter(
+  (type) => type !== "custom",
+);

@@ -96,6 +96,7 @@ export const getAllTables = async () => {
     return tables;
   } catch (error) {
     console.error("Error fetching all tables", error);
+    return [];
   }
 };
 

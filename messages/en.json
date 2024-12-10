@@ -55,5 +55,18 @@
     "title": "Add Participants Data",
     "label": "Participant",
     "add": "Add Participant"
+  },
+  "tables": {
+    "columns": {
+      "gp": "GP",
+      "w": "W",
+      "d": "D",
+      "l": "L",
+      "gf": "GF",
+      "ga": "GA",
+      "gd": "GD",
+      "pts": "Pts",
+      "form": "Form"
+    }
   }
 }
