@@ -2,6 +2,7 @@ import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/Prefix
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
 import { Box, Typography } from "@mui/material";
+import { Fragment } from "react";
 
 interface ITableView {
   params: Promise<{ profileUrl: string; tableId: string }>;
@@ -37,6 +38,17 @@ export default async function TableView({ params }: ITableView) {
             {table.name} - {table.season}
           </Typography>
           <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
+
+          {!!groupedTables.length &&
+            groupedTables.map((groupedTable) => (
+              <Fragment key={groupedTable.id}>
+                {groupedTable.type !== "custom" ? (
+                  <PrefixedLeagueTable table={groupedTable} isAdmin={isAdmin} />
+                ) : (
+                  "soon"
+                )}
+              </Fragment>
+            ))}
         </>
       )}
     </Box>
