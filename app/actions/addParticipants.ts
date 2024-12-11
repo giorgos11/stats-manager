@@ -20,8 +20,6 @@ export async function addParticipants(
     }
   }
 
-  console.log("Received participants:", participants);
-
   const data: ParticipantsWithoutId[] = participants.map((participant) => ({
     name: participant as string,
     tableId,

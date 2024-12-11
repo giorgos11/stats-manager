@@ -1,9 +1,10 @@
 import { columnsPerType } from "@/constants/tableColumns";
-import { TTableType } from "@/types/tableType";
+import { TParticipantStats, TTableType } from "@/types/tableType";
+import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
 import { Box } from "@mui/material";
-import { GridColDef } from "@mui/x-data-grid";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
 import { getTranslations } from "next-intl/server";
 
@@ -20,11 +21,13 @@ export const PrefixedLeagueTable = async ({
   const participants = await getParticipantsByTableId({ tableId: table.id });
   const stats = await getStatsByTableId({ tableId: table.id });
 
-  console.log("stats", stats, isAdmin);
+  if (!isAdmin) {
+    console.log("visit");
+  }
 
-  const typeColumns: GridColDef[] = columnsPerType[
-    table.type as TTableType
-  ].map((column) => ({
+  const typeColumns = columnsPerType[table.type as TTableType];
+
+  const tableColumns: GridColDef[] = typeColumns.map((column) => ({
     field: column,
     headerName: t(`tables.columns.${column}`),
     width: 100,
@@ -38,17 +41,33 @@ export const PrefixedLeagueTable = async ({
       width: 100,
       editable: false,
     },
-    ...typeColumns,
+    ...tableColumns,
   ];
 
-  const rows = participants.map((participant) => {
+  const rows = participants.map((participant, index) => {
     const participantStats = stats.find(
       (stat) => stat.participantId === participant.id,
-    );
-    console.log("participantStats", participantStats);
+    ) as TParticipantStats;
+
+    const values = typeColumns.reduce((acc, column) => {
+      const value = getColumnValue({ participantStats, column });
+      return {
+        ...acc,
+        [column]: value,
+        id: index,
+      };
+    }, {});
+
+    return { participant: participant.name, ...values };
   });
 
-  console.log("columns", columns, rows);
-
-  return <Box>{/* <DataGrid rows={rows} columns={columns} /> */}</Box>;
+  return (
+    <Box
+      sx={{
+        maxWidth: "90vw",
+      }}
+    >
+      <DataGrid rows={rows} columns={columns} />
+    </Box>
+  );
 };

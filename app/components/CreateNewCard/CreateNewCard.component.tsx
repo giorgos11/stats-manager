@@ -49,7 +49,10 @@ export const CreateNewCard = async ({ tableType }: ICreateNewCard) => {
             {t(`supportedTypes.${tableType}`)}: {text}
           </Typography>
         </Box>
-        <Link href={`/create`} sx={{ display: "flex", alignItems: "center" }}>
+        <Link
+          href={`/create?type=${tableType}`}
+          sx={{ display: "flex", alignItems: "center" }}
+        >
           <TrendingFlatIcon sx={{ width: "16px", height: "16px" }} />
         </Link>
       </Box>

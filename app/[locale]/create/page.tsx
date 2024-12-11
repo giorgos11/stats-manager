@@ -1,10 +1,16 @@
 import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
 import { h1FontSize } from "@/constants/css";
+import { TTableType } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
-export default async function CreateOptions() {
+interface ICreateOptions {
+  searchParams: Promise<{ [type: string]: string | undefined }>;
+}
+
+export default async function CreateOptions({ searchParams }: ICreateOptions) {
   const t = await getTranslations();
+  const type = (await searchParams).type as TTableType;
 
   return (
     <Box
@@ -18,7 +24,7 @@ export default async function CreateOptions() {
       <Typography marginTop="16px" fontSize={h1FontSize} textAlign="center">
         {t("create.label")}
       </Typography>
-      <CreateNewForm />
+      <CreateNewForm defaultType={type} />
     </Box>
   );
 }

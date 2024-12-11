@@ -1,7 +1,7 @@
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 interface ITableView {
   params: Promise<{ profileUrl: string; tableId: string }>;
@@ -17,8 +17,9 @@ export default async function TableView({ params }: ITableView) {
 
   if (!table) return null;
 
-  console.log("table", table);
-  console.log("groupedTables", groupedTables);
+  if (groupedTables) {
+    console.log("has child");
+  }
 
   return (
     <Box
@@ -31,7 +32,12 @@ export default async function TableView({ params }: ITableView) {
       }}
     >
       {table.type !== "custom" && (
-        <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
+        <>
+          <Typography>
+            {table.name} - {table.season}
+          </Typography>
+          <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
+        </>
       )}
     </Box>
   );
