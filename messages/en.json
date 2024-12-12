@@ -58,15 +58,41 @@
   },
   "tables": {
     "columns": {
-      "gp": "GP",
-      "w": "W",
-      "d": "D",
-      "l": "L",
-      "gf": "GF",
-      "ga": "GA",
-      "gd": "GD",
-      "pts": "Pts",
-      "form": "Form"
+      "football": {
+        "gp": "GP",
+        "w": "W",
+        "d": "D",
+        "l": "L",
+        "gf": "GF",
+        "ga": "GA",
+        "gd": "GD",
+        "pts": "Pts",
+        "form": "Form"
+      },
+      "basketball": {
+        "gp": "GP",
+        "w": "W",
+        "l": "L",
+        "gf": "PF",
+        "ga": "PA",
+        "gd": "PD"
+      },
+      "volley": {
+        "gp": "GP",
+        "w": "W",
+        "l": "L",
+        "gf": "SF",
+        "ga": "SA",
+        "gd": "SD"
+      },
+      "tennis": {
+        "gp": "GP",
+        "w": "W",
+        "l": "L",
+        "gf": "SF",
+        "ga": "SA",
+        "gd": "SD"
+      }
     }
   }
 }

@@ -29,7 +29,7 @@ export const PrefixedLeagueTable = async ({
 
   const tableColumns: GridColDef[] = typeColumns.map((column) => ({
     field: column,
-    headerName: t(`tables.columns.${column}`),
+    headerName: t(`tables.columns.${table.type}.${column}`),
     width: 100,
     editable: false,
   }));

@@ -1,3 +1,4 @@
+import { CreateNewOptions } from "@/app/components/CreateNewOptions/CreateNewOptions.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
@@ -16,11 +17,20 @@ export default async function TableView({ params }: ITableView) {
   const table = tables.find((table) => table.id === tableId);
   const groupedTables = tables.filter((table) => table.id !== tableId);
 
-  if (!table) return null;
-
-  if (groupedTables) {
-    console.log("has child");
-  }
+  if (!table)
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "8px",
+          alignItems: "center",
+          paddingTop: "16px",
+        }}
+      >
+        <CreateNewOptions />
+      </Box>
+    );
 
   return (
     <Box
