@@ -44,7 +44,7 @@ export const PrefixedLeagueTable = async ({
     ...tableColumns,
   ];
 
-  const rows = participants.map((participant, index) => {
+  const rows = participants.map((participant) => {
     const participantStats = stats.find(
       (stat) => stat.participantId === participant.id,
     ) as TParticipantStats;
@@ -54,7 +54,7 @@ export const PrefixedLeagueTable = async ({
       return {
         ...acc,
         [column]: value,
-        id: index,
+        id: participant.id,
       };
     }, {});
 
