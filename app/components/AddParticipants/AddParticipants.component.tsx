@@ -46,12 +46,12 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
   };
 
   useEffect(() => {
-    if (message === "success") {
+    if (message === "success" && !isPending) {
       router.push(`/${user.url}/${tableId}`);
       return;
     }
 
-    if (message === "error") {
+    if (message === "error" && !isPending) {
       showSnackbar(
         `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
         true,
