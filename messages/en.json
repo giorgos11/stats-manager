@@ -56,6 +56,11 @@
     "label": "Participant",
     "add": "Add Participant"
   },
+  "stats": {
+    "title": "Add Custom Stats Names",
+    "label": "Stat",
+    "add": "Add Stat"
+  },
   "tables": {
     "columns": {
       "football": {

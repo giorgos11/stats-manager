@@ -1,4 +1,5 @@
 import { CreateNewOptions } from "@/app/components/CreateNewOptions/CreateNewOptions.component";
+import { CustomTablePage } from "@/app/components/CustomTablePage/CustomTablePage.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
@@ -42,25 +43,26 @@ export default async function TableView({ params }: ITableView) {
         paddingTop: "16px",
       }}
     >
-      {table.type !== "custom" && (
+      {table.type !== "custom" ? (
         <>
           <Typography>
             {table.name} - {table.season}
           </Typography>
           <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
-
-          {!!groupedTables.length &&
-            groupedTables.map((groupedTable) => (
-              <Fragment key={groupedTable.id}>
-                {groupedTable.type !== "custom" ? (
-                  <PrefixedLeagueTable table={groupedTable} isAdmin={isAdmin} />
-                ) : (
-                  "soon"
-                )}
-              </Fragment>
-            ))}
         </>
+      ) : (
+        <CustomTablePage table={table} isAdmin={isAdmin} />
       )}
+      {!!groupedTables.length &&
+        groupedTables.map((groupedTable) => (
+          <Fragment key={groupedTable.id}>
+            {groupedTable.type !== "custom" ? (
+              <PrefixedLeagueTable table={groupedTable} isAdmin={isAdmin} />
+            ) : (
+              <CustomTablePage table={groupedTable} isAdmin={isAdmin} />
+            )}
+          </Fragment>
+        ))}
     </Box>
   );
 }
