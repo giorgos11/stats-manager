@@ -14,7 +14,7 @@ import {
 import { useLocale } from "next-intl";
 import { useParams } from "next/navigation";
 
-const LanguageSwitcher = () => {
+export const LanguageSwitcher = () => {
   const router = useRouter();
   const locale = useLocale();
   const pathname = usePathname();
@@ -56,5 +56,3 @@ const LanguageSwitcher = () => {
     </Box>
   );
 };
-
-export default LanguageSwitcher;
