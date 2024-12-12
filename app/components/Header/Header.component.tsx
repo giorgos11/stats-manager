@@ -24,7 +24,13 @@ export const Header = async () => {
         }}
       >
         <Link href="/">
-          <Image src={logo} alt="stats manager" width={24} height={24} />
+          <Image
+            src={logo}
+            alt="stats manager"
+            width={24}
+            height={24}
+            priority
+          />
         </Link>
 
         <Box
