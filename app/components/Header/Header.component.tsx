@@ -23,7 +23,7 @@ export const Header = async () => {
           bgcolor: "grey.900",
         }}
       >
-        <Link href="/">
+        <Link href="/" as="image">
           <Image
             src={logo}
             alt="stats manager"
