@@ -13,11 +13,11 @@ export async function generateStaticParams() {
 }
 
 interface IParticipants {
-  params: Promise<{ tableId: string }>;
+  params: Promise<{ profileUrl: string; tableId: string }>;
 }
 
 export default async function Participants({ params }: IParticipants) {
-  const { tableId } = await params;
+  const { tableId, profileUrl } = await params;
   const userTables = await getUserTables();
   const t = await getTranslations();
   const user = await getUserByClerkID();
@@ -27,6 +27,8 @@ export default async function Participants({ params }: IParticipants) {
   if (!userTable || !user) {
     return <AccessDenied />;
   }
+
+  if (user.url !== profileUrl) return <>Non auth</>; //TODO build a non auth component
 
   return (
     <Box

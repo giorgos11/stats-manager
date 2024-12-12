@@ -3,6 +3,7 @@
 import { prisma } from "@/utils/db";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { revalidateStatsByTableId } from "@/utils/stats";
+import { getUserTables } from "@/utils/tables";
 
 type TStat = {
   name: string;
@@ -21,6 +22,15 @@ export async function addCustomStats(
 ) {
   const tableId = formData.get("tableId") as string;
   const participants = await getParticipantsByTableId({ tableId });
+
+  const tables = await getUserTables();
+
+  const isTableOwner = !!tables.find((table) => table.id === tableId);
+
+  if (!isTableOwner) {
+    console.error("Not table owner");
+    throw new Error("Not table owner");
+  }
 
   const stats: TStat[] = [];
   for (const [key, value] of formData.entries()) {
