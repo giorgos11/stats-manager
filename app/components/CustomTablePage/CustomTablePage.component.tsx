@@ -1,6 +1,7 @@
 import { getUserByClerkID } from "@/utils/auth";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
+import { Box } from "@mui/material";
 import { Tables } from "@prisma/client";
 import { redirect } from "next/navigation";
 
@@ -14,14 +15,17 @@ export const CustomTablePage = async ({ table, isAdmin }: ICustomTable) => {
   const stats = await getStatsByTableId({ tableId: table.id });
   const user = await getUserByClerkID();
 
-  if (isAdmin) {
-    console.log("table", table);
-  }
-
-  if (!participants.length)
+  if (isAdmin && !participants.length)
     return redirect(`/${user?.url}/${table.id}/participants`);
 
-  if (!stats.length) return redirect(`/${user?.url}/${table.id}/custom-stats`);
+  if (isAdmin && !stats.length)
+    return redirect(`/${user?.url}/${table.id}/custom-stats`);
+
+  if (!isAdmin && (!participants.length || !stats.length)) {
+    return (
+      <Box>Table not ready. Wait for the owner to add participants & stats</Box>
+    ); //TODO: Build this
+  }
 
   return <>custom</>;
 };
