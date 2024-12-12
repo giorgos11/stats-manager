@@ -63,7 +63,7 @@ export async function createTable(formData: FormData) {
     // grouped tables of that table
     await revalidateTableAndGroupedTablesById({ tableId: groupedWith });
 
-    redirect(`participants/${table.id}`); //TODO: test this
+    redirect(`${user.url}/${table.id}/participants`); //TODO: test this
   } catch (error) {
     console.error("Error creating table:", error);
     throw new Error("Failed to create the table. Please try again.");

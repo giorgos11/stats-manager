@@ -57,6 +57,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
         true,
         "error",
       );
+      return;
     }
 
     if (isPending) {
