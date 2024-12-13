@@ -1,9 +1,9 @@
 import { CreateNewOptions } from "@/app/components/CreateNewOptions/CreateNewOptions.component";
-import { CustomTablePage } from "@/app/components/CustomTablePage/CustomTablePage.component";
+import { CustomTable } from "@/app/components/CustomTable/CustomTable.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import { Fragment } from "react";
 
 interface ITableView {
@@ -12,6 +12,7 @@ interface ITableView {
 
 export default async function TableView({ params }: ITableView) {
   const { profileUrl, tableId } = await params;
+
   const user = await getUserByClerkID();
   const isAdmin = user?.url === profileUrl;
   const tables = await getTableAndGroupedTablesById({ tableId });
@@ -38,20 +39,17 @@ export default async function TableView({ params }: ITableView) {
       sx={{
         display: "flex",
         flexDirection: "column",
-        gap: "8px",
+        gap: "16px",
         alignItems: "center",
-        paddingTop: "16px",
+        paddingY: "16px",
       }}
     >
       {table.type !== "custom" ? (
         <>
-          <Typography>
-            {table.name} - {table.season}
-          </Typography>
           <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
         </>
       ) : (
-        <CustomTablePage table={table} isAdmin={isAdmin} />
+        <CustomTable table={table} isAdmin={isAdmin} />
       )}
       {!!groupedTables.length &&
         groupedTables.map((groupedTable) => (
@@ -59,7 +57,7 @@ export default async function TableView({ params }: ITableView) {
             {groupedTable.type !== "custom" ? (
               <PrefixedLeagueTable table={groupedTable} isAdmin={isAdmin} />
             ) : (
-              <CustomTablePage table={groupedTable} isAdmin={isAdmin} />
+              <CustomTable table={groupedTable} isAdmin={isAdmin} />
             )}
           </Fragment>
         ))}

@@ -13,3 +13,6 @@ export const columnsPerType = {
   tennis,
   custom: [],
 };
+
+export const nameColumnWidth = 200;
+export const statsColumnWidth = 100;

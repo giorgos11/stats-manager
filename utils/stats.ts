@@ -1,5 +1,4 @@
-import { revalidateTag } from "next/cache";
-import { cacheTag } from "next/dist/server/use-cache/cache-tag";
+import { unstable_cacheTag as cacheTag, revalidateTag } from "next/cache";
 import { prisma } from "./db";
 
 type TStatsByTableId = {
@@ -9,6 +8,7 @@ type TStatsByTableId = {
 export const getStatsByTableId = async ({ tableId }: TStatsByTableId) => {
   "use cache";
   cacheTag(`statsOf:${tableId}`); // cache per table id
+
   try {
     const stats = await prisma.stats.findMany({
       where: {

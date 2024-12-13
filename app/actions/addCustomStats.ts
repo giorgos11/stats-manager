@@ -1,14 +1,10 @@
 "use server";
 
+import { TStat } from "@/types/stats";
 import { prisma } from "@/utils/db";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { revalidateStatsByTableId } from "@/utils/stats";
 import { getUserTables } from "@/utils/tables";
-
-type TStat = {
-  name: string;
-  value: number;
-};
 
 type TStatsData = {
   tableId: string;

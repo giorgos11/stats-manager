@@ -1,9 +1,14 @@
-import { columnsPerType } from "@/constants/tableColumns";
+import { p18 } from "@/constants/css";
+import {
+  columnsPerType,
+  nameColumnWidth,
+  statsColumnWidth,
+} from "@/constants/tableColumns";
 import { TParticipantStats, TTableType } from "@/types/tableType";
 import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
 import { getTranslations } from "next-intl/server";
@@ -30,7 +35,7 @@ export const PrefixedLeagueTable = async ({
   const tableColumns: GridColDef[] = typeColumns.map((column) => ({
     field: column,
     headerName: t(`tables.columns.${table.type}.${column}`),
-    width: 100,
+    width: statsColumnWidth,
     editable: false,
   }));
 
@@ -38,7 +43,7 @@ export const PrefixedLeagueTable = async ({
     {
       field: "participant",
       headerName: "",
-      width: 100,
+      width: nameColumnWidth,
       editable: false,
     },
     ...tableColumns,
@@ -67,6 +72,11 @@ export const PrefixedLeagueTable = async ({
         maxWidth: "90vw",
       }}
     >
+      <Typography
+        sx={{ fontSize: p18, paddingBottom: "12px", fontWeight: "500" }}
+      >
+        {table.name} - {table.season}
+      </Typography>
       <DataGrid rows={rows} columns={columns} />
     </Box>
   );

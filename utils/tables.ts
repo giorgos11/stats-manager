@@ -1,5 +1,4 @@
-import { revalidateTag } from "next/cache";
-import { cacheTag } from "next/dist/server/use-cache/cache-tag";
+import { unstable_cacheTag as cacheTag, revalidateTag } from "next/cache";
 import { getUserByClerkID } from "./auth";
 import { prisma } from "./db";
 

@@ -14,5 +14,5 @@ export const getColumnValue = ({ participantStats, column }: IColumnValue) => {
   if (!participantStats) return 0;
 
   const stat = participantStats.stats.find((stat) => stat.name === column);
-  return stat?.value ?? 0;
+  return stat?.value ? Number(stat.value) : 0;
 };
