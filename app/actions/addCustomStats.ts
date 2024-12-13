@@ -36,7 +36,7 @@ export async function addCustomStats(
   }
 
   const data: TStatsData[] = participants.map((participant) => ({
-    stats,
+    stats, //TODO: add old stats to give user the ability to add stats?
     tableId,
     participantId: participant.id,
   }));
