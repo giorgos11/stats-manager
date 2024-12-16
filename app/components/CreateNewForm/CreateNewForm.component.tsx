@@ -1,6 +1,7 @@
 import { createTable } from "@/app/actions/create";
 import { p14 } from "@/constants/css";
 import { supportedTypes } from "@/constants/tableTypes";
+import { TTableType } from "@/types/tableType";
 import { getUserTables } from "@/utils/tables";
 import InfoIcon from "@mui/icons-material/Info";
 import {
@@ -15,7 +16,11 @@ import { getTranslations } from "next-intl/server";
 import Form from "next/form";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
 
-export const CreateNewForm = async () => {
+interface ICreateNewForm {
+  defaultType?: TTableType;
+}
+
+export const CreateNewForm = async ({ defaultType }: ICreateNewForm) => {
   const t = await getTranslations();
   const tables = await getUserTables();
 
@@ -37,7 +42,7 @@ export const CreateNewForm = async () => {
             name="type"
             labelId="type"
             label={`${t("create.new.type")} *`}
-            defaultValue=""
+            defaultValue={defaultType ?? ""}
             required
           >
             {supportedTypes.map((type) => (

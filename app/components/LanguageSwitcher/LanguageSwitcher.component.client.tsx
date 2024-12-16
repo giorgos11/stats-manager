@@ -2,7 +2,7 @@
 
 import { p14 } from "@/constants/css";
 import { routing, usePathname, useRouter } from "@/i18n/routing";
-import { Locale } from "@/types/locale";
+import { TLocale } from "@/types/locale";
 import LanguageIcon from "@mui/icons-material/Language";
 import {
   Box,
@@ -14,14 +14,14 @@ import {
 import { useLocale } from "next-intl";
 import { useParams } from "next/navigation";
 
-const LanguageSwitcher = () => {
+export const LanguageSwitcher = () => {
   const router = useRouter();
   const locale = useLocale();
   const pathname = usePathname();
   const params = useParams();
 
   const handleChange = (event: SelectChangeEvent<string>) => {
-    const newLocale = event.target.value as Locale;
+    const newLocale = event.target.value as TLocale;
     router.push(
       // @ts-expect-error -- TypeScript will validate that only known `params`
       // are used in combination with a given `pathname`. Since the two will
@@ -56,5 +56,3 @@ const LanguageSwitcher = () => {
     </Box>
   );
 };
-
-export default LanguageSwitcher;

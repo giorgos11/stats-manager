@@ -1,5 +1,4 @@
-import { revalidateTag } from "next/cache";
-import { cacheTag } from "next/dist/server/use-cache/cache-tag";
+import { unstable_cacheTag as cacheTag, revalidateTag } from "next/cache";
 import { getUserByClerkID } from "./auth";
 import { prisma } from "./db";
 
@@ -17,21 +16,25 @@ type TGetUser = {
 export const getProfileTables = async ({ profileUrl }: TGetUser) => {
   "use cache";
   cacheTag(`profileTables:${profileUrl}`); // cache per profileUrl
-  const user = await prisma.user.findUnique({
-    where: {
-      url: profileUrl,
-    },
-  });
+  try {
+    const user = await prisma.user.findUnique({
+      where: {
+        url: profileUrl,
+      },
+    });
 
-  if (!user?.id) return [];
+    if (!user?.id) return [];
 
-  const tables = await prisma.tables.findMany({
-    where: {
-      userId: user.id,
-    },
-  });
-
-  return tables;
+    const tables = await prisma.tables.findMany({
+      where: {
+        userId: user.id,
+      },
+    });
+    return tables;
+  } catch (error) {
+    console.error("Error fetching profile tables", error);
+    throw new Error("Failed to fetch profile tables");
+  }
 };
 
 /**
@@ -56,12 +59,17 @@ type TGetUserTablesById = {
 const getUserTablesById = async ({ userId }: TGetUserTablesById) => {
   "use cache";
   cacheTag(`userTables:${userId}`); // cache per user
-  const tables = await prisma.tables.findMany({
-    where: {
-      userId,
-    },
-  });
-  return tables;
+  try {
+    const tables = await prisma.tables.findMany({
+      where: {
+        userId,
+      },
+    });
+    return tables;
+  } catch (error) {
+    console.error("Error fetching tables by id", error);
+    throw new Error("Failed to fetch tables by id");
+  }
 };
 
 /**
@@ -80,7 +88,46 @@ export const getUserTables = async () => {
   return getUserTablesById({ userId: user.id });
 };
 
+// Use this only to get static params
 export const getAllTables = async () => {
-  const tables = await prisma.tables.findMany();
-  return tables;
+  try {
+    const tables = await prisma.tables.findMany();
+    return tables;
+  } catch (error) {
+    console.error("Error fetching all tables", error);
+    return [];
+  }
+};
+
+type TGetTableAndGroupTableById = {
+  tableId: string;
+};
+
+export const getTableAndGroupedTablesById = async ({
+  tableId,
+}: TGetTableAndGroupTableById) => {
+  "use cache";
+  cacheTag(`tableAndGroup:${tableId}`); // cache per table id
+  try {
+    const tables = await prisma.tables.findMany({
+      where: {
+        OR: [{ id: tableId }, { groupedWith: tableId }],
+      },
+    });
+
+    return tables;
+  } catch (error) {
+    console.error("Error fetching tables and grouped tables by id", error);
+    throw new Error("Failed to fetch tables and grouped tables by id");
+  }
+};
+
+type TTableAndGroupedTablesById = {
+  tableId: string;
+};
+
+export const revalidateTableAndGroupedTablesById = async ({
+  tableId,
+}: TTableAndGroupedTablesById) => {
+  revalidateTag(`tableAndGroup:${tableId}`);
 };

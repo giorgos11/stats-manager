@@ -46,21 +46,20 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
   };
 
   useEffect(() => {
-    if (message === "success") {
+    if (message === "success" && !isPending) {
       router.push(`/${user.url}/${tableId}`);
       return;
     }
 
-    if (message === "error") {
+    if (message === "error" && !isPending) {
       showSnackbar(
         `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
         true,
         "error",
       );
+      return;
     }
-  }, [message, router, showSnackbar, t, tableId, user.url]);
 
-  useEffect(() => {
     if (isPending) {
       showSnackbar(
         `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
@@ -68,7 +67,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
         "error",
       );
     }
-  }, [isPending, showSnackbar, t]);
+  }, [isPending, message, router, showSnackbar, t, tableId, user.url]);
 
   return (
     <Box

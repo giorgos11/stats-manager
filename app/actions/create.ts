@@ -7,6 +7,7 @@ import { prisma } from "@/utils/db";
 import {
   getUserTables,
   revalidateProfileTables,
+  revalidateTableAndGroupedTablesById,
   revalidateUserTablesById,
 } from "@/utils/tables";
 import { Tables } from "@prisma/client";
@@ -58,8 +59,11 @@ export async function createTable(formData: FormData) {
     const table = await prisma.tables.create({ data });
     await revalidateProfileTables({ profileUrl: user.url });
     await revalidateUserTablesById();
+    // if user grouped the new table we should revalidate the request that returns
+    // grouped tables of that table
+    await revalidateTableAndGroupedTablesById({ tableId: groupedWith });
 
-    redirect(`participants/${table.id}`); //TODO: test this
+    redirect(`${user.url}/${table.id}/participants`); //TODO: test this
   } catch (error) {
     console.error("Error creating table:", error);
     throw new Error("Failed to create the table. Please try again.");

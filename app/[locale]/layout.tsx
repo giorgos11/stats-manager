@@ -12,7 +12,7 @@ import "./globals.css";
 import { getTranslations } from "next-intl/server";
 
 import theme from "@/theme/theme.constants.client";
-import { Locale } from "@/types/locale";
+import { TLocale } from "@/types/locale";
 import { Header } from "../components/Header/Header.component";
 import { SnackbarProvider } from "../components/Snackbars/SnackbarProvider.context.client";
 
@@ -21,8 +21,14 @@ const clerkLocaleMap = {
   el: elGR,
 };
 
-export async function generateMetadata({}) {
-  const t = await getTranslations();
+interface IRootLayout {
+  children: React.ReactNode;
+  params: { locale: TLocale };
+}
+
+export async function generateMetadata({ params }: IRootLayout) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
 
   return {
     title: t("meta.title"),
@@ -36,11 +42,6 @@ export async function generateMetadata({}) {
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
-}
-
-interface IRootLayout {
-  children: React.ReactNode;
-  params: { locale: Locale };
 }
 
 export default async function RootLayout({ children, params }: IRootLayout) {

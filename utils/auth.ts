@@ -9,13 +9,18 @@ type TGetUser = {
 const getUser = async ({ userId }: TGetUser) => {
   "use cache";
   cacheTag(`user:${userId}`); // cache per user
-  const user = await prisma.user.findUnique({
-    where: {
-      clerkId: userId,
-    },
-  });
 
-  return user;
+  try {
+    const user = await prisma.user.findUnique({
+      where: {
+        clerkId: userId,
+      },
+    });
+    return user;
+  } catch (error) {
+    console.error(`Error fetching user with ID ${userId}:`, error);
+    throw new Error("Failed to fetch user");
+  }
 };
 
 export const getUserByClerkID = async () => {
