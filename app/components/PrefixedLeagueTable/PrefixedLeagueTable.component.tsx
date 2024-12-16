@@ -30,7 +30,9 @@ export const PrefixedLeagueTable = async ({
     console.log("visit");
   }
 
-  const typeColumns = columnsPerType[table.type as TTableType];
+  const typeColumns: string[] = columnsPerType[table.type as TTableType];
+
+  const defaultSorting = typeColumns.includes("pts") ? "pts" : "w";
 
   const tableColumns: GridColDef[] = typeColumns.map((column) => ({
     field: column,
@@ -82,7 +84,7 @@ export const PrefixedLeagueTable = async ({
         columns={columns}
         initialState={{
           sorting: {
-            sortModel: [{ field: "pts", sort: "desc" }],
+            sortModel: [{ field: defaultSorting, sort: "desc" }],
           },
         }}
       />
