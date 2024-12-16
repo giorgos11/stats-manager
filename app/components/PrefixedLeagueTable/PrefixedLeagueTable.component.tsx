@@ -77,7 +77,15 @@ export const PrefixedLeagueTable = async ({
       >
         {table.name} - {table.season}
       </Typography>
-      <DataGrid rows={rows} columns={columns} />
+      <DataGrid
+        rows={rows}
+        columns={columns}
+        initialState={{
+          sorting: {
+            sortModel: [{ field: "pts", sort: "desc" }],
+          },
+        }}
+      />
     </Box>
   );
 };

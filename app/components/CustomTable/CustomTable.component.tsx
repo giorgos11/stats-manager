@@ -91,6 +91,11 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
         rows={rows as TRow[]}
         columns={columns}
         processRowUpdate={updateStats}
+        initialState={{
+          sorting: {
+            sortModel: [{ field: tableColumns[0].field, sort: "desc" }],
+          },
+        }}
       />
     </Box>
   );
