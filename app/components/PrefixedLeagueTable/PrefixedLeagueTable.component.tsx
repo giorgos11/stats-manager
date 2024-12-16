@@ -27,7 +27,7 @@ export const PrefixedLeagueTable = async ({
   const stats = await getStatsByTableId({ tableId: table.id });
 
   if (!isAdmin) {
-    console.log("visit");
+    console.log("todo actions");
   }
 
   const typeColumns: string[] = columnsPerType[table.type as TTableType];

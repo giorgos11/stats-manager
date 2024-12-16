@@ -6,3 +6,7 @@ body {
 .cl-button__manageAccount {
   display: none !important;
 }
+
+.MuiDataGrid-footerContainer {
+  display: none !important;
+}
