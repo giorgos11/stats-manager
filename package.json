@@ -23,7 +23,7 @@
     "@mui/x-data-grid": "^7.23.1",
     "@prisma/client": "^5.22.0",
     "@vercel/postgres": "^0.10.0",
-    "next": "^15.1.1-canary.6",
+    "next": "^15.1.1-canary.7",
     "next-intl": "^3.25.3",
     "react": "19.0.0-rc-02c0e824-20241028",
     "react-dom": "19.0.0-rc-02c0e824-20241028"

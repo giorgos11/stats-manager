@@ -99,5 +99,12 @@
         "gd": "SD"
       }
     }
+  },
+  "fixtures": {
+    "create": "Create fixtures",
+    "selectTeam": "Select team",
+    "homeTeam": "Home team",
+    "awayTeam": "Away team",
+    "team": "Ομάδα"
   }
 }

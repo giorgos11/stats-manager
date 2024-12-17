@@ -10,7 +10,6 @@ import { getStatsByTableId } from "@/utils/stats";
 import { Box, Typography } from "@mui/material";
 import { DataGrid, GridColDef, GridRowsProp } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
-import { redirect } from "next/navigation";
 
 interface ICustomTable {
   table: Tables;
@@ -22,11 +21,10 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
   const stats = (await getStatsByTableId({ tableId: table.id })) as TStats[];
   const user = await getUserByClerkID();
 
-  if (isAdmin && !participants.length)
-    return redirect(`/${user?.url}/${table.id}/participants`);
+  if (isAdmin && !participants.length && user)
+    return <>TODO: no participants must redirect</>;
 
-  if (isAdmin && !stats.length)
-    return redirect(`/${user?.url}/${table.id}/custom-stats`);
+  if (isAdmin && !stats.length) return <>TODO: no stats must redirect</>;
 
   if (!isAdmin && (!participants.length || !stats.length)) {
     return (

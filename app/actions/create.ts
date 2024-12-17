@@ -55,17 +55,17 @@ export async function createTable(formData: FormData) {
     userId: user.id,
     groupedWith,
   };
+  let table = { id: "" };
   try {
-    const table = await prisma.tables.create({ data });
+    table = await prisma.tables.create({ data });
     await revalidateProfileTables({ profileUrl: user.url });
     await revalidateUserTablesById();
     // if user grouped the new table we should revalidate the request that returns
     // grouped tables of that table
     await revalidateTableAndGroupedTablesById({ tableId: groupedWith });
-
-    redirect(`${user.url}/${table.id}/participants`); //TODO: test this
   } catch (error) {
     console.error("Error creating table:", error);
     throw new Error("Failed to create the table. Please try again.");
   }
+  redirect(`${user.url}/${table.id}/participants`); //TODO: test this
 }
