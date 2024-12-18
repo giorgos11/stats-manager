@@ -1,8 +1,7 @@
 import { TRow, updateStats } from "@/app/actions/updateTable";
 import { p18 } from "@/constants/css";
 import { nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
-import { TStats } from "@/types/stats";
-import { TParticipantStats } from "@/types/tableType";
+import { TStat, TStats } from "@/types/stats";
 import { getUserByClerkID } from "@/utils/auth";
 import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -53,7 +52,7 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
   const rows: GridRowsProp = participants.map((participant) => {
     const participantStats = stats.find(
       (stat) => stat.participantId === participant.id,
-    ) as TParticipantStats;
+    )?.stats as TStat[];
 
     const values = tableColumns.reduce(
       (acc, column) => {

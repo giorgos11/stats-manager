@@ -1,9 +1,13 @@
 "use server";
 
+import { TStats } from "@/types/stats";
+import { TTableType } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
-import { revalidateFixturesByTableId } from "@/utils/fixtures";
-import { getUserTables } from "@/utils/tables";
+import { getFixtureById, revalidateFixturesByTableId } from "@/utils/fixtures";
+import { getStatsByTableId, getUpdatedStats } from "@/utils/stats";
+import { getTableById, getUserTables } from "@/utils/tables";
+import { Fixtures, Tables } from "@prisma/client";
 import { redirect } from "next/navigation";
 
 export async function addFixture(formData: FormData) {
@@ -64,24 +68,58 @@ export async function addResults(formData: FormData) {
     }
   }
 
-  const updates = fixturesIds
-    .map((fixtureId, index) => {
-      if (homeGoals[index] === "" || awayGoals[index] === "") {
-        return false;
-      }
-      if (isNaN(Number(homeGoals[index])) || isNaN(Number(awayGoals[index]))) {
-        return false;
-      }
-
-      return prisma.fixtures.update({
-        where: { id: fixtureId },
-        data: { homeGoals: homeGoals[index], awayGoals: awayGoals[index] },
-      });
-    })
-    .filter(Boolean);
-
   try {
-    await Promise.all(updates);
+    let data: { [key: string]: { homeGoals: string; awayGoals: string } } = {};
+    const fixturesUpdates = fixturesIds
+      .map((fixtureId, index) => {
+        if (homeGoals[index] === "" || awayGoals[index] === "") {
+          return false;
+        }
+        if (
+          isNaN(Number(homeGoals[index])) ||
+          isNaN(Number(awayGoals[index]))
+        ) {
+          return false;
+        }
+
+        data = {
+          ...data,
+          [fixtureId]: {
+            homeGoals: homeGoals[index],
+            awayGoals: awayGoals[index],
+          },
+        };
+
+        return prisma.fixtures.update({
+          where: { id: fixtureId },
+          data: { homeGoals: homeGoals[index], awayGoals: awayGoals[index] },
+        });
+      })
+      .filter(Boolean);
+
+    const table = (await getTableById({ tableId })) as Tables;
+    const stats = (await getStatsByTableId({ tableId })) as TStats[];
+
+    const tablesUpdatedStats = Object.keys(data).map(async (id) => {
+      const fixture = (await getFixtureById({ id })) as Fixtures;
+      const homeParticipantStats = stats.find(
+        (stat) => stat.participantId === fixture.homeTeamId,
+      )?.stats;
+      const awayParticipantStats = stats.find(
+        (stat) => stat.participantId === fixture.awayTeamId,
+      )?.stats;
+
+      return getUpdatedStats({
+        type: table.type as TTableType,
+        homeParticipantStats,
+        awayParticipantStats,
+        homeGoals: data[id].homeGoals,
+        awayGoals: data[id].awayGoals,
+      });
+    });
+
+    // await Promise.all(fixturesUpdates);
+
     //TODO calc the ranking for this fixtures! depends on table type
     revalidateFixturesByTableId({ tableId });
   } catch (error) {

@@ -9,3 +9,14 @@ export type TStats = {
   tableId: string;
   participantId: string;
 };
+
+export type TColumn = {
+  gp: number;
+  w: number;
+  l: number;
+  gf: number;
+  ga: number;
+  gd: number;
+  d?: number;
+  pts?: number;
+};
