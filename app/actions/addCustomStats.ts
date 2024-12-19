@@ -47,7 +47,7 @@ export async function addCustomStats(
 
     return "success";
   } catch (error) {
-    console.error("Error creating table:", error);
+    console.error("Error adding custom stats:", error);
     return "error";
   }
 }
