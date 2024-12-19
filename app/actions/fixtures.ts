@@ -34,7 +34,7 @@ export async function addFixture(formData: FormData) {
   }
 
   if (homeTeamId === awayTeamId) {
-    throw new Error("errorMessages.wrongFixture");
+    throw new Error("errorMessages.wrongFixture"); //TODO add custom error messages
   }
 
   const data = {
