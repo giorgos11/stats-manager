@@ -28,3 +28,27 @@ export const revalidateParticipantsByTableId = async ({
 }: TParticipantsByTableId) => {
   revalidateTag(`participantsOf:${tableId}`);
 };
+
+type TParticipantsById = {
+  id: string;
+};
+
+export const getParticipantsById = async ({ id }: TParticipantsById) => {
+  "use cache";
+  cacheTag(`participantsById:${id}`); // cache per table id
+  try {
+    const participants = await prisma.participant.findUnique({
+      where: {
+        id,
+      },
+    });
+    return participants;
+  } catch (error) {
+    console.error("Error fetching participants", error);
+    throw new Error("Failed to fetch participants");
+  }
+};
+
+export const revalidateParticipantsById = async ({ id }: TParticipantsById) => {
+  revalidateTag(`participantsById:${id}`);
+};

@@ -20,6 +20,10 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
   const stats = (await getStatsByTableId({ tableId: table.id })) as TStats[];
   const user = await getUserByClerkID();
 
+  if (stats[0].stats[0].name === "") {
+    return <>TODO: must add stats names first</>;
+  }
+
   if (isAdmin && !participants.length && user)
     return <>TODO: no participants must redirect</>;
 

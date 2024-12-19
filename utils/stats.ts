@@ -1,5 +1,5 @@
 import { commonColumns, footballColumns } from "@/constants/tableColumns";
-import { TColumn, TStat } from "@/types/stats";
+import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { unstable_cacheTag as cacheTag, revalidateTag } from "next/cache";
 import { getColumnValue } from "./columns";
@@ -32,6 +32,35 @@ export const revalidateStatsByTableId = async ({
   revalidateTag(`statsOf:${tableId}`);
 };
 
+// type TStatsByParticipantId = {
+//   id: string;
+// };
+
+// export const getStatsByParticipantId = async ({
+//   id,
+// }: TStatsByParticipantId) => {
+//   "use cache";
+//   cacheTag(`participantStats:${id}`); // cache per table id
+
+//   try {
+//     const stats = await prisma.stats.findUnique({
+//       where: {
+//         participantId: id,
+//       },
+//     });
+//     return stats;
+//   } catch (error) {
+//     console.error("Error creating table:", error);
+//     throw new Error("Failed to get stats. Please try again.");
+//   }
+// };
+
+// export const revalidateStatsByParticipantId = async ({
+//   id,
+// }: TStatsByParticipantId) => {
+//   revalidateTag(`participantStats:${id}`);
+// };
+
 type TGetUpdatedStats = {
   type: TTableType;
   homeParticipantStats: TStat[] | undefined;
@@ -41,8 +70,8 @@ type TGetUpdatedStats = {
 };
 
 type TCurrentStats = {
-  home: TColumn;
-  away: TColumn;
+  home: TStat[];
+  away: TStat[];
 };
 
 export const getUpdatedStats = ({
@@ -99,21 +128,27 @@ export const getUpdatedStats = ({
 
       return {
         ...acc,
-        home: {
+        home: [
           ...acc.home,
-          [column]:
-            currentHomeValues +
-            additionHome[column as keyof typeof additionHome],
-        },
-        away: {
+          {
+            name: column,
+            value:
+              currentHomeValues +
+              additionHome[column as keyof typeof additionHome],
+          },
+        ],
+        away: [
           ...acc.away,
-          [column]:
-            currentAwayValues +
-            additionAway[column as keyof typeof additionAway],
-        },
+          {
+            name: column,
+            value:
+              currentAwayValues +
+              additionAway[column as keyof typeof additionAway],
+          },
+        ],
       };
     },
-    { home: {}, away: {} } as TCurrentStats,
+    { home: [], away: [] } as TCurrentStats,
   );
 
   return updatedStats;

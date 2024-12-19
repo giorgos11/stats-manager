@@ -5,7 +5,11 @@ import { TTableType } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import { getFixtureById, revalidateFixturesByTableId } from "@/utils/fixtures";
-import { getStatsByTableId, getUpdatedStats } from "@/utils/stats";
+import {
+  getStatsByTableId,
+  getUpdatedStats,
+  revalidateStatsByTableId,
+} from "@/utils/stats";
 import { getTableById, getUserTables } from "@/utils/tables";
 import { Fixtures, Tables } from "@prisma/client";
 import { redirect } from "next/navigation";
@@ -70,6 +74,7 @@ export async function addResults(formData: FormData) {
 
   try {
     let data: { [key: string]: { homeGoals: string; awayGoals: string } } = {};
+
     const fixturesUpdates = fixturesIds
       .map((fixtureId, index) => {
         if (homeGoals[index] === "" || awayGoals[index] === "") {
@@ -100,28 +105,50 @@ export async function addResults(formData: FormData) {
     const table = (await getTableById({ tableId })) as Tables;
     const stats = (await getStatsByTableId({ tableId })) as TStats[];
 
-    const tablesUpdatedStats = Object.keys(data).map(async (id) => {
-      const fixture = (await getFixtureById({ id })) as Fixtures;
-      const homeParticipantStats = stats.find(
-        (stat) => stat.participantId === fixture.homeTeamId,
-      )?.stats;
-      const awayParticipantStats = stats.find(
-        (stat) => stat.participantId === fixture.awayTeamId,
-      )?.stats;
+    const participantsUpdatedStats = await Promise.all(
+      Object.keys(data).map(async (id) => {
+        const fixture = (await getFixtureById({ id })) as Fixtures;
+        const homeParticipantStats = stats.find(
+          (stat) => stat.participantId === fixture.homeTeamId,
+        )?.stats;
+        const awayParticipantStats = stats.find(
+          (stat) => stat.participantId === fixture.awayTeamId,
+        )?.stats;
 
-      return getUpdatedStats({
-        type: table.type as TTableType,
-        homeParticipantStats,
-        awayParticipantStats,
-        homeGoals: data[id].homeGoals,
-        awayGoals: data[id].awayGoals,
+        const updatedStats = getUpdatedStats({
+          type: table.type as TTableType,
+          homeParticipantStats,
+          awayParticipantStats,
+          homeGoals: data[id].homeGoals,
+          awayGoals: data[id].awayGoals,
+        });
+
+        return {
+          ...updatedStats,
+          homeTeamId: fixture.homeTeamId,
+          awayTeamId: fixture.awayTeamId,
+        };
+      }),
+    );
+
+    participantsUpdatedStats.forEach(async (participantStats) => {
+      const { home, away, homeTeamId, awayTeamId } = participantStats;
+
+      await prisma.stats.update({
+        where: { tableId, participantId: homeTeamId },
+        data: { stats: home },
+      });
+
+      await prisma.stats.update({
+        where: { tableId, participantId: awayTeamId },
+        data: { stats: away },
       });
     });
 
-    // await Promise.all(fixturesUpdates);
+    await Promise.all(fixturesUpdates);
 
-    //TODO calc the ranking for this fixtures! depends on table type
     revalidateFixturesByTableId({ tableId });
+    revalidateStatsByTableId({ tableId });
   } catch (error) {
     console.error("Error on fixtures update", error);
     throw new Error("Error on fixtures update");
