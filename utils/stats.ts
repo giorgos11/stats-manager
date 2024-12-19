@@ -32,35 +32,6 @@ export const revalidateStatsByTableId = async ({
   revalidateTag(`statsOf:${tableId}`);
 };
 
-// type TStatsByParticipantId = {
-//   id: string;
-// };
-
-// export const getStatsByParticipantId = async ({
-//   id,
-// }: TStatsByParticipantId) => {
-//   "use cache";
-//   cacheTag(`participantStats:${id}`); // cache per table id
-
-//   try {
-//     const stats = await prisma.stats.findUnique({
-//       where: {
-//         participantId: id,
-//       },
-//     });
-//     return stats;
-//   } catch (error) {
-//     console.error("Error creating table:", error);
-//     throw new Error("Failed to get stats. Please try again.");
-//   }
-// };
-
-// export const revalidateStatsByParticipantId = async ({
-//   id,
-// }: TStatsByParticipantId) => {
-//   revalidateTag(`participantStats:${id}`);
-// };
-
 type TGetUpdatedStats = {
   type: TTableType;
   homeParticipantStats: TStat[] | undefined;
