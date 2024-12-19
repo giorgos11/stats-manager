@@ -13,7 +13,6 @@ interface IResults {
 export default async function Results({ params }: IResults) {
   const { tableId, profileUrl } = await params;
 
-  // const t = await getTranslations();
   const user = await getUserByClerkID();
 
   if (!tableId || !user) return null;
