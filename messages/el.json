@@ -105,8 +105,8 @@
   "fixtures": {
     "create": "Δημιούργησε τις αγωνιστικές",
     "selectTeam": "Διάλεξε ομάδα",
-    "homeTeam": "Ομάδα εντός",
-    "awayTeam": "Ομάδα εκτός",
+    "homeTeam": "Αντίπαλος 1",
+    "awayTeam": "Αντίπαλος 2",
     "team": "Team"
   }
 }
