@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   experimental: {
     dynamicIO: true,
+    authInterrupts: true,
   },
 };
 

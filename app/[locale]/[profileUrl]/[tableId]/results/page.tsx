@@ -5,6 +5,7 @@ import { getUserByClerkID } from "@/utils/auth";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { Box, Typography } from "@mui/material";
+import { getTranslations } from "next-intl/server";
 
 interface IResults {
   params: Promise<{ profileUrl: string; tableId: string }>;
@@ -15,9 +16,9 @@ export default async function Results({ params }: IResults) {
 
   const user = await getUserByClerkID();
 
-  if (!tableId || !user) return null;
+  const isAdmin = user?.url === profileUrl;
 
-  if (user.url !== profileUrl) return <>Non auth</>; //TODO build a non auth component
+  const t = await getTranslations();
 
   const participants = await getParticipantsByTableId({ tableId });
   const fixtures = await getFixturesByTableId({ tableId });
@@ -37,19 +38,23 @@ export default async function Results({ params }: IResults) {
         alignItems: "center",
       }}
     >
-      <Typography
-        fontWeight={500}
-        fontSize={p18}
-        textAlign="center"
-        padding="16px"
-      >
-        add results
-      </Typography>
-      <AddResults
-        upcomingFixtures={upcomingFixtures}
-        participants={participants}
-        tableId={tableId}
-      />
+      {isAdmin && (
+        <>
+          <Typography
+            fontWeight={500}
+            fontSize={p18}
+            textAlign="center"
+            padding="16px"
+          >
+            {t("results.add")}
+          </Typography>
+          <AddResults
+            upcomingFixtures={upcomingFixtures}
+            participants={participants}
+            tableId={tableId}
+          />
+        </>
+      )}
 
       <Typography
         fontWeight={500}
@@ -58,7 +63,7 @@ export default async function Results({ params }: IResults) {
         padding="16px"
         marginTop="24px"
       >
-        results
+        {t("results.view")}
       </Typography>
 
       <ViewResults participants={participants} fixtures={pastFixtures} />

@@ -18,7 +18,6 @@ export const CreateFixtures = ({ participants, tableId }: ICreateFixtures) => {
     <Form action={addFixture}>
       <FormControl
         sx={{
-          marginY: "20px",
           display: "flex",
           flexDirection: "column",
           gap: "16px",
