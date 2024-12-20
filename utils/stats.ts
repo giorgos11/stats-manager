@@ -1,4 +1,4 @@
-import { commonColumns, footballColumns } from "@/constants/tableColumns";
+import { columnsPerType } from "@/constants/tableColumns";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { unstable_cacheTag as cacheTag, revalidateTag } from "next/cache";
@@ -52,7 +52,7 @@ export const getUpdatedStats = ({
   homeGoals,
   awayGoals,
 }: TGetUpdatedStats) => {
-  const columns = type === "football" ? footballColumns : commonColumns;
+  const columns = columnsPerType[type];
 
   const additionHome = {
     gp: 1,
