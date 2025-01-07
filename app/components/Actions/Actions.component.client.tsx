@@ -1,7 +1,6 @@
 "use client";
 
 import { p16 } from "@/constants/css";
-import AddIcon from "@mui/icons-material/Add";
 import MenuIcon from "@mui/icons-material/Menu";
 import { Box, IconButton, Menu, MenuItem, Typography } from "@mui/material";
 import { Tables } from "@prisma/client";
@@ -40,44 +39,30 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
         {isAdmin && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/participants`}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                <AddIcon />
-                <Typography fontSize={p16}>
-                  {t("actions.participants")}
-                </Typography>
-              </Box>
+              <Typography fontSize={p16}>
+                {t("actions.participants")}
+              </Typography>
             </Link>
           </MenuItem>
         )}
         {table.type !== "custom" && isAdmin && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/fixtures`}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                <AddIcon />
-                <Typography fontSize={p16}>{t("actions.fixtures")}</Typography>
-              </Box>
+              <Typography fontSize={p16}>{t("actions.fixtures")}</Typography>
             </Link>
           </MenuItem>
         )}
         {table.type !== "custom" && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/results`}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                <AddIcon />
-                <Typography fontSize={p16}>{t("actions.results")}</Typography>
-              </Box>
+              <Typography fontSize={p16}>{t("actions.results")}</Typography>
             </Link>
           </MenuItem>
         )}
         {table.type === "custom" && isAdmin && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/custom-stats`}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                <AddIcon />
-                <Typography fontSize={p16}>
-                  {t("actions.customStats")}
-                </Typography>
-              </Box>
+              <Typography fontSize={p16}>{t("actions.customStats")}</Typography>
             </Link>
           </MenuItem>
         )}

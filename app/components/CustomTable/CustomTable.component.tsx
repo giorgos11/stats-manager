@@ -108,7 +108,7 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
             {table.name} - {table.season}
           </Typography>
         </Tooltip>
-        <Actions table={table} isAdmin={isAdmin} />
+        {isAdmin && <Actions table={table} isAdmin={isAdmin} />}
       </Box>
       <DataGrid
         rows={rows as TRow[]}
