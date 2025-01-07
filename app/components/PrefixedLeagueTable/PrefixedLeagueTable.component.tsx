@@ -9,10 +9,11 @@ import { TTableType } from "@/types/tableType";
 import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
-import { Box, Typography } from "@mui/material";
+import { Box, Tooltip, Typography } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
 import { getTranslations } from "next-intl/server";
+import { Actions } from "../Actions/Actions.component.client";
 
 interface IPrefixedLeagueTable {
   table: Tables;
@@ -52,6 +53,8 @@ export const PrefixedLeagueTable = async ({
     ...tableColumns,
   ];
 
+  const tableWidth = nameColumnWidth + statsColumnWidth * tableColumns.length;
+
   const rows = participants.map((participant) => {
     const participantStats = stats.find(
       (stat) => stat.participantId === participant.id,
@@ -75,11 +78,30 @@ export const PrefixedLeagueTable = async ({
         maxWidth: "90vw",
       }}
     >
-      <Typography
-        sx={{ fontSize: p18, paddingBottom: "12px", fontWeight: "500" }}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
       >
-        {table.name} - {table.season}
-      </Typography>
+        <Tooltip title={`${table.name} - ${table.season}`}>
+          <Typography
+            sx={{
+              fontSize: p18,
+              paddingBottom: "12px",
+              fontWeight: "500",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+              maxWidth: `calc(${tableWidth}px - 40px)`,
+            }}
+          >
+            {table.name} - {table.season}
+          </Typography>
+        </Tooltip>
+        <Actions table={table} isAdmin={isAdmin} />
+      </Box>
       <DataGrid
         rows={rows}
         columns={columns}

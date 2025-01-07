@@ -110,5 +110,11 @@
   "results": {
     "add": "Add Result",
     "view": "View Results"
+  },
+  "actions": {
+    "participants": "Participants",
+    "fixtures": "Fixtures",
+    "results": "Results",
+    "customStats": "Custom Stats"
   }
 }

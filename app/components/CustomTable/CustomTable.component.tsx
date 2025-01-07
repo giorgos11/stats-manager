@@ -6,9 +6,10 @@ import { getUserByClerkID } from "@/utils/auth";
 import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
-import { Box, Typography } from "@mui/material";
+import { Box, Tooltip, Typography } from "@mui/material";
 import { DataGrid, GridColDef, GridRowsProp } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
+import { Actions } from "../Actions/Actions.component.client";
 
 interface ICustomTable {
   table: Tables;
@@ -19,6 +20,8 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
   const participants = await getParticipantsByTableId({ tableId: table.id });
   const stats = (await getStatsByTableId({ tableId: table.id })) as TStats[];
   const user = await getUserByClerkID();
+
+  console.log("table", table);
 
   if (stats[0].stats[0].name === "") {
     return <>TODO: must add stats names first</>;
@@ -53,6 +56,8 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
     ...tableColumns,
   ];
 
+  const tableWidth = nameColumnWidth + statsColumnWidth * tableColumns.length;
+
   const rows: GridRowsProp = participants.map((participant) => {
     const participantStats = stats.find(
       (stat) => stat.participantId === participant.id,
@@ -83,11 +88,30 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
         maxWidth: "90vw",
       }}
     >
-      <Typography
-        sx={{ fontSize: p18, paddingBottom: "12px", fontWeight: "500" }}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
       >
-        {table.name} - {table.season}
-      </Typography>
+        <Tooltip title={`${table.name} - ${table.season}`}>
+          <Typography
+            sx={{
+              fontSize: p18,
+              paddingBottom: "12px",
+              fontWeight: "500",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+              maxWidth: `calc(${tableWidth}px - 40px)`,
+            }}
+          >
+            {table.name} - {table.season}
+          </Typography>
+        </Tooltip>
+        <Actions table={table} isAdmin={isAdmin} />
+      </Box>
       <DataGrid
         rows={rows as TRow[]}
         columns={columns}
