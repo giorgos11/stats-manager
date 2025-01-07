@@ -49,6 +49,8 @@ type TGetUserTablesById = {
   userId: string;
 };
 
+// const userTablesCacheKey = (userId: string) => `userTables:${userId}`; // TODO: do it like this to avoid typos for all cache keys
+
 /**
  * Retrieves the tables associated with the current user.
  * This function fetches the tables linked to the user based on their user ID.
