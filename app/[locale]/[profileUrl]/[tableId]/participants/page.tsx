@@ -1,5 +1,5 @@
 import { AccessDenied } from "@/app/components/AccessDenied/AccessDenied.component";
-import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component";
+import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
 import { p18 } from "@/constants/css";
 import { getUserByClerkID } from "@/utils/auth";
 import { getAllTables, getUserTables } from "@/utils/tables";

@@ -35,14 +35,17 @@ model Tables {
   user         User          @relation(fields: [userId], references: [id])
   participants Participant[]
   stats        Stats[]
+  fixtures     Fixtures[]
 }
 
 model Participant {
-  id      String  @id @unique @default(dbgenerated("gen_random_uuid()"))
-  name    String
-  tableId String
-  table   Tables  @relation(fields: [tableId], references: [id])
-  stats   Stats[]
+  id        String     @id @unique @default(dbgenerated("gen_random_uuid()"))
+  name      String
+  tableId   String
+  table     Tables     @relation(fields: [tableId], references: [id])
+  stats     Stats[]
+  homeGames Fixtures[] @relation("HomeTeam")
+  awayGames Fixtures[] @relation("AwayTeam")
 }
 
 model Stats {
@@ -52,4 +55,18 @@ model Stats {
   table         Tables      @relation(fields: [tableId], references: [id])
   participantId String      @unique
   participant   Participant @relation(fields: [participantId], references: [id])
+}
+
+model Fixtures {
+  id         String      @id @unique @default(dbgenerated("gen_random_uuid()"))
+  homeTeamId String
+  awayTeamId String
+  homeTeam   Participant @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam   Participant @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  homeGoals  String?
+  awayGoals  String?
+  createdAt  DateTime    @default(now())
+  tableId    String
+  table      Tables      @relation(fields: [tableId], references: [id])
+  updatedAt  DateTime    @updatedAt
 }

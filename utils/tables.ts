@@ -49,6 +49,8 @@ type TGetUserTablesById = {
   userId: string;
 };
 
+// const userTablesCacheKey = (userId: string) => `userTables:${userId}`; // TODO: do it like this to avoid typos for all cache keys
+
 /**
  * Retrieves the tables associated with the current user.
  * This function fetches the tables linked to the user based on their user ID.
@@ -97,6 +99,60 @@ export const getAllTables = async () => {
     console.error("Error fetching all tables", error);
     return [];
   }
+};
+
+type TGetTableById = {
+  tableId: string;
+};
+
+export const getTableById = async ({ tableId }: TGetTableById) => {
+  "use cache";
+  cacheTag(`tableById:${tableId}`); // cache per table id
+  try {
+    const table = await prisma.tables.findUnique({
+      where: {
+        id: tableId,
+      },
+    });
+
+    return table;
+  } catch (error) {
+    console.error("Error fetching table by id", error);
+    throw new Error("Failed to fetch table by id");
+  }
+};
+
+export const revalidateTableById = async ({ tableId }: TGetTableById) => {
+  revalidateTag(`tableById:${tableId}`);
+};
+
+type TGetGroupedTablesById = {
+  tableId: string;
+};
+
+export const getGroupedTablesById = async ({
+  tableId,
+}: TGetGroupedTablesById) => {
+  "use cache";
+  cacheTag(`groupedTablesById:${tableId}`); // cache per table id
+  try {
+    const table = await prisma.tables.findMany({
+      where: {
+        groupedWith: tableId,
+      },
+    });
+
+    return table;
+  } catch (error) {
+    console.error("Error fetching table by id", error);
+    throw new Error("Failed to fetch table by id");
+  }
+};
+
+export const revalidateGroupedTablesById = async ({
+  tableId,
+}: TGetTableById) => {
+  revalidateTag(`groupedTablesById:${tableId}`);
 };
 
 type TGetTableAndGroupTableById = {

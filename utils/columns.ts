@@ -1,18 +1,13 @@
+import { TStat } from "@/types/stats";
+
 interface IColumnValue {
-  participantStats:
-    | {
-        stats: [{ name: string; value: string }];
-        tableId: string;
-        id: string;
-        participantId: string;
-      }
-    | undefined;
+  participantStats: TStat[] | undefined;
   column: string;
 }
 
 export const getColumnValue = ({ participantStats, column }: IColumnValue) => {
   if (!participantStats) return 0;
 
-  const stat = participantStats.stats.find((stat) => stat.name === column);
+  const stat = participantStats.find((stat) => stat.name === column);
   return stat?.value ? Number(stat.value) : 0;
 };

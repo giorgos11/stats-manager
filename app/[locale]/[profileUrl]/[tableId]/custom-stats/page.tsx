@@ -1,6 +1,7 @@
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component";
 import { p18 } from "@/constants/css";
 import { getUserByClerkID } from "@/utils/auth";
+import { getTableById } from "@/utils/tables";
 import { Box, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
@@ -11,10 +12,17 @@ interface ICustomStats {
 export default async function CustomStats({ params }: ICustomStats) {
   const { tableId, profileUrl } = await params;
 
+  const table = await getTableById({ tableId });
+
+  if (!table) return <>TODO no table found</>;
+
+  if (table?.type !== "custom")
+    return <>TODO build a non custom table component</>;
+
   const t = await getTranslations();
   const user = await getUserByClerkID();
 
-  if (!tableId || !user) return null;
+  if (!user) return <>TODO no user found</>;
 
   if (user.url !== profileUrl) return <>Non auth</>; //TODO build a non auth component
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { addParticipants } from "@/app/actions/addParticipants";
+import { addParticipants } from "@/app/actions/participants";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import {
@@ -29,6 +29,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
   const router = useRouter();
   const [participants, setParticipants] = useState([""]);
   const { showSnackbar } = useSnackbar();
+
   const [message, formAction, isPending] = useActionState(
     addParticipants,
     null,

@@ -1,16 +1,18 @@
-export const football = ["gp", "w", "d", "l", "gf", "ga", "gd", "pts"];
+export const commonColumns = ["gp", "w", "l", "gf", "ga", "gd"];
 
-export const basketball = ["gp", "w", "l", "gf", "ga", "gd"];
+export const footballColumns = ["gp", "w", "d", "l", "gf", "ga", "gd", "pts"];
 
-export const volley = ["gp", "w", "l", "gf", "ga", "gd"];
+export const basketballColumns = commonColumns;
 
-export const tennis = ["gp", "w", "l", "gf", "ga", "gd"];
+export const volleyColumns = commonColumns;
+
+export const tennisColumns = commonColumns;
 
 export const columnsPerType = {
-  football,
-  basketball,
-  volley,
-  tennis,
+  football: footballColumns,
+  basketball: basketballColumns,
+  volley: volleyColumns,
+  tennis: tennisColumns,
   custom: [],
 };
 

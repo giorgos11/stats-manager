@@ -4,7 +4,8 @@ import {
   nameColumnWidth,
   statsColumnWidth,
 } from "@/constants/tableColumns";
-import { TParticipantStats, TTableType } from "@/types/tableType";
+import { TStat } from "@/types/stats";
+import { TTableType } from "@/types/tableType";
 import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
@@ -27,7 +28,7 @@ export const PrefixedLeagueTable = async ({
   const stats = await getStatsByTableId({ tableId: table.id });
 
   if (!isAdmin) {
-    console.log("visit");
+    console.log("todo actions");
   }
 
   const typeColumns: string[] = columnsPerType[table.type as TTableType];
@@ -54,7 +55,7 @@ export const PrefixedLeagueTable = async ({
   const rows = participants.map((participant) => {
     const participantStats = stats.find(
       (stat) => stat.participantId === participant.id,
-    ) as TParticipantStats;
+    )?.stats as TStat[];
 
     const values = typeColumns.reduce((acc, column) => {
       const value = getColumnValue({ participantStats, column });
