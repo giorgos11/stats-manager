@@ -97,7 +97,6 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
           <Typography
             sx={{
               fontSize: p18,
-              paddingBottom: "12px",
               fontWeight: "500",
               textOverflow: "ellipsis",
               overflow: "hidden",

@@ -89,7 +89,6 @@ export const PrefixedLeagueTable = async ({
           <Typography
             sx={{
               fontSize: p18,
-              paddingBottom: "12px",
               fontWeight: "500",
               textOverflow: "ellipsis",
               overflow: "hidden",
