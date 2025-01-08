@@ -41,6 +41,7 @@ export const CreateNewOptions = async () => {
           display: "flex",
           alignItems: "center",
           gap: "8px",
+          marginTop: "16px",
         }}
       >
         <Typography variant="body1">
