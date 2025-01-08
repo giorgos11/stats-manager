@@ -1,10 +1,9 @@
 import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
-import { AppBar, Box, Toolbar, Typography } from "@mui/material";
+import { AppBar, Box, Link, Toolbar, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
 import { CustomUserButton } from "../CustomUserButton/CustomUserButton.component.client";
 import { LanguageSwitcher } from "../LanguageSwitcher/LanguageSwitcher.component.client";
 

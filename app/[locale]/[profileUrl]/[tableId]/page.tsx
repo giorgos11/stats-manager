@@ -45,9 +45,7 @@ export default async function TableView({ params }: ITableView) {
       }}
     >
       {table.type !== "custom" ? (
-        <>
-          <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
-        </>
+        <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
       ) : (
         <CustomTable table={table} isAdmin={isAdmin} />
       )}

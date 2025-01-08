@@ -27,7 +27,7 @@ export default async function Results({ params }: IResults) {
     (fixture) => fixture.homeGoals === null,
   );
 
-  const pastFixtures = fixtures.filter((fixture) => fixture.homeGoals);
+  const pastFixtures = fixtures.filter((fixture) => fixture.homeGoals !== null);
 
   return (
     <Box

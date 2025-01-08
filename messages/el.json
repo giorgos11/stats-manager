@@ -112,5 +112,11 @@
   "results": {
     "add": "Προσθήκη αποτελεσμάτων",
     "view": "Αποτελέσματα"
+  },
+  "actions": {
+    "participants": "Συμμετέχοντες",
+    "fixtures": "Αγωνιστικές",
+    "results": "Αποτελέσματα",
+    "customStats": "Custom στατιστικά"
   }
 }
