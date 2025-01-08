@@ -1,5 +1,4 @@
 import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
-import { h1FontSize } from "@/constants/css";
 import { TTableType } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
@@ -21,7 +20,7 @@ export default async function CreateOptions({ searchParams }: ICreateOptions) {
         alignItems: "center",
       }}
     >
-      <Typography marginTop="16px" fontSize={h1FontSize} textAlign="center">
+      <Typography marginTop="16px" variant="h1" textAlign="center">
         {t("create.label")}
       </Typography>
       <CreateNewForm defaultType={type} />

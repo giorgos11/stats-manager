@@ -1,5 +1,4 @@
 import { CreateFixtures } from "@/app/components/CreateFixtures/CreateFixtures.component.client";
-import { p18 } from "@/constants/css";
 import { getUserByClerkID } from "@/utils/auth";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { Box, Typography } from "@mui/material";
@@ -32,7 +31,7 @@ export default async function Fixtures({ params }: IFixtures) {
     >
       <Typography
         fontWeight={500}
-        fontSize={p18}
+        variant="body1"
         textAlign="center"
         padding="16px"
       >

@@ -1,4 +1,3 @@
-import { p16, p18 } from "@/constants/css";
 import { mappedErrors } from "@/constants/errors";
 import { Box, Button, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
@@ -24,11 +23,11 @@ export const DefaultError = ({ onClick, message }: IDefaultError) => {
         padding: "16px",
       }}
     >
-      <Typography fontSize={p18} textAlign="center">
+      <Typography variant="body1" textAlign="center">
         {t("errorMessages.somethingWentWrong")}
       </Typography>
       {showMessage && (
-        <Typography fontSize={p16} textAlign="center">
+        <Typography variant="body2" textAlign="center">
           {t(message)}
         </Typography>
       )}

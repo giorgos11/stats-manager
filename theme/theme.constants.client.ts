@@ -15,6 +15,18 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: roboto.style.fontFamily,
+    h1: {
+      fontSize: "20px",
+    },
+    body1: {
+      fontSize: "18px",
+    },
+    body2: {
+      fontSize: "16px",
+    },
+    caption: {
+      fontSize: "14px",
+    },
   },
   components: {
     MuiCssBaseline: {

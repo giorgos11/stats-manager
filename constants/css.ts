@@ -1,6 +1,3 @@
-export const h1FontSize = "20px";
-export const p18 = "18px";
-export const p16 = "16px";
 export const p14 = "14px";
 
 export const hoverEffect = {

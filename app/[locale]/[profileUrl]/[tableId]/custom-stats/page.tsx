@@ -1,5 +1,4 @@
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component";
-import { p18 } from "@/constants/css";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableById } from "@/utils/tables";
 import { Box, Typography } from "@mui/material";
@@ -37,7 +36,7 @@ export default async function CustomStats({ params }: ICustomStats) {
     >
       <Typography
         fontWeight={500}
-        fontSize={p18}
+        variant="body1"
         textAlign="center"
         padding="16px"
       >

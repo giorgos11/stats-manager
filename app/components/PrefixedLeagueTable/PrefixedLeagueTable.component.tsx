@@ -1,4 +1,3 @@
-import { p18 } from "@/constants/css";
 import {
   columnsPerType,
   nameColumnWidth,
@@ -87,8 +86,8 @@ export const PrefixedLeagueTable = async ({
       >
         <Tooltip title={`${table.name} - ${table.season}`}>
           <Typography
+            variant="body1"
             sx={{
-              fontSize: p18,
               fontWeight: "500",
               textOverflow: "ellipsis",
               overflow: "hidden",

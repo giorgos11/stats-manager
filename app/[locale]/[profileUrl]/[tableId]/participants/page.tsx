@@ -1,6 +1,5 @@
 import { AccessDenied } from "@/app/components/AccessDenied/AccessDenied.component";
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
-import { p18 } from "@/constants/css";
 import { getUserByClerkID } from "@/utils/auth";
 import { getAllTables, getUserTables } from "@/utils/tables";
 
@@ -41,7 +40,7 @@ export default async function Participants({ params }: IParticipants) {
     >
       <Typography
         fontWeight={500}
-        fontSize={p18}
+        variant="body1"
         textAlign="center"
         padding="16px"
       >

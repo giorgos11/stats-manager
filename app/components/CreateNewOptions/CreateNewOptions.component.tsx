@@ -1,4 +1,3 @@
-import { p18 } from "@/constants/css";
 import { prefixedOptions } from "@/constants/tableTypes";
 import InfoIcon from "@mui/icons-material/Info";
 import { Box, Tooltip, Typography } from "@mui/material";
@@ -18,7 +17,7 @@ export const CreateNewOptions = async () => {
           gap: "8px",
         }}
       >
-        <Typography fontSize={p18}>
+        <Typography variant="body1">
           {t("tablesInfo.infoTexts.fixedTables.label")}
         </Typography>
 
@@ -44,7 +43,7 @@ export const CreateNewOptions = async () => {
           gap: "8px",
         }}
       >
-        <Typography fontSize={p18}>
+        <Typography variant="body1">
           {t("tablesInfo.infoTexts.customTables.label")}
         </Typography>
         <Tooltip

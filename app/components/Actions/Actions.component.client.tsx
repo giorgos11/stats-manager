@@ -1,6 +1,5 @@
 "use client";
 
-import { p16 } from "@/constants/css";
 import MenuIcon from "@mui/icons-material/Menu";
 import { Box, IconButton, Menu, MenuItem, Typography } from "@mui/material";
 import { Tables } from "@prisma/client";
@@ -39,7 +38,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
         {isAdmin && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/participants`}>
-              <Typography fontSize={p16}>
+              <Typography variant="body2">
                 {t("actions.participants")}
               </Typography>
             </Link>
@@ -48,21 +47,23 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
         {table.type !== "custom" && isAdmin && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/fixtures`}>
-              <Typography fontSize={p16}>{t("actions.fixtures")}</Typography>
+              <Typography variant="body2">{t("actions.fixtures")}</Typography>
             </Link>
           </MenuItem>
         )}
         {table.type !== "custom" && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/results`}>
-              <Typography fontSize={p16}>{t("actions.results")}</Typography>
+              <Typography variant="body2">{t("actions.results")}</Typography>
             </Link>
           </MenuItem>
         )}
         {table.type === "custom" && isAdmin && (
           <MenuItem onClick={handleClose}>
             <Link href={`${prefixUrl}/custom-stats`}>
-              <Typography fontSize={p16}>{t("actions.customStats")}</Typography>
+              <Typography variant="body2">
+                {t("actions.customStats")}
+              </Typography>
             </Link>
           </MenuItem>
         )}
