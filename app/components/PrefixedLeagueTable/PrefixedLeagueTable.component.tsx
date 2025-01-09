@@ -27,10 +27,6 @@ export const PrefixedLeagueTable = async ({
   const participants = await getParticipantsByTableId({ tableId: table.id });
   const stats = await getStatsByTableId({ tableId: table.id });
 
-  if (!isAdmin) {
-    console.log("todo actions");
-  }
-
   const typeColumns: string[] = columnsPerType[table.type as TTableType];
 
   const defaultSorting = typeColumns.includes("pts") ? "pts" : "w";
