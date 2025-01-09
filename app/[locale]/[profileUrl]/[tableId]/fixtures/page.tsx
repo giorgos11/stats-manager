@@ -1,7 +1,8 @@
 import { CreateFixtures } from "@/app/components/CreateFixtures/CreateFixtures.component.client";
+import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getParticipantsByTableId } from "@/utils/participants";
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
 interface IFixtures {
@@ -14,9 +15,32 @@ export default async function Fixtures({ params }: IFixtures) {
   const t = await getTranslations();
   const user = await getUserByClerkID();
 
-  if (!tableId || !user) return null;
+  if (!tableId)
+    return (
+      <ErrorHandler messageKey="errorMessages.noTable">
+        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+          {t("errorMessages.returnToHomepage")}
+        </Button>
+      </ErrorHandler>
+    );
 
-  if (user.url !== profileUrl) return <>Non auth</>; //TODO build a non auth component
+  if (!user)
+    return (
+      <ErrorHandler messageKey="errorMessages.noUser">
+        <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
+          {t("header.signIn")}
+        </Button>
+      </ErrorHandler>
+    );
+
+  if (user.url !== profileUrl)
+    return (
+      <ErrorHandler messageKey="errorMessages.notAdmin">
+        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+          {t("errorMessages.returnToHomepage")}
+        </Button>{" "}
+      </ErrorHandler>
+    );
 
   const participants = await getParticipantsByTableId({ tableId });
 

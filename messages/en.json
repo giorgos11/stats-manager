@@ -36,7 +36,7 @@
     "label": "Create a new table!",
     "new": {
       "type": "Type",
-      "name": "League Name",
+      "name": "Table Name",
       "season": "Season",
       "groupTable": "Group with table",
       "groupTableInfo": "Grouping tables can be particularly helpful when organizing related data, such as player stats alongside a specific league table. This approach ensures easier comparison and enhances readability."
@@ -45,12 +45,25 @@
   "submit": "Submit",
   "errorMessages": {
     "somethingWentWrong": "Something went wrong!",
+    "return": "Return",
     "tryAgain": "Try again",
-    "duplicateTable": "There is already a table with this name and season for this type. Please modify the data and try again."
+    "duplicateTable": "There is already a table with this name and season for this type. Please modify the data and try again.",
+    "wrongFixture": "The fixture you are trying to add is not valid. Please check the data and try again.",
+    "noNameColumn": "The table must have a named columns. Please add names first and then try again.",
+    "returnToHomepage": "Return to homepage",
+    "noTable": "Table not found. Please return to the homepage and try again.",
+    "notCustom": "This table is not a custom table. Please return to the table.",
+    "noParticipants": "No participants found. Please return to the homepage and try again.",
+    "noFixtures": "No fixtures found. Please return to the homepage and try again.",
+    "noResults": "No results found. Please return to the homepage and try again.",
+    "noStats": "No stats found. Please add some to view the table!",
+    "userNotFound": "User not found. Please return to the homepage and try again.",
+    "noUser": "User not found. Please sign in or sign up to continue.",
+    "notAdmin": "You are not an admin. Please return to the homepage and try again."
   },
+  "add": "Add",
   "viewDetails": "View Details",
   "edit": "Edit",
-  "accessDenied": "<important>Access Denied:</important> You don't have the necessary permissions to view this content. If you believe this is an error, please contact support or your administrator for assistance.",
   "participants": {
     "title": "Add Participants Data",
     "label": "Participant",

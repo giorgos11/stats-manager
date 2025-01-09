@@ -15,7 +15,7 @@ export async function updateStats(updatedRow: TRow): Promise<TRow> {
 
   const keys = Object.keys(updatedRow);
   if (keys.includes("")) {
-    throw new Error("Must give name to column first"); //TODO map this
+    throw new Error("errorMessages.noNameColumn");
   }
   const stats = keys.filter((key) => key !== "id" && key !== "participant");
 

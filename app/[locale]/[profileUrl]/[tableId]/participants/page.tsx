@@ -1,9 +1,9 @@
-import { AccessDenied } from "@/app/components/AccessDenied/AccessDenied.component";
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
+import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getAllTables, getUserTables } from "@/utils/tables";
 
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
 export async function generateStaticParams() {
@@ -23,11 +23,33 @@ export default async function Participants({ params }: IParticipants) {
 
   const userTable = userTables.find((table) => table.id === tableId);
 
-  if (!userTable || !user) {
-    return <AccessDenied />;
+  if (!user)
+    return (
+      <ErrorHandler messageKey="errorMessages.noUser">
+        <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
+          {t("header.signIn")}
+        </Button>
+      </ErrorHandler>
+    );
+
+  if (!userTable) {
+    return (
+      <ErrorHandler messageKey="errorMessages.noTable">
+        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+          {t("errorMessages.returnToHomepage")}
+        </Button>
+      </ErrorHandler>
+    );
   }
 
-  if (user.url !== profileUrl) return <>Non auth</>; //TODO build a non auth component
+  if (user.url !== profileUrl)
+    return (
+      <ErrorHandler messageKey="errorMessages.notAdmin">
+        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+          {t("errorMessages.returnToHomepage")}
+        </Button>{" "}
+      </ErrorHandler>
+    );
 
   return (
     <Box

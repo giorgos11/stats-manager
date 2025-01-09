@@ -48,7 +48,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
 
     if (message === "error" && !isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
+        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
         true,
         "error",
       );
@@ -57,7 +57,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
 
     if (isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
+        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
         false,
         "error",
       );
