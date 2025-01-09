@@ -1,1 +1,5 @@
-export const mappedErrors = ["errorMessages.duplicateTable"];
+export const mappedErrors = [
+  "errorMessages.duplicateTable",
+  "errorMessages.wrongFixture",
+  "errorMessages.noNameColumn",
+];

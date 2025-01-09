@@ -1,7 +1,8 @@
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component";
+import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableById } from "@/utils/tables";
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
 interface ICustomStats {
@@ -10,20 +11,51 @@ interface ICustomStats {
 
 export default async function CustomStats({ params }: ICustomStats) {
   const { tableId, profileUrl } = await params;
+  const t = await getTranslations();
 
   const table = await getTableById({ tableId });
 
-  if (!table) return <>TODO no table found</>;
+  if (!table)
+    return (
+      <ErrorHandler messageKey="errorMessages.noTable">
+        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+          {t("errorMessages.returnToHomepage")}
+        </Button>
+      </ErrorHandler>
+    );
 
   if (table?.type !== "custom")
-    return <>TODO build a non custom table component</>;
+    return (
+      <ErrorHandler messageKey="errorMessages.notCustom">
+        <Button
+          sx={{ marginTop: "8px" }}
+          href={`/${profileUrl}/${tableId}`}
+          variant="contained"
+        >
+          {t("errorMessages.return")}
+        </Button>
+      </ErrorHandler>
+    );
 
-  const t = await getTranslations();
   const user = await getUserByClerkID();
 
-  if (!user) return <>TODO no user found</>;
+  if (!user)
+    return (
+      <ErrorHandler messageKey="errorMessages.noUser">
+        <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
+          {t("header.signIn")}
+        </Button>
+      </ErrorHandler>
+    );
 
-  if (user.url !== profileUrl) return <>Non auth</>; //TODO build a non auth component
+  if (user.url !== profileUrl)
+    return (
+      <ErrorHandler messageKey="errorMessages.notAdmin">
+        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+          {t("errorMessages.returnToHomepage")}
+        </Button>
+      </ErrorHandler>
+    );
 
   return (
     <Box

@@ -1,6 +1,5 @@
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
 import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
-import { p18 } from "@/constants/css";
 import { getUserByClerkID } from "@/utils/auth";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -42,7 +41,7 @@ export default async function Results({ params }: IResults) {
         <>
           <Typography
             fontWeight={500}
-            fontSize={p18}
+            variant="body1"
             textAlign="center"
             padding="16px"
           >
@@ -58,7 +57,7 @@ export default async function Results({ params }: IResults) {
 
       <Typography
         fontWeight={500}
-        fontSize={p18}
+        variant="body1"
         textAlign="center"
         padding="16px"
         marginTop="24px"

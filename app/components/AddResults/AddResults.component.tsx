@@ -30,7 +30,7 @@ export const AddResults = ({
   );
 
   if (!upcomingFixtures.length) {
-    return <>TODO no upcoming fixtures. Go there to add new</>;
+    return null;
   }
 
   return (

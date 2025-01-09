@@ -1,13 +1,14 @@
 "use server";
 
 import { defaultStatsPerType } from "@/constants/stats";
+import { TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { prisma } from "@/utils/db";
 import {
   getParticipantsByTableId,
   revalidateParticipantsByTableId,
 } from "@/utils/participants";
-import { getStatsByTableId } from "@/utils/stats";
+import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
 import { getUserTables } from "@/utils/tables";
 
 import { Participant } from "@prisma/client";
@@ -21,6 +22,7 @@ export async function addParticipants(
   try {
     const tableId = formData.get("tableId") as string;
     const currentParticipants = await getParticipantsByTableId({ tableId });
+    const currentStats = (await getStatsByTableId({ tableId })) as TStats[];
 
     const currentParticipantsNames = currentParticipants.map((participant) =>
       participant.name.toLocaleLowerCase(),
@@ -69,16 +71,23 @@ export async function addParticipants(
 
     const initialStats = defaultStatsPerType[table.type as TTableType];
 
+    const customTableCurrentStats = currentStats[0]?.stats ?? [];
+    const initialCustomStats = customTableCurrentStats.map((stat) => ({
+      name: stat.name,
+      value: 0,
+    }));
+
     const newParticipantsWithStats = newParticipants.map((participant) => ({
       tableId,
-      stats: initialStats,
+      stats: table.type === "custom" ? initialCustomStats : initialStats,
       participantId: participant.id,
     }));
 
     await prisma.stats.createMany({ data: newParticipantsWithStats });
 
     revalidateParticipantsByTableId({ tableId });
-    getStatsByTableId({ tableId });
+    revalidateStatsByTableId({ tableId });
+    // getStatsByTableId({ tableId });
     return "success";
   } catch (error) {
     console.error("Error creating table:", error);

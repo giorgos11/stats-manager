@@ -1,5 +1,4 @@
 import { TRow, updateStats } from "@/app/actions/updateTable";
-import { p18 } from "@/constants/css";
 import { nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
 import { TStat, TStats } from "@/types/stats";
 import { getUserByClerkID } from "@/utils/auth";
@@ -10,6 +9,7 @@ import { Box, Tooltip, Typography } from "@mui/material";
 import { DataGrid, GridColDef, GridRowsProp } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
 import { Actions } from "../Actions/Actions.component.client";
+import { EmptyTable } from "../EmptyTable/EmptyTable.component";
 
 interface ICustomTable {
   table: Tables;
@@ -21,19 +21,28 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
   const stats = (await getStatsByTableId({ tableId: table.id })) as TStats[];
   const user = await getUserByClerkID();
 
-  if (stats[0].stats[0].name === "") {
-    return <>TODO: must add stats names first</>;
+  if (!participants.length) {
+    const url = user?.url ? `/${user.url}/${table.id}/participants` : "/";
+    return (
+      <EmptyTable
+        title={`${table.name} - ${table.season}`}
+        url={url}
+        buttonLabelKey="add"
+        messageKey="errorMessages.noParticipants"
+      />
+    );
   }
 
-  if (isAdmin && !participants.length && user)
-    return <>TODO: no participants must redirect</>;
-
-  if (isAdmin && !stats.length) return <>TODO: no stats must redirect</>;
-
-  if (!isAdmin && (!participants.length || !stats.length)) {
+  if (!stats.length || !stats[0].stats[0]?.name) {
+    const url = user?.url ? `/${user.url}/${table.id}/custom-stats` : "/";
     return (
-      <Box>Table not ready. Wait for the owner to add participants & stats</Box>
-    ); //TODO: Build this
+      <EmptyTable
+        title={`${table.name} - ${table.season}`}
+        url={url}
+        buttonLabelKey="add"
+        messageKey="errorMessages.noStats"
+      />
+    );
   }
 
   const tableColumns: GridColDef[] = stats[0].stats.map((stat) => ({
@@ -95,8 +104,8 @@ export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
       >
         <Tooltip title={`${table.name} - ${table.season}`}>
           <Typography
+            variant="body1"
             sx={{
-              fontSize: p18,
               fontWeight: "500",
               textOverflow: "ellipsis",
               overflow: "hidden",

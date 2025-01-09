@@ -28,6 +28,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
   const t = useTranslations();
   const router = useRouter();
   const [participants, setParticipants] = useState([""]);
+
   const { showSnackbar } = useSnackbar();
 
   const [message, formAction, isPending] = useActionState(
@@ -54,16 +55,16 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
 
     if (message === "error" && !isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
+        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
         true,
         "error",
-      );
+      ); //TODO: fix loop
       return;
     }
 
     if (isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")}.${t("errorMessages.tryAgain")}`,
+        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
         false,
         "error",
       );
