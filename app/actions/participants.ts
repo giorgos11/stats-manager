@@ -77,9 +77,6 @@ export async function addParticipants(
       value: 0,
     }));
 
-    console.log("initialCustomStats", initialCustomStats);
-    console.log("table.type", table.type);
-
     const newParticipantsWithStats = newParticipants.map((participant) => ({
       tableId,
       stats: table.type === "custom" ? initialCustomStats : initialStats,
