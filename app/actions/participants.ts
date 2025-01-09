@@ -87,7 +87,6 @@ export async function addParticipants(
 
     revalidateParticipantsByTableId({ tableId });
     revalidateStatsByTableId({ tableId });
-    // getStatsByTableId({ tableId });
     return "success";
   } catch (error) {
     console.error("Error creating table:", error);
