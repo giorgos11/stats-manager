@@ -18,7 +18,11 @@ export default async function CustomStats({ params }: ICustomStats) {
   if (!table)
     return (
       <ErrorHandler messageKey="errorMessages.noTable">
-        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+        <Button
+          sx={{ marginTop: "8px" }}
+          href={`/${profileUrl}`}
+          variant="contained"
+        >
           {t("errorMessages.returnToHomepage")}
         </Button>
       </ErrorHandler>
