@@ -14,19 +14,23 @@ import { EmptyTable } from "../EmptyTable/EmptyTable.component";
 interface ICustomTable {
   table: Tables;
   isAdmin: boolean;
+  profileUrl: string;
 }
 
-export const CustomTable = async ({ table, isAdmin }: ICustomTable) => {
+export const CustomTable = async ({
+  table,
+  isAdmin,
+  profileUrl,
+}: ICustomTable) => {
   const participants = await getParticipantsByTableId({ tableId: table.id });
   const stats = (await getStatsByTableId({ tableId: table.id })) as TStats[];
   const user = await getUserByClerkID();
 
   if (!participants.length) {
-    const url = user?.url ? `/${user.url}/${table.id}/participants` : "/";
     return (
       <EmptyTable
         title={`${table.name} - ${table.season}`}
-        url={url}
+        url={`/${profileUrl}/${table.id}/participants`}
         buttonLabelKey="add"
         messageKey="errorMessages.noParticipants"
       />

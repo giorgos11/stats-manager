@@ -48,7 +48,7 @@ export default async function TableView({ params }: ITableView) {
       {table.type !== "custom" ? (
         <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
       ) : (
-        <CustomTable table={table} isAdmin={isAdmin} />
+        <CustomTable table={table} isAdmin={isAdmin} profileUrl={profileUrl} />
       )}
       {!!groupedTables.length &&
         groupedTables.map((groupedTable) => (
@@ -56,7 +56,11 @@ export default async function TableView({ params }: ITableView) {
             {groupedTable.type !== "custom" ? (
               <PrefixedLeagueTable table={groupedTable} isAdmin={isAdmin} />
             ) : (
-              <CustomTable table={groupedTable} isAdmin={isAdmin} />
+              <CustomTable
+                table={groupedTable}
+                isAdmin={isAdmin}
+                profileUrl={profileUrl}
+              />
             )}
           </Fragment>
         ))}
