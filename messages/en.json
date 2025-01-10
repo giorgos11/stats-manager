@@ -64,6 +64,8 @@
   "add": "Add",
   "viewDetails": "View Details",
   "edit": "Edit",
+  "delete": "Delete",
+  "cancel": "Cancel",
   "participants": {
     "title": "Add Participants Data",
     "label": "Participant",
@@ -128,6 +130,7 @@
     "participants": "Participants",
     "fixtures": "Fixtures",
     "results": "Results",
-    "customStats": "Custom Stats"
+    "customStats": "Custom Stats",
+    "deleteTable": "This action will delete the table and all its data. Are you sure you want to proceed?"
   }
 }
