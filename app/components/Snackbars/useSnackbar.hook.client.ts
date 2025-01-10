@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback } from "react";
 import {
   SnackbarContextI,
   useSnackbarContext,
@@ -8,15 +9,18 @@ import {
 export const useSnackbar = () => {
   const { setIsOpen, setMessage, setSeverity } = useSnackbarContext();
 
-  const showSnackbar = (
-    message: string,
-    isVisible: boolean,
-    severity?: SnackbarContextI["severity"],
-  ) => {
-    setMessage(message);
-    setIsOpen(isVisible);
-    setSeverity(severity ?? "success");
-  };
+  const showSnackbar = useCallback(
+    (
+      message: string,
+      isVisible: boolean,
+      severity?: SnackbarContextI["severity"],
+    ) => {
+      setMessage(message);
+      setIsOpen(isVisible);
+      setSeverity(severity ?? "success");
+    },
+    [setIsOpen, setMessage, setSeverity],
+  );
 
   return { showSnackbar };
 };

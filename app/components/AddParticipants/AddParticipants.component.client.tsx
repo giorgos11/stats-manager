@@ -58,7 +58,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
         `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
         true,
         "error",
-      ); //TODO: fix loop
+      );
       return;
     }
 
