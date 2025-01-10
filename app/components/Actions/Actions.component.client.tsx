@@ -29,6 +29,8 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
     setAnchorEl(null);
   };
 
+  if (!isAdmin && table.type === "custom") return null;
+
   return (
     <Box>
       <IconButton onClick={handleClick}>
