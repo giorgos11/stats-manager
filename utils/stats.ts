@@ -9,9 +9,11 @@ type TStatsByTableId = {
   tableId: string;
 };
 
+const statsByTableIdCacheKey = (tableId: string) => `statsOf:${tableId}`;
+
 export const getStatsByTableId = async ({ tableId }: TStatsByTableId) => {
   "use cache";
-  cacheTag(`statsOf:${tableId}`); // cache per table id
+  cacheTag(statsByTableIdCacheKey(tableId)); // cache per table id
 
   try {
     const stats = await prisma.stats.findMany({
@@ -29,7 +31,7 @@ export const getStatsByTableId = async ({ tableId }: TStatsByTableId) => {
 export const revalidateStatsByTableId = async ({
   tableId,
 }: TStatsByTableId) => {
-  revalidateTag(`statsOf:${tableId}`);
+  revalidateTag(statsByTableIdCacheKey(tableId));
 };
 
 type TGetUpdatedStats = {

@@ -6,6 +6,9 @@ type TGetUser = {
   profileUrl: string;
 };
 
+const profileTablesCacheKey = (profileUrl: string) =>
+  `profileTables:${profileUrl}`;
+
 /**
  * Fetches the tables associated with the user of the visited profile.
  * This function determines which tables belong to the user whose profile is being viewed.
@@ -15,7 +18,7 @@ type TGetUser = {
  */
 export const getProfileTables = async ({ profileUrl }: TGetUser) => {
   "use cache";
-  cacheTag(`profileTables:${profileUrl}`); // cache per profileUrl
+  cacheTag(profileTablesCacheKey(profileUrl)); // cache per profileUrl
   try {
     const user = await prisma.user.findUnique({
       where: {
@@ -42,14 +45,14 @@ export const getProfileTables = async ({ profileUrl }: TGetUser) => {
  * @param {string} profileUrl - The URL of the profile the current user is visiting.
  */
 export const revalidateProfileTables = async ({ profileUrl }: TGetUser) => {
-  revalidateTag(`profileTables:${profileUrl}`);
+  revalidateTag(profileTablesCacheKey(profileUrl));
 };
 
 type TGetUserTablesById = {
   userId: string;
 };
 
-// const userTablesCacheKey = (userId: string) => `userTables:${userId}`; // TODO: do it like this to avoid typos for all cache keys
+const userTablesCacheKey = (userId: string) => `userTables:${userId}`;
 
 /**
  * Retrieves the tables associated with the current user.
@@ -60,7 +63,7 @@ type TGetUserTablesById = {
  */
 const getUserTablesById = async ({ userId }: TGetUserTablesById) => {
   "use cache";
-  cacheTag(`userTables:${userId}`); // cache per user
+  cacheTag(userTablesCacheKey(userId)); // cache per user
   try {
     const tables = await prisma.tables.findMany({
       where: {
@@ -79,7 +82,7 @@ const getUserTablesById = async ({ userId }: TGetUserTablesById) => {
  */
 export const revalidateUserTablesById = async () => {
   const user = await getUserByClerkID();
-  revalidateTag(`userTables:${user?.id}`);
+  revalidateTag(userTablesCacheKey(user?.id ?? ""));
 };
 
 export const getUserTables = async () => {
@@ -105,9 +108,11 @@ type TGetTableById = {
   tableId: string;
 };
 
+const tableByIdCacheKey = (tableId: string) => `tableById:${tableId}`;
+
 export const getTableById = async ({ tableId }: TGetTableById) => {
   "use cache";
-  cacheTag(`tableById:${tableId}`); // cache per table id
+  cacheTag(tableByIdCacheKey(tableId)); // cache per table id
   try {
     const table = await prisma.tables.findUnique({
       where: {
@@ -123,18 +128,21 @@ export const getTableById = async ({ tableId }: TGetTableById) => {
 };
 
 export const revalidateTableById = async ({ tableId }: TGetTableById) => {
-  revalidateTag(`tableById:${tableId}`);
+  revalidateTag(tableByIdCacheKey(tableId));
 };
 
 type TGetGroupedTablesById = {
   tableId: string;
 };
 
+const groupedTablesByIdCacheKey = (tableId: string) =>
+  `groupedTablesById:${tableId}`;
+
 export const getGroupedTablesById = async ({
   tableId,
 }: TGetGroupedTablesById) => {
   "use cache";
-  cacheTag(`groupedTablesById:${tableId}`); // cache per table id
+  cacheTag(groupedTablesByIdCacheKey(tableId)); // cache per table id
   try {
     const table = await prisma.tables.findMany({
       where: {
@@ -152,18 +160,21 @@ export const getGroupedTablesById = async ({
 export const revalidateGroupedTablesById = async ({
   tableId,
 }: TGetTableById) => {
-  revalidateTag(`groupedTablesById:${tableId}`);
+  revalidateTag(groupedTablesByIdCacheKey(tableId));
 };
 
 type TGetTableAndGroupTableById = {
   tableId: string;
 };
 
+const tableAndGroupedTablesByIdCacheKey = (tableId: string) =>
+  `tableAndGroup:${tableId}`;
+
 export const getTableAndGroupedTablesById = async ({
   tableId,
 }: TGetTableAndGroupTableById) => {
   "use cache";
-  cacheTag(`tableAndGroup:${tableId}`); // cache per table id
+  cacheTag(tableAndGroupedTablesByIdCacheKey(tableId)); // cache per table id
   try {
     const tables = await prisma.tables.findMany({
       where: {
@@ -185,5 +196,5 @@ type TTableAndGroupedTablesById = {
 export const revalidateTableAndGroupedTablesById = async ({
   tableId,
 }: TTableAndGroupedTablesById) => {
-  revalidateTag(`tableAndGroup:${tableId}`);
+  revalidateTag(tableAndGroupedTablesByIdCacheKey(tableId));
 };

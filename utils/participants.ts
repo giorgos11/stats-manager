@@ -5,11 +5,14 @@ type TParticipantsByTableId = {
   tableId: string;
 };
 
+const participantsByTableIdCacheKey = (tableId: string) =>
+  `participantsOf:${tableId}`;
+
 export const getParticipantsByTableId = async ({
   tableId,
 }: TParticipantsByTableId) => {
   "use cache";
-  cacheTag(`participantsOf:${tableId}`); // cache per table id
+  cacheTag(participantsByTableIdCacheKey(tableId)); // cache per table id
   try {
     const participants = await prisma.participant.findMany({
       where: {
@@ -26,16 +29,18 @@ export const getParticipantsByTableId = async ({
 export const revalidateParticipantsByTableId = async ({
   tableId,
 }: TParticipantsByTableId) => {
-  revalidateTag(`participantsOf:${tableId}`);
+  revalidateTag(participantsByTableIdCacheKey(tableId));
 };
 
 type TParticipantsById = {
   id: string;
 };
 
+const participantsByIdCacheKey = (id: string) => `participantsById:${id}`;
+
 export const getParticipantsById = async ({ id }: TParticipantsById) => {
   "use cache";
-  cacheTag(`participantsById:${id}`); // cache per table id
+  cacheTag(participantsByIdCacheKey(id)); // cache per table id
   try {
     const participants = await prisma.participant.findUnique({
       where: {
@@ -50,5 +55,5 @@ export const getParticipantsById = async ({ id }: TParticipantsById) => {
 };
 
 export const revalidateParticipantsById = async ({ id }: TParticipantsById) => {
-  revalidateTag(`participantsById:${id}`);
+  revalidateTag(participantsByIdCacheKey(id));
 };

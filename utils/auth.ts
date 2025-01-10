@@ -6,9 +6,11 @@ type TGetUser = {
   userId: string;
 };
 
+const userCacheKey = (userId: string) => `user:${userId}`;
+
 const getUser = async ({ userId }: TGetUser) => {
   "use cache";
-  cacheTag(`user:${userId}`); // cache per user
+  cacheTag(userCacheKey(userId)); // cache per user
 
   try {
     const user = await prisma.user.findUnique({
@@ -33,5 +35,5 @@ export const getUserByClerkID = async () => {
 
 export const revalidateUserCache = async () => {
   const { userId } = await auth();
-  revalidateTag(`user:${userId}`);
+  revalidateTag(userCacheKey(userId ?? ""));
 };

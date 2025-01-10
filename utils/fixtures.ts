@@ -6,9 +6,12 @@ type TFixturesByTableId = {
   tableId: string;
 };
 
+const fixturesByTableIdCacheKey = (tableId: string) =>
+  `fixturesByTableId:${tableId}`;
+
 export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
   "use cache";
-  cacheTag(`fixturesByTableId:${tableId}`); // cache per table id
+  cacheTag(fixturesByTableIdCacheKey(tableId)); // cache per table id
   try {
     const fixtures = await prisma.fixtures.findMany({
       where: {
@@ -28,16 +31,18 @@ export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
 export const revalidateFixturesByTableId = async ({
   tableId,
 }: TFixturesByTableId) => {
-  revalidateTag(`fixturesByTableId:${tableId}`);
+  revalidateTag(fixturesByTableIdCacheKey(tableId));
 };
 
 type TFixturesById = {
   id: string;
 };
 
+const fixturesByIdCacheKey = (id: string) => `fixturesById:${id}`;
+
 export const getFixtureById = async ({ id }: TFixturesById) => {
   "use cache";
-  cacheTag(`fixturesById:${id}`); // cache per id
+  cacheTag(fixturesByIdCacheKey(id)); // cache per id
   try {
     const fixture = await prisma.fixtures.findUnique({
       where: {
@@ -52,5 +57,5 @@ export const getFixtureById = async ({ id }: TFixturesById) => {
 };
 
 export const revalidateFixturesById = async ({ id }: TFixturesById) => {
-  revalidateTag(`fixturesById:${id}`);
+  revalidateTag(fixturesByIdCacheKey(id));
 };
