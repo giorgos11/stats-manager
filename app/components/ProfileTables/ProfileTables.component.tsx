@@ -1,17 +1,13 @@
-import { TTableType } from "@/types/tableType";
 import { getProfileTables } from "@/utils/tables";
-import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
-import EventIcon from "@mui/icons-material/Event";
-import { Box, Button, Card, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
-import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
+import { Box } from "@mui/material";
+import { Fragment } from "react";
+import { TableCard } from "../TableCard/TableCard.component";
 
 interface IProfileTables {
   profileUrl: string;
 }
 
 export const ProfileTables = async ({ profileUrl }: IProfileTables) => {
-  const t = await getTranslations();
   const tables = await getProfileTables({ profileUrl });
 
   return (
@@ -24,45 +20,9 @@ export const ProfileTables = async ({ profileUrl }: IProfileTables) => {
       }}
     >
       {tables.map((table) => (
-        <Card
-          key={table.id}
-          sx={{
-            width: "360px",
-            padding: "8px",
-            position: "relative",
-            display: "flex",
-            flexDirection: "column",
-            gap: "8px",
-          }}
-        >
-          <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <TableTypeIcon type={table.type as TTableType} />
-            <Typography
-              variant="body1"
-              fontWeight="500"
-              sx={{ textDecoration: "underline" }}
-            >
-              {t(`supportedTypes.${table.type}`)}
-            </Typography>
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <EmojiEventsIcon />
-            <Typography variant="body2">{table.name}</Typography>
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <EventIcon />
-            <Typography variant="body2">{table.season}</Typography>
-          </Box>
-
-          <Button
-            sx={{ marginTop: "8px" }}
-            href={`/${profileUrl}/${table.id}`}
-            variant="contained"
-            fullWidth
-          >
-            {t("viewDetails")}
-          </Button>
-        </Card>
+        <Fragment key={table.id}>
+          <TableCard table={table} profileUrl={profileUrl} />
+        </Fragment>
       ))}
     </Box>
   );

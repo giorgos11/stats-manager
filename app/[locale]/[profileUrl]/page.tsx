@@ -25,6 +25,7 @@ export default async function Profile({ params }: IProfile) {
         flexDirection: "column",
         gap: "8px",
         alignItems: "center",
+        paddingY: "20px",
       }}
     >
       {!tables?.length && <CreateNewOptions />}

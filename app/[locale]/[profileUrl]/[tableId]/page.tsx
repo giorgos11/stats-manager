@@ -1,9 +1,10 @@
-import { CreateNewOptions } from "@/app/components/CreateNewOptions/CreateNewOptions.component";
 import { CustomTable } from "@/app/components/CustomTable/CustomTable.component";
+import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
-import { Box } from "@mui/material";
+import { Box, Button } from "@mui/material";
+import { getTranslations } from "next-intl/server";
 import { Fragment } from "react";
 
 interface ITableView {
@@ -12,27 +13,27 @@ interface ITableView {
 
 export default async function TableView({ params }: ITableView) {
   const { profileUrl, tableId } = await params;
-
+  const t = await getTranslations();
   const user = await getUserByClerkID();
-  const isAdmin = user?.url === profileUrl;
   const tables = await getTableAndGroupedTablesById({ tableId });
+
+  const isAdmin = user?.url === profileUrl;
   const table = tables.find((table) => table.id === tableId);
   const groupedTables = tables.filter((table) => table.id !== tableId);
 
-  if (!table)
+  if (!table) {
     return (
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-          alignItems: "center",
-          paddingTop: "16px",
-        }}
-      >
-        <CreateNewOptions />
-      </Box>
+      <ErrorHandler messageKey="errorMessages.noTable">
+        <Button
+          sx={{ marginTop: "8px" }}
+          href={`/${profileUrl}`}
+          variant="contained"
+        >
+          {t("errorMessages.return")}
+        </Button>
+      </ErrorHandler>
     );
+  }
 
   return (
     <Box
@@ -47,7 +48,7 @@ export default async function TableView({ params }: ITableView) {
       {table.type !== "custom" ? (
         <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
       ) : (
-        <CustomTable table={table} isAdmin={isAdmin} />
+        <CustomTable table={table} isAdmin={isAdmin} profileUrl={profileUrl} />
       )}
       {!!groupedTables.length &&
         groupedTables.map((groupedTable) => (
@@ -55,7 +56,11 @@ export default async function TableView({ params }: ITableView) {
             {groupedTable.type !== "custom" ? (
               <PrefixedLeagueTable table={groupedTable} isAdmin={isAdmin} />
             ) : (
-              <CustomTable table={groupedTable} isAdmin={isAdmin} />
+              <CustomTable
+                table={groupedTable}
+                isAdmin={isAdmin}
+                profileUrl={profileUrl}
+              />
             )}
           </Fragment>
         ))}

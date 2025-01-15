@@ -1,13 +1,22 @@
 "use client";
 
+import { deleteTable } from "@/app/actions/deleteTable";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Box, IconButton, Menu, MenuItem, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  IconButton,
+  Menu,
+  MenuItem,
+  Modal,
+  Typography,
+} from "@mui/material";
+import { red } from "@mui/material/colors";
 import { Tables } from "@prisma/client";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import React, { useState } from "react";
-
 interface IActions {
   table: Tables;
   isAdmin: boolean;
@@ -20,23 +29,38 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
   const { profileUrl } = params;
   const prefixUrl = `/${profileUrl}/${table.id}`;
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+  const onClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
-  const handleClose = () => {
+  const onCloseMenu = () => {
     setAnchorEl(null);
   };
 
+  const onCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
+  const onDelete = () => {
+    setIsModalOpen(true);
+  };
+
+  const onConfirm = async () => {
+    deleteTable(table);
+  };
+
+  if (!isAdmin && table.type === "custom") return null;
+
   return (
     <Box>
-      <IconButton onClick={handleClick}>
+      <IconButton onClick={onClick}>
         <MenuIcon />
       </IconButton>
-      <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+      <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={onCloseMenu}>
         {isAdmin && (
-          <MenuItem onClick={handleClose}>
+          <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/participants`}>
               <Typography variant="body2">
                 {t("actions.participants")}
@@ -45,21 +69,21 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
           </MenuItem>
         )}
         {table.type !== "custom" && isAdmin && (
-          <MenuItem onClick={handleClose}>
+          <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/fixtures`}>
               <Typography variant="body2">{t("actions.fixtures")}</Typography>
             </Link>
           </MenuItem>
         )}
         {table.type !== "custom" && (
-          <MenuItem onClick={handleClose}>
+          <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/results`}>
               <Typography variant="body2">{t("actions.results")}</Typography>
             </Link>
           </MenuItem>
         )}
         {table.type === "custom" && isAdmin && (
-          <MenuItem onClick={handleClose}>
+          <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/custom-stats`}>
               <Typography variant="body2">
                 {t("actions.customStats")}
@@ -67,6 +91,57 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
             </Link>
           </MenuItem>
         )}
+        {isAdmin && (
+          <MenuItem onClick={onDelete}>
+            <Typography variant="body2" color={red[500]}>
+              {t("delete")}
+            </Typography>
+          </MenuItem>
+        )}
+        <Modal
+          open={isModalOpen}
+          onClose={onCloseModal}
+          aria-labelledby="modal-modal-title"
+          aria-describedby="modal-modal-description"
+        >
+          <Box
+            sx={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              width: 375,
+              bgcolor: "background.paper",
+              boxShadow: 24,
+              borderRadius: 2,
+              p: 2,
+            }}
+          >
+            <Typography
+              variant="body1"
+              sx={{
+                fontWeight: "500",
+                textOverflow: "ellipsis",
+                overflow: "hidden",
+                whiteSpace: "nowrap",
+                maxWidth: "100%",
+                borderBottom: "2px solid",
+                borderColor: "grey.500",
+                mb: 2,
+              }}
+            >
+              {table.name} - {table.season}
+            </Typography>
+
+            <Typography>{t("actions.deleteTable")}</Typography>
+            <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
+              <Button onClick={onCloseModal}>{t("cancel")}</Button>
+              <Button onClick={onConfirm} sx={{ color: `${red[500]}` }}>
+                {t("delete")}
+              </Button>
+            </Box>
+          </Box>
+        </Modal>
       </Menu>
     </Box>
   );

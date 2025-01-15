@@ -51,11 +51,11 @@
     "wrongFixture": "The fixture you are trying to add is not valid. Please check the data and try again.",
     "noNameColumn": "The table must have a named columns. Please add names first and then try again.",
     "returnToHomepage": "Return to homepage",
-    "noTable": "Table not found. Please return to the homepage and try again.",
+    "noTable": "Table not found. Please return to the profile.",
     "notCustom": "This table is not a custom table. Please return to the table.",
-    "noParticipants": "No participants found. Please return to the homepage and try again.",
-    "noFixtures": "No fixtures found. Please return to the homepage and try again.",
-    "noResults": "No results found. Please return to the homepage and try again.",
+    "noParticipants": "No participants found. Please add.",
+    "noFixtures": "No fixtures found. Please return to the table.",
+    "noResults": "No results found. Please return to the table and try again.",
     "noStats": "No stats found. Please add some to view the table!",
     "userNotFound": "User not found. Please return to the homepage and try again.",
     "noUser": "User not found. Please sign in or sign up to continue.",
@@ -64,6 +64,8 @@
   "add": "Add",
   "viewDetails": "View Details",
   "edit": "Edit",
+  "delete": "Delete",
+  "cancel": "Cancel",
   "participants": {
     "title": "Add Participants Data",
     "label": "Participant",
@@ -128,6 +130,7 @@
     "participants": "Participants",
     "fixtures": "Fixtures",
     "results": "Results",
-    "customStats": "Custom Stats"
+    "customStats": "Custom Stats",
+    "deleteTable": "This action will delete the table and all its data. Are you sure you want to proceed?"
   }
 }

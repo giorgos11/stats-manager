@@ -1,9 +1,10 @@
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
+import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
 interface IResults {
@@ -27,6 +28,23 @@ export default async function Results({ params }: IResults) {
   );
 
   const pastFixtures = fixtures.filter((fixture) => fixture.homeGoals !== null);
+
+  if (
+    (!isAdmin && !pastFixtures.length) ||
+    (isAdmin && !upcomingFixtures.length && !pastFixtures.length)
+  ) {
+    return (
+      <ErrorHandler messageKey="errorMessages.noResults">
+        <Button
+          sx={{ marginTop: "8px" }}
+          href={`/${profileUrl}/${tableId}`}
+          variant="contained"
+        >
+          {t("errorMessages.return")}
+        </Button>
+      </ErrorHandler>
+    );
+  }
 
   return (
     <Box
