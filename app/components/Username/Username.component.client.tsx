@@ -15,10 +15,14 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
 
-export const Username = () => {
+interface IUsername {
+  existingUsername?: string;
+}
+
+export const Username = ({ existingUsername }: IUsername) => {
   const t = useTranslations();
   const router = useRouter();
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState(existingUsername);
 
   const { showSnackbar } = useSnackbar();
 
@@ -62,7 +66,9 @@ export const Username = () => {
         variant="body1"
         sx={{ textAlign: "center", display: "block", mb: "32px" }}
       >
-        {t("usernamePage.title")}
+        {existingUsername
+          ? t("usernamePage.existing.title")
+          : t("usernamePage.title")}
       </Typography>
 
       <Form action={formAction}>
@@ -83,17 +89,20 @@ export const Username = () => {
             onChange={onChange}
             required
             sx={{ width: "100%" }}
+            disabled={!!existingUsername}
           >
             {username}
           </TextField>
 
           <Typography variant="caption" sx={{ display: "block" }}>
-            {t("usernamePage.rules")}
+            {existingUsername
+              ? t("usernamePage.existing.rules")
+              : t("usernamePage.rules")}
           </Typography>
 
           <Button
             type="submit"
-            disabled={isPending}
+            disabled={isPending || !!existingUsername}
             variant="contained"
             sx={{ width: "100%" }}
           >

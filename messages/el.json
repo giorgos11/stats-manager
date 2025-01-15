@@ -140,6 +140,10 @@
   },
   "usernamePage": {
     "title": "Προσθήκη username",
-    "rules": "Το username δεν μπορεί να περιέχει κεφαλαία γράμματα."
+    "rules": "Το username δεν μπορεί να περιέχει κεφαλαία γράμματα.",
+    "existing": {
+      "title": "To username σου",
+      "rules": "Δεν μπορείς να αλλάξεις username!"
+    }
   }
 }

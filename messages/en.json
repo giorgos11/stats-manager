@@ -138,6 +138,10 @@
   },
   "usernamePage": {
     "title": "Add username",
-    "rules": "Username can not contain uppercase letters."
+    "rules": "Username can not contain uppercase letters.",
+    "existing": {
+      "title": "Your username",
+      "rules": "You can not change username!"
+    }
   }
 }
