@@ -1,5 +1,6 @@
 "use client";
 
+import { deleteTable } from "@/app/actions/deleteTable";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
   Box,
@@ -47,7 +48,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
   };
 
   const onConfirm = async () => {
-    console.log("delete");
+    deleteTable(table);
   };
 
   if (!isAdmin && table.type === "custom") return null;
