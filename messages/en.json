@@ -59,13 +59,16 @@
     "noStats": "No stats found. Please add some to view the table!",
     "userNotFound": "User not found. Please return to the homepage and try again.",
     "noUser": "User not found. Please sign in or sign up to continue.",
-    "notAdmin": "You are not an admin. Please return to the homepage and try again."
+    "notAdmin": "You are not an admin. Please return to the homepage and try again.",
+    "usernameTaken": "Username not available!",
+    "hasUsername": "You already have a username!"
   },
   "add": "Add",
   "viewDetails": "View Details",
   "edit": "Edit",
   "delete": "Delete",
   "cancel": "Cancel",
+  "username": "Username",
   "participants": {
     "title": "Add Participants Data",
     "label": "Participant",
@@ -132,5 +135,9 @@
     "results": "Results",
     "customStats": "Custom Stats",
     "deleteTable": "This action will delete the table and all its data. Are you sure you want to proceed?"
+  },
+  "usernamePage": {
+    "title": "Add username",
+    "rules": "Username can not contain uppercase letters."
   }
 }
