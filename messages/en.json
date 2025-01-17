@@ -61,7 +61,6 @@
     "noUser": "User not found. Please sign in or sign up to continue.",
     "notAdmin": "You are not an admin. Please return to the homepage and try again.",
     "unavailableUsername": "Username not available!",
-    "hasUsername": "You already have a username!",
     "invalidUsername": "Invalid username!"
   },
   "add": "Add",
