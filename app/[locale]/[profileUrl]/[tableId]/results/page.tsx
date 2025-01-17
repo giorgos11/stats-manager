@@ -71,17 +71,21 @@ export default async function Results({ params }: IResults) {
         </>
       )}
 
-      <Typography
-        fontWeight={500}
-        variant="body1"
-        textAlign="center"
-        padding="16px"
-        marginTop="24px"
-      >
-        {t("results.view")}
-      </Typography>
+      {!!pastFixtures.length && (
+        <>
+          <Typography
+            fontWeight={500}
+            variant="body1"
+            textAlign="center"
+            padding="16px"
+            marginTop="24px"
+          >
+            {t("results.view")}
+          </Typography>
 
-      <ViewResults participants={participants} fixtures={pastFixtures} />
+          <ViewResults participants={participants} fixtures={pastFixtures} />
+        </>
+      )}
     </Box>
   );
 }
