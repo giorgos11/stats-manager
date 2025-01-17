@@ -18,7 +18,7 @@ const forbiddenUsernames = [
   "career",
   "faqs",
   "terms-and-conditions",
-]; // Prevent user from using one of apps routes as a username
+]; // Prevent user from using one of apps routes or future urls as a username
 
 export async function addUsername(
   _currentState: string | null,
