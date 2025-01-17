@@ -125,7 +125,7 @@
     "selectTeam": "Select team",
     "homeTeam": "Opponent 1",
     "awayTeam": "Opponent 2",
-    "team": "Ομάδα"
+    "label": "Fixtures"
   },
   "results": {
     "add": "Add Result",

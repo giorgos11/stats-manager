@@ -12,7 +12,6 @@ import {
 } from "@/utils/stats";
 import { getTableById, getUserTables } from "@/utils/tables";
 import { Fixtures, Tables } from "@prisma/client";
-import { redirect } from "next/navigation";
 
 export async function addFixture(formData: FormData) {
   const tableId = formData.get("tableId") as string;
@@ -50,7 +49,6 @@ export async function addFixture(formData: FormData) {
     console.error("Error creating fixture:", error);
     throw new Error("Error creating fixture");
   }
-  redirect(`${user.url}/${tableId}/results`); //TODO test this
 }
 
 export async function addResults(formData: FormData) {
