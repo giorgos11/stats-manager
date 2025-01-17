@@ -2,7 +2,6 @@
 
 import { getUserByClerkID, revalidateUserById } from "@/utils/auth";
 import { prisma } from "@/utils/db";
-import { revalidateProfileTables } from "@/utils/tables";
 
 const forbiddenUsernames = [
   "username",
@@ -29,12 +28,6 @@ export async function addUsername(
   const user = await getUserByClerkID();
 
   if (!username || !user) {
-    return "";
-  }
-
-  if (username) {
-    // TODO: delete this test code
-    revalidateProfileTables({ profileUrl: user.url });
     return "";
   }
 
