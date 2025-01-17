@@ -39,7 +39,8 @@
       "name": "Table Name",
       "season": "Season",
       "groupTable": "Group with table",
-      "groupTableInfo": "Grouping tables can be particularly helpful when organizing related data, such as player stats alongside a specific league table. This approach ensures easier comparison and enhances readability."
+      "groupTableInfo": "Grouping tables can be particularly helpful when organizing related data, such as player stats alongside a specific league table. This approach ensures easier comparison and enhances readability.",
+      "seasonInfo": "Season is a unique identifier for your table. It can be any string, such as '2024/25', 'winter25', or 'summer25', to help distinguish between entries with the same name."
     }
   },
   "submit": "Submit",

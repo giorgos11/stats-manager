@@ -60,12 +60,20 @@ export const CreateNewForm = async ({ defaultType }: ICreateNewForm) => {
           variant="outlined"
         />
 
-        <TextField
-          label={t("create.new.season")}
-          name="season"
-          required
-          variant="outlined"
-        />
+        <FormControl sx={{ display: "flex", gap: "8px", position: "relative" }}>
+          <TextField
+            label={t("create.new.season")}
+            name="season"
+            required
+            variant="outlined"
+          />
+          <Tooltip
+            title={t("create.new.seasonInfo")}
+            sx={{ position: "absolute", right: "-32px", top: "16px" }}
+          >
+            <InfoIcon />
+          </Tooltip>
+        </FormControl>
 
         {!!tables.length && (
           <FormControl
