@@ -1,5 +1,5 @@
 import { TTableType } from "@/types/tableType";
-import { getUserByClerkID } from "@/utils/auth";
+import { getIsAdmin } from "@/utils/users";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import EventIcon from "@mui/icons-material/Event";
 import { Box, Button, Card, Typography } from "@mui/material";
@@ -15,8 +15,7 @@ interface ITableCard {
 
 export const TableCard = async ({ table, profileUrl }: ITableCard) => {
   const t = await getTranslations();
-  const user = await getUserByClerkID();
-  const isAdmin = user?.url === profileUrl;
+  const isAdmin = await getIsAdmin(profileUrl);
 
   return (
     <Card

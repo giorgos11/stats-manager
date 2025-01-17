@@ -1,8 +1,8 @@
 import { CustomTable } from "@/app/components/CustomTable/CustomTable.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
-import { getUserByClerkID } from "@/utils/auth";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
+import { getIsAdmin } from "@/utils/users";
 import { Box, Button } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 import { Fragment } from "react";
@@ -14,10 +14,9 @@ interface ITableView {
 export default async function TableView({ params }: ITableView) {
   const { profileUrl, tableId } = await params;
   const t = await getTranslations();
-  const user = await getUserByClerkID();
   const tables = await getTableAndGroupedTablesById({ tableId });
+  const isAdmin = await getIsAdmin(profileUrl);
 
-  const isAdmin = user?.url === profileUrl;
   const table = tables.find((table) => table.id === tableId);
   const groupedTables = tables.filter((table) => table.id !== tableId);
 

@@ -60,7 +60,7 @@
     "userNotFound": "User not found. Please return to the homepage and try again.",
     "noUser": "User not found. Please sign in or sign up to continue.",
     "notAdmin": "You are not an admin. Please return to the homepage and try again.",
-    "usernameTaken": "Username not available!",
+    "unavailableUsername": "Username not available!",
     "hasUsername": "You already have a username!",
     "invalidUsername": "Invalid username!"
   },

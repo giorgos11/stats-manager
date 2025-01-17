@@ -1,6 +1,8 @@
 "use server";
 
+import { getUserByClerkID, revalidateUserById } from "@/utils/auth";
 import { prisma } from "@/utils/db";
+import { revalidateProfileTables } from "@/utils/tables";
 
 const forbiddenUsernames = [
   "username",
@@ -24,26 +26,32 @@ export async function addUsername(
   formData: FormData,
 ) {
   const username = formData.get("username") as string;
+  const user = await getUserByClerkID();
 
-  if (!username) {
+  if (!username || !user) {
+    return "";
+  }
+
+  if (username) {
+    // TODO: delete this test code
+    revalidateProfileTables({ profileUrl: user.url });
     return "";
   }
 
   const usernameRegex = /^[a-z0-9._-]+$/;
   if (!usernameRegex.test(username)) {
-    console.log("invalid");
     return "errorMessages.invalidUsername";
   }
 
   try {
-    const match = await prisma.user.findUnique({
+    const match = await prisma.user.findFirst({
       where: {
         username,
       },
     });
 
     if (match || forbiddenUsernames.includes(username)) {
-      return "errorMessages.usernameTaken";
+      return "errorMessages.unavailableUsername";
     }
   } catch (error) {
     console.error("Error on finding user", error);
@@ -53,10 +61,12 @@ export async function addUsername(
   try {
     await prisma.user.update({
       where: {
-        username,
+        id: user.id,
       },
       data: { username },
     });
+    revalidateUserById();
+
     return "success";
   } catch (error) {
     console.error("Error on updating user", error);
