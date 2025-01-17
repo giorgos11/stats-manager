@@ -61,7 +61,8 @@
     "noUser": "User not found. Please sign in or sign up to continue.",
     "notAdmin": "You are not an admin. Please return to the homepage and try again.",
     "usernameTaken": "Username not available!",
-    "hasUsername": "You already have a username!"
+    "hasUsername": "You already have a username!",
+    "invalidUsername": "Invalid username!"
   },
   "add": "Add",
   "viewDetails": "View Details",
@@ -69,6 +70,7 @@
   "delete": "Delete",
   "cancel": "Cancel",
   "username": "Username",
+  "skip": "skip",
   "participants": {
     "title": "Add Participants Data",
     "label": "Participant",
@@ -137,8 +139,9 @@
     "deleteTable": "This action will delete the table and all its data. Are you sure you want to proceed?"
   },
   "usernamePage": {
-    "title": "Add username",
-    "rules": "Username can not contain uppercase letters.",
+    "title": "Choose Your Username",
+    "body": "This username will be your unique identity and cannot be changed later. You can skip setting up your username for now. If you decide to add one later, you can easily return to this page by clicking the profile icon in the header.",
+    "rules": "Your username can only contain lowercase letters (a-z), numbers (0-9), and the symbols \"-\", \"_\", and \".\". Spaces and other special characters are not allowed.",
     "existing": {
       "title": "Your username",
       "rules": "You can not change username!"

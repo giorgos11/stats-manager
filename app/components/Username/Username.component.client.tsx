@@ -1,6 +1,7 @@
 "use client";
 
 import { addUsername } from "@/app/actions/username";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import {
   Box,
   Button,
@@ -47,7 +48,7 @@ export const Username = ({ existingUsername }: IUsername) => {
       return;
     }
 
-    if (isPending) {
+    if (isPending && message) {
       showSnackbar(
         `${t(message)} ${t("errorMessages.tryAgain")}`,
         false,
@@ -64,11 +65,29 @@ export const Username = ({ existingUsername }: IUsername) => {
     >
       <Typography
         variant="body1"
-        sx={{ textAlign: "center", display: "block", mb: "32px" }}
+        sx={{ textAlign: "center", display: "block", mb: "24px" }}
       >
         {existingUsername
           ? t("usernamePage.existing.title")
           : t("usernamePage.title")}
+      </Typography>
+
+      {!existingUsername && (
+        <Typography
+          variant="caption"
+          sx={{ textAlign: "center", display: "block", mb: "16px" }}
+        >
+          {t("usernamePage.body")}
+        </Typography>
+      )}
+
+      <Typography
+        variant="caption"
+        sx={{ display: "block", textAlign: "center", mb: "16px" }}
+      >
+        {existingUsername
+          ? t("usernamePage.existing.rules")
+          : t("usernamePage.rules")}
       </Typography>
 
       <Form action={formAction}>
@@ -94,12 +113,6 @@ export const Username = ({ existingUsername }: IUsername) => {
             {username}
           </TextField>
 
-          <Typography variant="caption" sx={{ display: "block" }}>
-            {existingUsername
-              ? t("usernamePage.existing.rules")
-              : t("usernamePage.rules")}
-          </Typography>
-
           <Button
             type="submit"
             disabled={isPending || !!existingUsername}
@@ -107,6 +120,10 @@ export const Username = ({ existingUsername }: IUsername) => {
             sx={{ width: "100%" }}
           >
             {isPending ? <CircularProgress size={24} /> : t("submit")}
+          </Button>
+          <Button type="button" sx={{ width: "100%" }} href="/">
+            {t("skip")}{" "}
+            <ArrowForwardIcon sx={{ width: "16px", height: "16px" }} />
           </Button>
         </FormControl>
       </Form>

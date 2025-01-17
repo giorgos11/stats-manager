@@ -2,14 +2,37 @@
 
 import { prisma } from "@/utils/db";
 
+const forbiddenUsernames = [
+  "username",
+  "create",
+  "new-user",
+  "sign-in",
+  "sign-up",
+  "contact-us",
+  "about-us",
+  "admin",
+  "pricing",
+  "cookies",
+  "support",
+  "career",
+  "faqs",
+  "terms-and-conditions",
+]; // Prevent user from using one of apps routes as a username
+
 export async function addUsername(
   _currentState: string | null,
   formData: FormData,
 ) {
   const username = formData.get("username") as string;
 
-  if (username) {
+  if (!username) {
     return "";
+  }
+
+  const usernameRegex = /^[a-z0-9._-]+$/;
+  if (!usernameRegex.test(username)) {
+    console.log("invalid");
+    return "errorMessages.invalidUsername";
   }
 
   try {
@@ -19,7 +42,7 @@ export async function addUsername(
       },
     });
 
-    if (match) {
+    if (match || forbiddenUsernames.includes(username)) {
       return "errorMessages.usernameTaken";
     }
   } catch (error) {
