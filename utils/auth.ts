@@ -8,7 +8,7 @@ type TGetUser = {
 
 const userCacheKey = (userId: string) => `user:${userId}`;
 
-const getUser = async ({ userId }: TGetUser) => {
+const getUserById = async ({ userId }: TGetUser) => {
   "use cache";
   cacheTag(userCacheKey(userId)); // cache per user
 
@@ -30,10 +30,10 @@ export const getUserByClerkID = async () => {
 
   if (!userId) return null;
 
-  return getUser({ userId });
+  return getUserById({ userId });
 };
 
-export const revalidateUserCache = async () => {
+export const revalidateUserById = async () => {
   const { userId } = await auth();
   revalidateTag(userCacheKey(userId ?? ""));
 };

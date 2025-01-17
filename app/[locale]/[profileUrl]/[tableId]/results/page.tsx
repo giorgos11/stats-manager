@@ -1,9 +1,9 @@
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
-import { getUserByClerkID } from "@/utils/auth";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
+import { getIsAdmin } from "@/utils/users";
 import { Box, Button, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
 
@@ -14,9 +14,7 @@ interface IResults {
 export default async function Results({ params }: IResults) {
   const { tableId, profileUrl } = await params;
 
-  const user = await getUserByClerkID();
-
-  const isAdmin = user?.url === profileUrl;
+  const isAdmin = await getIsAdmin(profileUrl);
 
   const t = await getTranslations();
 
@@ -73,17 +71,21 @@ export default async function Results({ params }: IResults) {
         </>
       )}
 
-      <Typography
-        fontWeight={500}
-        variant="body1"
-        textAlign="center"
-        padding="16px"
-        marginTop="24px"
-      >
-        {t("results.view")}
-      </Typography>
+      {!!pastFixtures.length && (
+        <>
+          <Typography
+            fontWeight={500}
+            variant="body1"
+            textAlign="center"
+            padding="16px"
+            marginTop="24px"
+          >
+            {t("results.view")}
+          </Typography>
 
-      <ViewResults participants={participants} fixtures={pastFixtures} />
+          <ViewResults participants={participants} fixtures={pastFixtures} />
+        </>
+      )}
     </Box>
   );
 }

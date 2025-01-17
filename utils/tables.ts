@@ -20,9 +20,9 @@ export const getProfileTables = async ({ profileUrl }: TGetUser) => {
   "use cache";
   cacheTag(profileTablesCacheKey(profileUrl)); // cache per profileUrl
   try {
-    const user = await prisma.user.findUnique({
+    const user = await prisma.user.findFirst({
       where: {
-        url: profileUrl,
+        OR: [{ url: profileUrl }, { username: profileUrl }],
       },
     });
 

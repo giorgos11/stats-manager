@@ -634,10 +634,10 @@
   dependencies:
     "@types/pg" "8.11.6"
 
-"@next/env@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/env/-/env-15.2.0-canary.3.tgz#4c0da8f17e3ffa3aa1590d962dd594fe7463c78e"
-  integrity sha512-bgw4ccAnA84CyXS0L0pR25Yoj/hbo9UtwaGw7KvQW75xAf4qDN49r/MpnHPkrcG/I8JTkTjlynD4EMjEyVDkVg==
+"@next/env@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/env/-/env-15.2.0-canary.13.tgz#905639b72fb8401d71f2061603adb0dfec99e437"
+  integrity sha512-c92pSdozGK+TCuER2ma/Y0hZdJ0OWOVjtGZl0D4pPMMUtB04wjo431GYQKZ9Dz8j7IXmBGGKW7T0zElt+fnG0Q==
 
 "@next/eslint-plugin-next@15.0.2":
   version "15.0.2"
@@ -646,45 +646,45 @@
   dependencies:
     fast-glob "3.3.1"
 
-"@next/swc-darwin-arm64@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-darwin-arm64/-/swc-darwin-arm64-15.2.0-canary.3.tgz#ac497a1098bb3680ee45052919cd3ebd216b78eb"
-  integrity sha512-AZGuB/GhadqgObOWaCcl/D8FmUK9cjwXEInpOzDYcGIlSVfJxFuGd9Mveb4M96wmTk/AI7ypPkVAsu1UXLys6A==
+"@next/swc-darwin-arm64@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-darwin-arm64/-/swc-darwin-arm64-15.2.0-canary.13.tgz#5a41a2c0ed8b92a850aa0d7920f6c8706d7b80cb"
+  integrity sha512-5bGssN8CewFN4Lr+Jy95DGz5ZGTnM3lAvo453HMoMJ8YXrrVBf+YxMKBOR6XrcfQD0YLNQAEAlk2oKOMoonO9A==
 
-"@next/swc-darwin-x64@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-darwin-x64/-/swc-darwin-x64-15.2.0-canary.3.tgz#6742e06566ee2539be8e7a67865a50fcbc793ef6"
-  integrity sha512-WgXW82ZAUUlX4qj6xAXXDXt6KeZfe6euLL/MS0aTkz94dX31WQPC6yUTsXTiYn761D553mtS74lTeD2ZaerazA==
+"@next/swc-darwin-x64@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-darwin-x64/-/swc-darwin-x64-15.2.0-canary.13.tgz#4f492f58831dda95f771e2b3a0d4dfbceb1c9d1f"
+  integrity sha512-twl2GMxF05iHxLDKHj3jMmGMz0/P+f7e3AzDETDLn7qilFsKrkVD6uZq7Jt6w82KrAZ74GiHH/yvlyDTbZxnIQ==
 
-"@next/swc-linux-arm64-gnu@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-15.2.0-canary.3.tgz#1dd43883fddbfeb2257ad34ca6c6ca0eb9765607"
-  integrity sha512-T0XTeo6ZLTK86BHvnJBPdjotuGFPYz6wT+Q/m2DCnhcFM1NwTcOH5VPuI46XRTEtmGPw+pbiIA89yHqy33jGSA==
+"@next/swc-linux-arm64-gnu@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-15.2.0-canary.13.tgz#94b46ed9d3b38ce6757df25dcc2c216975201816"
+  integrity sha512-BPF9MxHx6gU3glKoCoh+lPTm5Iv5cVt/5MowAPi5/DsVX8DYD3h9WOPsoVfPbgUVmf2drXRY6uRuUCzhxQUu0A==
 
-"@next/swc-linux-arm64-musl@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-15.2.0-canary.3.tgz#7e30a534650743eadf283951174a6d40550e65c2"
-  integrity sha512-x6m3CwWppaLdbmLuO5PRt3/jVCPdTd98ToNf7dltiotFK6JYCOdVChiwXyG6l4ArgSQuRmgK8FrMvzzQswbwYA==
+"@next/swc-linux-arm64-musl@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-15.2.0-canary.13.tgz#1cf636ead812791ecdd98e070ed9d4931495aeab"
+  integrity sha512-IW1Fe8aG5TxTdJd4yw9ksfniNIJi1KkM+qKwsFJf44vATyfrm2lnVE/1dzzGAYP2Yuy1VDx39fMotrmRzYlCIA==
 
-"@next/swc-linux-x64-gnu@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-15.2.0-canary.3.tgz#0f88a3424e4909d3caa1136a9649f7ecb13be993"
-  integrity sha512-Yc02PyDtPX4QpbbxYEOlFRIMR2Zab1PlbRU1aZqhmMChuuB+imGx9G6DihMnZLEx4pTG2q2bTUBBgRyqQoruGw==
+"@next/swc-linux-x64-gnu@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-15.2.0-canary.13.tgz#3d149757cbae5581f72ba22dae18349f258fc519"
+  integrity sha512-6GwUHndcKXT2zJBb7ighNxL4CUx7dN7/gzNJV1FJUqAMe2p3P542N74nDh4jRzjjRJBzak8ktXiB4kA7sY5huA==
 
-"@next/swc-linux-x64-musl@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-15.2.0-canary.3.tgz#97132b7b700c4e1c72afaf2c83220cfb6afd6067"
-  integrity sha512-gjD6p3N3UDIJzuE7pgfMdSt+GDvEeR/Ij5uArbXZ87NPLqSzSWo76cX+TLjJ/23zXoMy/5WbjfD3XoWQU47pHQ==
+"@next/swc-linux-x64-musl@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-15.2.0-canary.13.tgz#b6bec2e5746f7eb36a2fc68911f5b2ac334933ba"
+  integrity sha512-HQj18HE6jGcyJ+js/tUKUz2Pp5x+sXDsulPPmuBwJM5rnuEKOUFUP0Y8RrUDrntAUqnhfLIh510gkGikT1Sx8Q==
 
-"@next/swc-win32-arm64-msvc@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-15.2.0-canary.3.tgz#b7482ebda2e3b4e2b2ae1e666c172fe8410cb9f7"
-  integrity sha512-TjF1jb/bE+0yvHcxUqvXN/iEY/AnwQzIviqeksKnSPNCVWvOV5I6QHke9rdT0SprOlYJJ3Mp/m60hg4mcdEuiw==
+"@next/swc-win32-arm64-msvc@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-15.2.0-canary.13.tgz#7ac12726dad311d3149513360bd2bcbcf16c7cf2"
+  integrity sha512-dnBdN8Qpf2d+nL8qh1EJIire66wkEpi3HWj7aZ/bYtRL/Yna3lo1vYGsnbiW5l+MYmjrdGY3wzpudo5Ys/tplw==
 
-"@next/swc-win32-x64-msvc@15.2.0-canary.3":
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-15.2.0-canary.3.tgz#64ebc9bd6610ed5cbd4651f423e4fb2b0b209458"
-  integrity sha512-DpmSW5JCnWwPhYnCTc0Bj9w+//Klk5pKJUBq7fQxTpSUD+uKmBOpLjXGY1jzhclBerroDNDMXHd4zCv+BsUzfg==
+"@next/swc-win32-x64-msvc@15.2.0-canary.13":
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-15.2.0-canary.13.tgz#c91102ff7a77c2556efbe470935e734492e0e3e8"
+  integrity sha512-nZnrOh3LVMPd0g7fgLCWe/8wifAB1kdpUOe2kyNUpMjjElTiXZg1hFqMrjocFKPtGg/wg5WBp+K75mLdKBZKyQ==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
@@ -2443,12 +2443,12 @@ next-intl@^3.25.3:
     negotiator "^1.0.0"
     use-intl "^3.25.3"
 
-next@^15.2.0-canary.3:
-  version "15.2.0-canary.3"
-  resolved "https://registry.yarnpkg.com/next/-/next-15.2.0-canary.3.tgz#bcc01fff5d316a2d723824ab6dc9e918f110c8b4"
-  integrity sha512-mnlR2nZEsYCd6+wiLKJh09KVIRbsjybPfTQnqdVSq7TWkeK/zuLMug4IgwZ3bI9+fSjh/7zrpde84SdFMvJNIg==
+next@^15.2.0-canary.13:
+  version "15.2.0-canary.13"
+  resolved "https://registry.yarnpkg.com/next/-/next-15.2.0-canary.13.tgz#3e8249ecfa0eb082efb6e0dfba5ce7352e824e1b"
+  integrity sha512-4rCvCu20t0yAL5YULTOqZmaII+RN9jo1RqCU5M1zHGdHuQbxpAdtSWzxvsGn0Yhphn3TVDrin5ostV5ArbpR1w==
   dependencies:
-    "@next/env" "15.2.0-canary.3"
+    "@next/env" "15.2.0-canary.13"
     "@swc/counter" "0.1.3"
     "@swc/helpers" "0.5.15"
     busboy "1.6.0"
@@ -2456,14 +2456,14 @@ next@^15.2.0-canary.3:
     postcss "8.4.31"
     styled-jsx "5.1.6"
   optionalDependencies:
-    "@next/swc-darwin-arm64" "15.2.0-canary.3"
-    "@next/swc-darwin-x64" "15.2.0-canary.3"
-    "@next/swc-linux-arm64-gnu" "15.2.0-canary.3"
-    "@next/swc-linux-arm64-musl" "15.2.0-canary.3"
-    "@next/swc-linux-x64-gnu" "15.2.0-canary.3"
-    "@next/swc-linux-x64-musl" "15.2.0-canary.3"
-    "@next/swc-win32-arm64-msvc" "15.2.0-canary.3"
-    "@next/swc-win32-x64-msvc" "15.2.0-canary.3"
+    "@next/swc-darwin-arm64" "15.2.0-canary.13"
+    "@next/swc-darwin-x64" "15.2.0-canary.13"
+    "@next/swc-linux-arm64-gnu" "15.2.0-canary.13"
+    "@next/swc-linux-arm64-musl" "15.2.0-canary.13"
+    "@next/swc-linux-x64-gnu" "15.2.0-canary.13"
+    "@next/swc-linux-x64-musl" "15.2.0-canary.13"
+    "@next/swc-win32-arm64-msvc" "15.2.0-canary.13"
+    "@next/swc-win32-x64-msvc" "15.2.0-canary.13"
     sharp "^0.33.5"
 
 no-case@^3.0.4:
