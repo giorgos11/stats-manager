@@ -21,11 +21,15 @@ export const CustomUserButton = ({ user }: ICustomUserButton) => {
           labelIcon={<Person2Icon sx={{ width: "16px", height: "16px" }} />}
           href={`/${user?.url}`}
         />
-        <UserButton.Link
-          label={t("username")}
-          labelIcon={<FingerprintIcon sx={{ width: "16px", height: "16px" }} />}
-          href="/username"
-        />
+        {!user?.username && (
+          <UserButton.Link
+            label={t("username")}
+            labelIcon={
+              <FingerprintIcon sx={{ width: "16px", height: "16px" }} />
+            }
+            href="/username"
+          />
+        )}
         <UserButton.Action label="manageAccount" />
         <UserButton.Action label="signOut" />
       </UserButton.MenuItems>
