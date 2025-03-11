@@ -2,7 +2,6 @@ import { routing } from "@/i18n/routing";
 import { elGR, enUS } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -14,7 +13,6 @@ import { getTranslations } from "next-intl/server";
 import theme from "@/theme/theme.constants.client";
 import { TLocale } from "@/types/locale";
 import { Header } from "../components/Header/Header.component";
-import { SnackbarProvider } from "../components/Snackbars/SnackbarProvider.context.client";
 
 const clerkLocaleMap = {
   en: enUS,
@@ -63,15 +61,13 @@ export default async function RootLayout({ children, params }: IRootLayout) {
       <html lang={locale}>
         <body>
           <NextIntlClientProvider messages={messages}>
-            <AppRouterCacheProvider>
-              <ThemeProvider theme={theme}>
-                <SnackbarProvider>
-                  <CssBaseline />
-                  <Header />
-                  {children}
-                </SnackbarProvider>
-              </ThemeProvider>
-            </AppRouterCacheProvider>
+            <ThemeProvider theme={theme}>
+              <CssBaseline />
+              <header>
+                <Header />
+              </header>
+              {children}
+            </ThemeProvider>
           </NextIntlClientProvider>
         </body>
       </html>

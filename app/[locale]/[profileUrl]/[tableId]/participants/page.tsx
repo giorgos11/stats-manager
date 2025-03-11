@@ -1,5 +1,6 @@
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
+import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { getUserByClerkID } from "@/utils/auth";
 import { getAllTables, getUserTables } from "@/utils/tables";
 
@@ -72,7 +73,9 @@ export default async function Participants({ params }: IParticipants) {
       >
         {t("participants.title")}
       </Typography>
-      <AddParticipants tableId={tableId} user={user} />
+      <SnackbarProvider>
+        <AddParticipants tableId={tableId} user={user} />
+      </SnackbarProvider>
     </Box>
   );
 }

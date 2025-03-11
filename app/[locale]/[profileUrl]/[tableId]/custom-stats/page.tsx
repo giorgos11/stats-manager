@@ -1,5 +1,6 @@
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
+import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableById } from "@/utils/tables";
 import { Box, Button, Typography } from "@mui/material";
@@ -78,7 +79,9 @@ export default async function CustomStats({ params }: ICustomStats) {
       >
         {t("stats.title")}
       </Typography>
-      <AddCustomStats tableId={tableId} user={user} />
+      <SnackbarProvider>
+        <AddCustomStats tableId={tableId} user={user} />
+      </SnackbarProvider>
     </Box>
   );
 }
