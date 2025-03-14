@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import React, { useState } from "react";
+
 interface IActions {
   table: Tables;
   isAdmin: boolean;

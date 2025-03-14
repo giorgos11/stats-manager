@@ -1,8 +1,9 @@
 import { TTableType } from "@/types/tableType";
 
 import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
-import { Box, Card, Link, Typography } from "@mui/material";
+import { Box, Card, Typography } from "@mui/material";
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
 import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
 
 interface ICreateNewCard {
@@ -49,11 +50,10 @@ export const CreateNewCard = async ({ tableType }: ICreateNewCard) => {
             {t(`supportedTypes.${tableType}`)}: {text}
           </Typography>
         </Box>
-        <Link
-          href={`/create?type=${tableType}`}
-          sx={{ display: "flex", alignItems: "center" }}
-        >
-          <TrendingFlatIcon sx={{ width: "16px", height: "16px" }} />
+        <Link href={`/create?type=${tableType}`}>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <TrendingFlatIcon sx={{ width: "16px", height: "16px" }} />
+          </Box>
         </Link>
       </Box>
     </Card>
