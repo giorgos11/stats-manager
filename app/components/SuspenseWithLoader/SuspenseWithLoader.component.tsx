@@ -1,4 +1,4 @@
-import { CircularProgress } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import { Suspense } from "react";
 
 interface ISuspenseWithLoader {
@@ -9,11 +9,11 @@ export const SuspenseWithLoader = ({ children }: ISuspenseWithLoader) => {
   return (
     <Suspense
       fallback={
-        <div
-          style={{ display: "flex", justifyContent: "center", padding: "20px" }}
+        <Box
+          sx={{ display: "flex", justifyContent: "center", padding: "20px" }}
         >
           <CircularProgress />
-        </div>
+        </Box>
       }
     >
       {children}
