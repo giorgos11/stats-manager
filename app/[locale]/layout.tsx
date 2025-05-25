@@ -13,6 +13,7 @@ import { getTranslations } from "next-intl/server";
 import theme from "@/theme/theme.constants.client";
 import { TLocale } from "@/types/locale";
 import { Header } from "../components/Header/Header.component";
+import { SuspenseWithLoader } from "../components/SuspenseWithLoader/SuspenseWithLoader.component";
 
 const clerkLocaleMap = {
   en: enUS,
@@ -60,15 +61,17 @@ export default async function RootLayout({ children, params }: IRootLayout) {
     <ClerkProvider localization={clerkLocaleMap[locale]}>
       <html lang={locale}>
         <body>
-          <NextIntlClientProvider messages={messages}>
-            <ThemeProvider theme={theme}>
-              <CssBaseline />
-              <header>
-                <Header />
-              </header>
-              {children}
-            </ThemeProvider>
-          </NextIntlClientProvider>
+          <SuspenseWithLoader>
+            <NextIntlClientProvider messages={messages}>
+              <ThemeProvider theme={theme}>
+                <CssBaseline />
+                <header>
+                  <Header />
+                </header>
+                {children}
+              </ThemeProvider>
+            </NextIntlClientProvider>
+          </SuspenseWithLoader>
         </body>
       </html>
     </ClerkProvider>
