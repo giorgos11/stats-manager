@@ -1,3 +1,4 @@
+import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { Username } from "@/app/components/Username/Username.component.client";
 import { getUserByClerkID } from "@/utils/auth";
 import { Box } from "@mui/material";
@@ -14,7 +15,9 @@ const UsernamePage = async () => {
         height: "100%",
       }}
     >
-      <Username existingUsername={user?.username ?? ""} />
+      <SnackbarProvider>
+        <Username existingUsername={user?.username ?? ""} />
+      </SnackbarProvider>
     </Box>
   );
 };
