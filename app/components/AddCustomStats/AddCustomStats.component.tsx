@@ -63,7 +63,16 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
         "error",
       );
     }
-  }, [isPending, message, router, showSnackbar, tableId, user.url]);
+  }, [
+    dict.errorMessages.somethingWentWrong,
+    dict.errorMessages.tryAgain,
+    isPending,
+    message,
+    router,
+    showSnackbar,
+    user.url,
+    tableId,
+  ]);
 
   return (
     <Box

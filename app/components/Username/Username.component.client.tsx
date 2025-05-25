@@ -55,7 +55,7 @@ export const Username = ({ existingUsername }: IUsername) => {
         "error",
       );
     }
-  }, [isPending, message, router, showSnackbar, username]);
+  }, [isPending, message, router, showSnackbar, username, dict]);
 
   return (
     <Box

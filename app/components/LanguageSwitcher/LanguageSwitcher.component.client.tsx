@@ -26,7 +26,7 @@ export const LanguageSwitcher = ({ lang }: ILanguageSwitcher) => {
     // Calculate new path
     const newPath = pathname.replace(`/${lang}`, `/${newLocale}`);
 
-    console.log("newPath", newPath);
+    document.cookie = `lang=${newLocale}; path=/; max-age=31536000`;
 
     // Navigate to the new path
     router.push(newPath);

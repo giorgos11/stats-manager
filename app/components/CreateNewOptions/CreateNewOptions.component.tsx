@@ -1,12 +1,15 @@
 import { prefixedOptions } from "@/constants/tableTypes";
+import { IRootDictionary } from "@/types/dictionary";
 import InfoIcon from "@mui/icons-material/Info";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { Fragment } from "react";
 import { CreateNewCard } from "../CreateNewCard/CreateNewCard.component";
 
-export const CreateNewOptions = async () => {
-  const t = await getTranslations();
+interface ICreateNewOptions {
+  dict: IRootDictionary;
+}
 
+export const CreateNewOptions = async ({ dict }: ICreateNewOptions) => {
   return (
     <>
       <Box
@@ -17,21 +20,17 @@ export const CreateNewOptions = async () => {
         }}
       >
         <Typography variant="body1">
-          {t("tablesInfo.infoTexts.fixedTables.label")}
+          {dict.tablesInfo.infoTexts.fixedTables.label}
         </Typography>
 
-        <Tooltip
-          title={t.rich("tablesInfo.infoTexts.fixedTables.card", {
-            important: (chunks) => <b>{chunks}</b>,
-          })}
-        >
+        <Tooltip title={dict.tablesInfo.infoTexts.fixedTables.card}>
           <InfoIcon />
         </Tooltip>
       </Box>
 
       {prefixedOptions.map((prefixedOption) => (
         <Fragment key={prefixedOption}>
-          <CreateNewCard tableType={prefixedOption} />
+          <CreateNewCard tableType={prefixedOption} dict={dict} />
         </Fragment>
       ))}
 
@@ -44,17 +43,13 @@ export const CreateNewOptions = async () => {
         }}
       >
         <Typography variant="body1">
-          {t("tablesInfo.infoTexts.customTables.label")}
+          {dict.tablesInfo.infoTexts.customTables.label}
         </Typography>
-        <Tooltip
-          title={t.rich("tablesInfo.infoTexts.customTables.card", {
-            important: (chunks) => <b>{chunks}</b>,
-          })}
-        >
+        <Tooltip title={dict.tablesInfo.infoTexts.customTables.card}>
           <InfoIcon />
         </Tooltip>
       </Box>
-      <CreateNewCard tableType="custom" />
+      <CreateNewCard tableType="custom" dict={dict} />
     </>
   );
 };

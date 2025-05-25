@@ -17,22 +17,22 @@ const clerkLocaleMap = {
 
 interface IRootLayout {
   children: React.ReactNode;
-  params: { lang: TLocale };
+  params: Promise<{ lang: TLocale }>;
 }
 
-// export async function generateMetadata({ params }: IRootLayout) {
-//   const { locale } = await params;
-//   const t = await getTranslations({ locale });
+export async function generateMetadata({ params }: IRootLayout) {
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
 
-//   return {
-//     title: t("meta.title"),
-//     description: t("meta.description"),
-//     openGraph: {
-//       title: t("meta.title"),
-//       description: t("meta.description"),
-//     },
-//   };
-// }
+  return {
+    title: dict.meta.title,
+    description: dict.meta.description,
+    openGraph: {
+      title: dict.meta.title,
+      description: dict.meta.description,
+    },
+  };
+}
 
 export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "el" }];

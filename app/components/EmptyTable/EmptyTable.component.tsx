@@ -1,3 +1,4 @@
+import { IRootDictionary } from "@/types/dictionary";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
 import { ErrorHandler } from "../ErrorHandler/ErrorHandler.component";
 
@@ -6,6 +7,7 @@ interface IEmptyTable {
   url: string;
   buttonLabelKey: string;
   messageKey: string;
+  dict: IRootDictionary;
 }
 
 export const EmptyTable = async ({
@@ -13,9 +15,8 @@ export const EmptyTable = async ({
   url,
   buttonLabelKey,
   messageKey,
+  dict,
 }: IEmptyTable) => {
-  const t = await getTranslations();
-
   return (
     <Box
       sx={{
@@ -41,9 +42,9 @@ export const EmptyTable = async ({
       <Box
         sx={{ border: "1px solid", borderColor: "grey.800", padding: "16px" }}
       >
-        <ErrorHandler messageKey={messageKey}>
+        <ErrorHandler messageKey={messageKey} dict={dict}>
           <Button sx={{ marginTop: "4px" }} href={url} variant="contained">
-            {t(buttonLabelKey)}
+            {dict[buttonLabelKey as keyof IRootDictionary] as string}
           </Button>
         </ErrorHandler>
       </Box>

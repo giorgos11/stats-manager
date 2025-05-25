@@ -3,6 +3,7 @@ import {
   nameColumnWidth,
   statsColumnWidth,
 } from "@/constants/tableColumns";
+import { IRootDictionary } from "@/types/dictionary";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { getColumnValue } from "@/utils/columns";
@@ -16,13 +17,16 @@ import { Actions } from "../Actions/Actions.component.client";
 interface IPrefixedLeagueTable {
   table: Tables;
   isAdmin: boolean;
+  dict: IRootDictionary;
 }
+
+type TColumns = "football" | "basketball" | "volley" | "tennis";
 
 export const PrefixedLeagueTable = async ({
   table,
   isAdmin,
+  dict,
 }: IPrefixedLeagueTable) => {
-  const t = await getTranslations();
   const participants = await getParticipantsByTableId({ tableId: table.id });
   const stats = await getStatsByTableId({ tableId: table.id });
 
@@ -32,7 +36,10 @@ export const PrefixedLeagueTable = async ({
 
   const tableColumns: GridColDef[] = typeColumns.map((column) => ({
     field: column,
-    headerName: t(`tables.columns.${table.type}.${column}`),
+    headerName:
+      dict.tables.columns[table.type as keyof typeof dict.tables.columns][
+        column as keyof (typeof dict.tables.columns)[TColumns]
+      ],
     width: statsColumnWidth,
     editable: false,
   }));

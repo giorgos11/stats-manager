@@ -1,3 +1,4 @@
+import { IRootDictionary } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";
 import { getIsAdmin } from "@/utils/users";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
@@ -10,10 +11,10 @@ import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
 interface ITableCard {
   table: Tables;
   profileUrl: string;
+  dict: IRootDictionary;
 }
 
-export const TableCard = async ({ table, profileUrl }: ITableCard) => {
-  const t = await getTranslations();
+export const TableCard = async ({ table, profileUrl, dict }: ITableCard) => {
   const isAdmin = await getIsAdmin(profileUrl);
 
   return (
@@ -34,7 +35,7 @@ export const TableCard = async ({ table, profileUrl }: ITableCard) => {
           fontWeight="500"
           sx={{ textDecoration: "underline" }}
         >
-          {t(`supportedTypes.${table.type}`)}
+          {dict.supportedTypes[table.type as TTableType]}
         </Typography>
         <Box sx={{ marginLeft: "auto" }}>
           <Actions table={table} isAdmin={isAdmin} />
@@ -55,7 +56,7 @@ export const TableCard = async ({ table, profileUrl }: ITableCard) => {
         variant="contained"
         fullWidth
       >
-        {t("viewDetails")}
+        {dict.viewDetails}
       </Button>
     </Card>
   );

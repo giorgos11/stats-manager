@@ -11,11 +11,11 @@
     "infoTexts": {
       "fixedTables": {
         "label": "Fixed tables",
-        "card": "<important>Fixed Tables</important>: Create tables for popular sports/ games. These tables have fixed columns, and the data updates automatically based on fixtures you manage."
+        "card": "Fixed Tables: Create tables for popular sports/ games. These tables have fixed columns, and the data updates automatically based on fixtures you manage."
       },
       "customTables": {
         "label": "Custom tables/ Player stats",
-        "card": "<important>Custom Tables/ Player stats</important>: Design your own table by selecting the columns you need. Update the data manually to suit your unique requirements—no fixtures required!"
+        "card": "Custom Tables/ Player stats: Design your own table by selecting the columns you need. Update the data manually to suit your unique requirements—no fixtures required!"
       }
     },
     "createNew": "Create new table now!",

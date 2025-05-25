@@ -1,6 +1,7 @@
 import { createTable } from "@/app/actions/create";
 import { p14 } from "@/constants/css";
 import { supportedTypes } from "@/constants/tableTypes";
+import { IRootDictionary } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";
 import { getUserTables } from "@/utils/tables";
 import InfoIcon from "@mui/icons-material/Info";
@@ -17,10 +18,10 @@ import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
 
 interface ICreateNewForm {
   defaultType?: TTableType;
+  dict: IRootDictionary;
 }
 
-export const CreateNewForm = async ({ defaultType }: ICreateNewForm) => {
-  const t = await getTranslations();
+export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
   const tables = await getUserTables();
 
   return (
@@ -36,24 +37,24 @@ export const CreateNewForm = async ({ defaultType }: ICreateNewForm) => {
         }}
       >
         <FormControl>
-          <InputLabel id="type">{`${t("create.new.type")} *`}</InputLabel>
+          <InputLabel id="type">{`${dict.create.new.type} *`}</InputLabel>
           <Select
             name="type"
             labelId="type"
-            label={`${t("create.new.type")} *`}
+            label={`${dict.create.new.type} *`}
             defaultValue={defaultType ?? ""}
             required
           >
             {supportedTypes.map((type) => (
               <MenuItem key={type} sx={{ fontSize: p14 }} value={type}>
-                {t(`supportedTypes.${type}`).toLocaleLowerCase()}
+                {dict.supportedTypes[type].toLocaleLowerCase()}
               </MenuItem>
             ))}
           </Select>
         </FormControl>
 
         <TextField
-          label={t("create.new.name")}
+          label={dict.create.new.name}
           name="leagueName"
           required
           variant="outlined"
@@ -61,13 +62,13 @@ export const CreateNewForm = async ({ defaultType }: ICreateNewForm) => {
 
         <FormControl sx={{ display: "flex", gap: "8px", position: "relative" }}>
           <TextField
-            label={t("create.new.season")}
+            label={dict.create.new.season}
             name="season"
             required
             variant="outlined"
           />
           <Tooltip
-            title={t("create.new.seasonInfo")}
+            title={dict.create.new.seasonInfo}
             sx={{ position: "absolute", right: "-32px", top: "16px" }}
           >
             <InfoIcon />
@@ -79,12 +80,12 @@ export const CreateNewForm = async ({ defaultType }: ICreateNewForm) => {
             sx={{ display: "flex", gap: "8px", position: "relative" }}
           >
             <InputLabel id="grouped-with-label">
-              {t("create.new.groupTable")}
+              {dict.create.new.groupTable}
             </InputLabel>
             <Select
               name="groupedWith"
               labelId="grouped-with-label"
-              label={t("create.new.groupTable")}
+              label={dict.create.new.groupTable}
               defaultValue=""
             >
               {tables.map((table) => (
@@ -98,7 +99,7 @@ export const CreateNewForm = async ({ defaultType }: ICreateNewForm) => {
               ))}
             </Select>
             <Tooltip
-              title={t("create.new.groupTableInfo")}
+              title={dict.create.new.groupTableInfo}
               sx={{ position: "absolute", right: "-32px", top: "16px" }}
             >
               <InfoIcon />

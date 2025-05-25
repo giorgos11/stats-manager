@@ -1,7 +1,15 @@
 import { Box } from "@mui/material";
 import { CreateNewOptions } from "../components/CreateNewOptions/CreateNewOptions.component";
+import { getDictionary, TLocale } from "./dictionaries";
 
-export default async function Home() {
+interface IHome {
+  params: Promise<{ lang: TLocale }>;
+}
+
+export default async function Home({ params }: IHome) {
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
+
   return (
     <Box
       sx={{
@@ -12,7 +20,7 @@ export default async function Home() {
         paddingY: "20px",
       }}
     >
-      <CreateNewOptions />
+      <CreateNewOptions dict={dict} />
     </Box>
   );
 }
