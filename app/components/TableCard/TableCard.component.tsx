@@ -4,7 +4,6 @@ import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import EventIcon from "@mui/icons-material/Event";
 import { Box, Button, Card, Typography } from "@mui/material";
 import { Tables } from "@prisma/client";
-import { getTranslations } from "next-intl/server";
 import { Actions } from "../Actions/Actions.component.client";
 import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
 

@@ -1,5 +1,4 @@
 import { Box, Button, Tooltip, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 import { ErrorHandler } from "../ErrorHandler/ErrorHandler.component";
 
 interface IEmptyTable {

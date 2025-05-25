@@ -12,7 +12,6 @@ import {
   TextField,
   Tooltip,
 } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 import Form from "next/form";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
 

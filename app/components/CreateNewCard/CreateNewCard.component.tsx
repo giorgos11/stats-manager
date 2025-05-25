@@ -2,7 +2,6 @@ import { TTableType } from "@/types/tableType";
 
 import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import { Box, Card, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
 

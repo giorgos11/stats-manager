@@ -1,7 +1,6 @@
 import { prefixedOptions } from "@/constants/tableTypes";
 import InfoIcon from "@mui/icons-material/Info";
 import { Box, Tooltip, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 import { Fragment } from "react";
 import { CreateNewCard } from "../CreateNewCard/CreateNewCard.component";
 

@@ -1,0 +1,18 @@
+// Define and export the dictionaries object
+export const dictionaries = {
+  en: () =>
+    import("../../dictionaries/en.json").then((module) => module.default),
+  el: () =>
+    import("../../dictionaries/el.json").then((module) => module.default),
+};
+
+export type TLocale = keyof typeof dictionaries;
+export type Dictionary = Awaited<ReturnType<(typeof dictionaries)[TLocale]>>;
+
+export async function getDictionary(locale: TLocale = "en") {
+  return dictionaries[locale]();
+}
+
+export const dictionaryCodes = ["el", "en"];
+
+export const defaultDictionary = "en";

@@ -13,10 +13,10 @@ import {
 } from "@mui/material";
 import { red } from "@mui/material/colors";
 import { Tables } from "@prisma/client";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import React, { useState } from "react";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface IActions {
   table: Tables;
@@ -24,7 +24,7 @@ interface IActions {
 }
 
 export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
-  const t = useTranslations();
+  const dict = useTranslation();
 
   const params = useParams<{ profileUrl: string }>();
   const { profileUrl } = params;
@@ -64,7 +64,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
           <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/participants`}>
               <Typography variant="body2">
-                {t("actions.participants")}
+                {dict.actions.participants}
               </Typography>
             </Link>
           </MenuItem>
@@ -72,14 +72,14 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
         {table.type !== "custom" && isAdmin && (
           <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/fixtures`}>
-              <Typography variant="body2">{t("actions.fixtures")}</Typography>
+              <Typography variant="body2">{dict.actions.fixtures}</Typography>
             </Link>
           </MenuItem>
         )}
         {table.type !== "custom" && (
           <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/results`}>
-              <Typography variant="body2">{t("actions.results")}</Typography>
+              <Typography variant="body2">{dict.actions.results}</Typography>
             </Link>
           </MenuItem>
         )}
@@ -87,7 +87,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
           <MenuItem onClick={onCloseMenu}>
             <Link href={`${prefixUrl}/custom-stats`}>
               <Typography variant="body2">
-                {t("actions.customStats")}
+                {dict.actions.customStats}
               </Typography>
             </Link>
           </MenuItem>
@@ -95,7 +95,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
         {isAdmin && (
           <MenuItem onClick={onDelete}>
             <Typography variant="body2" color={red[500]}>
-              {t("delete")}
+              {dict.delete}
             </Typography>
           </MenuItem>
         )}
@@ -134,11 +134,11 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
               {table.name} - {table.season}
             </Typography>
 
-            <Typography>{t("actions.deleteTable")}</Typography>
+            <Typography>{dict.actions.deleteTable}</Typography>
             <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
-              <Button onClick={onCloseModal}>{t("cancel")}</Button>
+              <Button onClick={onCloseModal}>{dict.cancel}</Button>
               <Button onClick={onConfirm} sx={{ color: `${red[500]}` }}>
-                {t("delete")}
+                {dict.delete}
               </Button>
             </Box>
           </Box>

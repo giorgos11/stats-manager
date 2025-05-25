@@ -11,7 +11,6 @@ import { getStatsByTableId } from "@/utils/stats";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
-import { getTranslations } from "next-intl/server";
 import { Actions } from "../Actions/Actions.component.client";
 
 interface IPrefixedLeagueTable {

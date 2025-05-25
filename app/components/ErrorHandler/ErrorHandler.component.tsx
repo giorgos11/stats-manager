@@ -1,5 +1,4 @@
 import { Box, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 
 interface IErrorHandler {
   messageKey: string;

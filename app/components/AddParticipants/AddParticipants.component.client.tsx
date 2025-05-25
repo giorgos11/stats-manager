@@ -13,7 +13,6 @@ import {
 } from "@mui/material";
 import { red } from "@mui/material/colors";
 import { User } from "@prisma/client";
-import { useTranslations } from "next-intl";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
@@ -25,7 +24,6 @@ interface IAddParticipants {
 }
 
 export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
-  const t = useTranslations();
   const router = useRouter();
   const [participants, setParticipants] = useState([""]);
 

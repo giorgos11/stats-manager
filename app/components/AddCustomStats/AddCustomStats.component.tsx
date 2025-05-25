@@ -13,11 +13,12 @@ import {
 } from "@mui/material";
 import { red } from "@mui/material/colors";
 import { User } from "@prisma/client";
-import { useTranslations } from "next-intl";
+
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface IAddCustomStats {
   tableId: string;
@@ -25,7 +26,7 @@ interface IAddCustomStats {
 }
 
 export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
-  const t = useTranslations();
+  const dict = useTranslation();
   const router = useRouter();
   const [stats, setStats] = useState([""]);
   const { showSnackbar } = useSnackbar();
@@ -48,7 +49,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
 
     if (message === "error" && !isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         true,
         "error",
       );
@@ -57,12 +58,12 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
 
     if (isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         false,
         "error",
       );
     }
-  }, [isPending, message, router, showSnackbar, t, tableId, user.url]);
+  }, [isPending, message, router, showSnackbar, tableId, user.url]);
 
   return (
     <Box
@@ -93,7 +94,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
               }}
             >
               <TextField
-                label={`${t("stats.label")} ${index + 1}`}
+                label={`${dict.stats.label} ${index + 1}`}
                 name={`stat_${index}`}
                 required
                 sx={{ width: "100%" }}
@@ -123,7 +124,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
             startIcon={<AddIcon />}
             sx={{ width: "100%" }}
           >
-            {t("stats.add")}
+            {dict.stats.add}
           </Button>
           <Button
             type="submit"
@@ -131,7 +132,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
             variant="contained"
             sx={{ width: "100%" }}
           >
-            {isPending ? <CircularProgress size={24} /> : t("submit")}
+            {isPending ? <CircularProgress size={24} /> : dict.submit}
           </Button>
         </FormControl>
       </Form>

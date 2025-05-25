@@ -10,18 +10,18 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { useTranslations } from "next-intl";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface IUsername {
   existingUsername?: string;
 }
 
 export const Username = ({ existingUsername }: IUsername) => {
-  const t = useTranslations();
+  const dict = useTranslation();
   const router = useRouter();
   const [username, setUsername] = useState(existingUsername);
 
@@ -41,7 +41,7 @@ export const Username = ({ existingUsername }: IUsername) => {
 
     if (message?.includes("errorMessages") && !isPending) {
       showSnackbar(
-        `${t(message)} ${t("errorMessages.tryAgain")}`,
+        `${dict[message as keyof typeof dict]} ${dict.errorMessages.tryAgain}`,
         true,
         "error",
       );
@@ -50,12 +50,12 @@ export const Username = ({ existingUsername }: IUsername) => {
 
     if (isPending && message) {
       showSnackbar(
-        `${t(message)} ${t("errorMessages.tryAgain")}`,
+        `${dict[message as keyof typeof dict]} ${dict.errorMessages.tryAgain}`,
         false,
         "error",
       );
     }
-  }, [isPending, message, router, showSnackbar, t, username]);
+  }, [isPending, message, router, showSnackbar, username]);
 
   return (
     <Box
@@ -68,8 +68,8 @@ export const Username = ({ existingUsername }: IUsername) => {
         sx={{ textAlign: "center", display: "block", mb: "24px" }}
       >
         {existingUsername
-          ? t("usernamePage.existing.title")
-          : t("usernamePage.title")}
+          ? dict.usernamePage.existing.title
+          : dict.usernamePage.title}
       </Typography>
 
       {!existingUsername && (
@@ -77,7 +77,7 @@ export const Username = ({ existingUsername }: IUsername) => {
           variant="caption"
           sx={{ textAlign: "center", display: "block", mb: "16px" }}
         >
-          {t("usernamePage.body")}
+          {dict.usernamePage.body}
         </Typography>
       )}
 
@@ -86,8 +86,8 @@ export const Username = ({ existingUsername }: IUsername) => {
         sx={{ display: "block", textAlign: "center", mb: "16px" }}
       >
         {existingUsername
-          ? t("usernamePage.existing.rules")
-          : t("usernamePage.rules")}
+          ? dict.usernamePage.existing.rules
+          : dict.usernamePage.rules}
       </Typography>
 
       <Form action={formAction}>
@@ -102,7 +102,7 @@ export const Username = ({ existingUsername }: IUsername) => {
           }}
         >
           <TextField
-            label={t("username")}
+            label={dict.username}
             name="username"
             value={username}
             onChange={onChange}
@@ -119,10 +119,10 @@ export const Username = ({ existingUsername }: IUsername) => {
             variant="contained"
             sx={{ width: "100%" }}
           >
-            {isPending ? <CircularProgress size={24} /> : t("submit")}
+            {isPending ? <CircularProgress size={24} /> : dict.submit}
           </Button>
           <Button type="button" sx={{ width: "100%" }} href="/">
-            {t("skip")}{" "}
+            {dict.skip}{" "}
             <ArrowForwardIcon sx={{ width: "16px", height: "16px" }} />
           </Button>
         </FormControl>

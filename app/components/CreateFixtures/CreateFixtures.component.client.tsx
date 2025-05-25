@@ -2,9 +2,9 @@ import { addFixture } from "@/app/actions/fixtures";
 import { p14 } from "@/constants/css";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Participant } from "@prisma/client";
-import { useTranslations } from "next-intl";
 import Form from "next/form";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface ICreateFixtures {
   participants: Participant[];
@@ -12,7 +12,7 @@ interface ICreateFixtures {
 }
 
 export const CreateFixtures = ({ participants, tableId }: ICreateFixtures) => {
-  const t = useTranslations();
+  const dict = useTranslation();
 
   return (
     <Form action={addFixture}>
@@ -26,11 +26,11 @@ export const CreateFixtures = ({ participants, tableId }: ICreateFixtures) => {
       >
         <input type="hidden" name="tableId" value={tableId} />
         <FormControl>
-          <InputLabel id="homeTeam">{`${t("fixtures.homeTeam")} *`}</InputLabel>
+          <InputLabel id="homeTeam">{`${dict.fixtures.homeTeam} *`}</InputLabel>
           <Select
             name="homeTeam"
             labelId="homeTeam"
-            label={`${t("fixtures.homeTeam")} *`}
+            label={`${dict.fixtures.homeTeam} *`}
             defaultValue=""
             required
           >
@@ -46,11 +46,11 @@ export const CreateFixtures = ({ participants, tableId }: ICreateFixtures) => {
           </Select>
         </FormControl>
         <FormControl>
-          <InputLabel id="awayTeam">{`${t("fixtures.awayTeam")} *`}</InputLabel>
+          <InputLabel id="awayTeam">{`${dict.fixtures.awayTeam} *`}</InputLabel>
           <Select
             name="awayTeam"
             labelId="awayTeam"
-            label={`${t("fixtures.awayTeam")} *`}
+            label={`${dict.fixtures.awayTeam} *`}
             defaultValue=""
             required
           >

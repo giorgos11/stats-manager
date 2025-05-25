@@ -1,7 +1,6 @@
 import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
 import { TTableType } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 
 interface ICreateOptions {
   searchParams: Promise<{ [type: string]: string | undefined }>;
