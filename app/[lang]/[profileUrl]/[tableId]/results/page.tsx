@@ -1,0 +1,95 @@
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
+import { AddResults } from "@/app/components/AddResults/AddResults.component";
+import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
+import { getFixturesByTableId } from "@/utils/fixtures";
+import { getParticipantsByTableId } from "@/utils/participants";
+import { getIsAdmin } from "@/utils/users";
+import { Box, Button, Typography } from "@mui/material";
+
+interface IResults {
+  params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
+}
+
+export default async function Results({ params }: IResults) {
+  const { tableId, profileUrl } = await params;
+
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
+
+  const isAdmin = await getIsAdmin(profileUrl);
+
+  const participants = await getParticipantsByTableId({ tableId });
+  const fixtures = await getFixturesByTableId({ tableId });
+
+  const upcomingFixtures = fixtures.filter(
+    (fixture) => fixture.homeGoals === null,
+  );
+
+  const pastFixtures = fixtures.filter((fixture) => fixture.homeGoals !== null);
+
+  if (
+    (!isAdmin && !pastFixtures.length) ||
+    (isAdmin && !upcomingFixtures.length && !pastFixtures.length)
+  ) {
+    return (
+      <ErrorHandler messageKey="errorMessages.noResults" dict={dict}>
+        <Button
+          sx={{ marginTop: "8px" }}
+          href={`/${profileUrl}/${tableId}`}
+          variant="contained"
+        >
+          {dict.errorMessages.return}
+        </Button>
+      </ErrorHandler>
+    );
+  }
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        alignItems: "center",
+      }}
+    >
+      {isAdmin && (
+        <>
+          <Typography
+            fontWeight={500}
+            variant="body1"
+            textAlign="center"
+            padding="16px"
+          >
+            {dict.results.add}
+          </Typography>
+          <AddResults
+            upcomingFixtures={upcomingFixtures}
+            participants={participants}
+            tableId={tableId}
+          />
+        </>
+      )}
+
+      {!!pastFixtures.length && (
+        <>
+          <Typography
+            fontWeight={500}
+            variant="body1"
+            textAlign="center"
+            padding="16px"
+            marginTop="24px"
+          >
+            {dict.results.view}
+          </Typography>
+
+          <SuspenseWithLoader>
+            <ViewResults participants={participants} fixtures={pastFixtures} />
+          </SuspenseWithLoader>
+        </>
+      )}
+    </Box>
+  );
+}

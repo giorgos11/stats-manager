@@ -3,9 +3,15 @@ import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import { AppBar, Box, Link, Toolbar, Typography } from "@mui/material";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { CustomUserButton } from "../CustomUserButton/CustomUserButton.component.client";
 import { LanguageSwitcher } from "../LanguageSwitcher/LanguageSwitcher.component.client";
+
+const CustomUserButton = dynamic(() =>
+  import("../CustomUserButton/CustomUserButton.component.client").then(
+    (mod) => mod.CustomUserButton,
+  ),
+);
 
 interface IHeader {
   lang: TLocale;

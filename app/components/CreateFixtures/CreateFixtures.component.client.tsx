@@ -1,19 +1,22 @@
 import { addFixture } from "@/app/actions/fixtures";
 import { p14 } from "@/constants/css";
+import { IRootDictionary } from "@/types/dictionary";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Participant } from "@prisma/client";
 import Form from "next/form";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface ICreateFixtures {
   participants: Participant[];
   tableId: string;
+  dict: IRootDictionary;
 }
 
-export const CreateFixtures = ({ participants, tableId }: ICreateFixtures) => {
-  const dict = useTranslation();
-
+export const CreateFixtures = ({
+  participants,
+  tableId,
+  dict,
+}: ICreateFixtures) => {
   return (
     <Form action={addFixture}>
       <FormControl

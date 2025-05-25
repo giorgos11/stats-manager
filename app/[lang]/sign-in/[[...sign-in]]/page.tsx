@@ -1,3 +1,4 @@
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { SignIn } from "@clerk/nextjs";
 import { Box } from "@mui/material";
 
@@ -11,7 +12,9 @@ export default function SignInPage() {
         height: "100%",
       }}
     >
-      <SignIn signUpUrl="/sign-up" />
+      <SuspenseWithLoader>
+        <SignIn signUpUrl="/sign-up" />
+      </SuspenseWithLoader>
     </Box>
   );
 }
