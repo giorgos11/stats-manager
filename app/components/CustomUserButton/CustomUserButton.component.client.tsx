@@ -1,29 +1,31 @@
 "use client";
 
+import { TLocale } from "@/app/[lang]/dictionaries";
 import { UserButton } from "@clerk/nextjs";
 import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import Person2Icon from "@mui/icons-material/Person2";
 import { User } from "@prisma/client";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface ICustomUserButton {
   user: User | null;
+  lang: TLocale;
 }
 
 export const CustomUserButton = ({ user }: ICustomUserButton) => {
-  const t = useTranslations();
+  const dict = useTranslation();
 
   return (
     <UserButton>
       <UserButton.MenuItems>
         <UserButton.Link
-          label={t("header.userButton.profile")}
+          label={dict.header.userButton.profile}
           labelIcon={<Person2Icon sx={{ width: "16px", height: "16px" }} />}
           href={`/${user?.url}`}
         />
         {!user?.username && (
           <UserButton.Link
-            label={t("username")}
+            label={dict.username}
             labelIcon={
               <FingerprintIcon sx={{ width: "16px", height: "16px" }} />
             }

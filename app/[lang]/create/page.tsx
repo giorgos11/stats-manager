@@ -1,15 +1,20 @@
 import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
 import { TTableType } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
+import { getDictionary, TLocale } from "../dictionaries";
 
 interface ICreateOptions {
   searchParams: Promise<{ [type: string]: string | undefined }>;
+  params: Promise<{ lang: TLocale }>;
 }
 
-export default async function CreateOptions({ searchParams }: ICreateOptions) {
-  const t = await getTranslations();
+export default async function CreateOptions({
+  searchParams,
+  params,
+}: ICreateOptions) {
   const type = (await searchParams).type as TTableType;
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
 
   return (
     <Box
@@ -21,9 +26,9 @@ export default async function CreateOptions({ searchParams }: ICreateOptions) {
       }}
     >
       <Typography marginTop="16px" variant="h1" textAlign="center">
-        {t("create.label")}
+        {dict.create.label}
       </Typography>
-      <CreateNewForm defaultType={type} />
+      <CreateNewForm defaultType={type} dict={dict} />
     </Box>
   );
 }

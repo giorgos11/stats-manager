@@ -1,24 +1,23 @@
 import { TTableType } from "@/types/tableType";
 
+import { IRootDictionary } from "@/types/dictionary";
 import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import { Box, Card, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
 
 interface ICreateNewCard {
   tableType: TTableType;
+  dict: IRootDictionary;
 }
 
-export const CreateNewCard = async ({ tableType }: ICreateNewCard) => {
-  const t = await getTranslations();
-
+export const CreateNewCard = async ({ tableType, dict }: ICreateNewCard) => {
   const textMap = {
-    football: t("tablesInfo.createNew"),
-    basketball: t("tablesInfo.createNew"),
-    volley: t("tablesInfo.createNew"),
-    tennis: t("tablesInfo.createNew"),
-    custom: t("tablesInfo.createCustom"),
+    football: dict.tablesInfo.createNew,
+    basketball: dict.tablesInfo.createNew,
+    volley: dict.tablesInfo.createNew,
+    tennis: dict.tablesInfo.createNew,
+    custom: dict.tablesInfo.createCustom,
   };
 
   const text = textMap[tableType];
@@ -47,7 +46,7 @@ export const CreateNewCard = async ({ tableType }: ICreateNewCard) => {
         >
           <TableTypeIcon type={tableType} />
           <Typography>
-            {t(`supportedTypes.${tableType}`)}: {text}
+            {dict.supportedTypes[tableType]}: {text}
           </Typography>
         </Box>
         <Link href={`/create?type=${tableType}`}>

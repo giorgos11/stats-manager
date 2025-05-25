@@ -6,6 +6,7 @@ import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
 import { redirect } from "next/navigation";
 import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
+import { getDictionary, TLocale } from "../dictionaries";
 
 export async function generateStaticParams() {
   const users = await getUsers();
@@ -13,13 +14,16 @@ export async function generateStaticParams() {
 }
 
 interface IProfile {
-  params: Promise<{ profileUrl: string }>;
+  params: Promise<{ profileUrl: string; lang: TLocale }>;
 }
 
 export default async function Profile({ params }: IProfile) {
   const { profileUrl } = await params;
   const tables = await getProfileTables({ profileUrl });
   const user = await getUserByClerkID();
+
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
 
   if (user?.url === profileUrl && user.username) {
     redirect(`/${user.username}`);
@@ -35,8 +39,10 @@ export default async function Profile({ params }: IProfile) {
         paddingY: "20px",
       }}
     >
-      {!tables?.length && <CreateNewOptions />}
-      {!!tables?.length && <ProfileTables profileUrl={profileUrl} />}
+      {!tables?.length && <CreateNewOptions dict={dict} />}
+      {!!tables?.length && (
+        <ProfileTables profileUrl={profileUrl} dict={dict} />
+      )}
     </Box>
   );
 }

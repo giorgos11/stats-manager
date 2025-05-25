@@ -1,3 +1,4 @@
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
@@ -5,7 +6,6 @@ import { getUserByClerkID } from "@/utils/auth";
 import { getAllTables, getUserTables } from "@/utils/tables";
 
 import { Box, Button, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 
 export async function generateStaticParams() {
   const tables = await getAllTables();
@@ -13,35 +13,36 @@ export async function generateStaticParams() {
 }
 
 interface IParticipants {
-  params: Promise<{ profileUrl: string; tableId: string }>;
+  params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
 }
 
 export default async function Participants({ params }: IParticipants) {
   const { tableId, profileUrl } = await params;
   const userTables = await getUserTables();
-  const t = await getTranslations();
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
   const user = await getUserByClerkID();
 
   const userTable = userTables.find((table) => table.id === tableId);
 
   if (!user)
     return (
-      <ErrorHandler messageKey="errorMessages.noUser">
+      <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
         <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
-          {t("header.signIn")}
+          {dict.header.signIn}
         </Button>
       </ErrorHandler>
     );
 
   if (!userTable) {
     return (
-      <ErrorHandler messageKey="errorMessages.noTable">
+      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
         <Button
           sx={{ marginTop: "8px" }}
           href={`/${profileUrl}`}
           variant="contained"
         >
-          {t("errorMessages.returnToHomepage")}
+          {dict.errorMessages.returnToHomepage}
         </Button>
       </ErrorHandler>
     );
@@ -49,9 +50,9 @@ export default async function Participants({ params }: IParticipants) {
 
   if (user.url !== profileUrl)
     return (
-      <ErrorHandler messageKey="errorMessages.notAdmin">
+      <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
         <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
-          {t("errorMessages.returnToHomepage")}
+          {dict.errorMessages.returnToHomepage}
         </Button>{" "}
       </ErrorHandler>
     );
@@ -71,7 +72,7 @@ export default async function Participants({ params }: IParticipants) {
         textAlign="center"
         padding="16px"
       >
-        {t("participants.title")}
+        {dict.participants.title}
       </Typography>
       <SnackbarProvider>
         <AddParticipants tableId={tableId} user={user} />

@@ -1,6 +1,6 @@
 import { mappedErrors } from "@/constants/errors";
 import { Box, Button, Typography } from "@mui/material";
-import { useTranslations } from "next-intl";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface IDefaultError {
   onClick: () => void;
@@ -8,7 +8,7 @@ interface IDefaultError {
 }
 
 export const DefaultError = ({ onClick, message }: IDefaultError) => {
-  const t = useTranslations();
+  const dict = useTranslation();
   const showMessage = mappedErrors.includes(message);
 
   return (
@@ -24,15 +24,15 @@ export const DefaultError = ({ onClick, message }: IDefaultError) => {
       }}
     >
       <Typography variant="body1" textAlign="center">
-        {t("errorMessages.somethingWentWrong")}
+        {dict.errorMessages.somethingWentWrong}
       </Typography>
       {showMessage && (
         <Typography variant="body2" textAlign="center">
-          {t(message)}
+          {dict[message as keyof typeof dict] as string}
         </Typography>
       )}
       <Button onClick={onClick} variant="contained">
-        {t("errorMessages.tryAgain")}
+        {dict.errorMessages.tryAgain}
       </Button>
     </Box>
   );

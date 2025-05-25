@@ -1,8 +1,7 @@
 "use client";
 
+import { dictionaries, TLocale } from "@/app/[lang]/dictionaries";
 import { p14 } from "@/constants/css";
-import { routing, usePathname, useRouter } from "@/i18n/routing";
-import { TLocale } from "@/types/locale";
 import LanguageIcon from "@mui/icons-material/Language";
 import {
   Box,
@@ -11,24 +10,27 @@ import {
   Select,
   SelectChangeEvent,
 } from "@mui/material";
-import { useLocale } from "next-intl";
-import { useParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
-export const LanguageSwitcher = () => {
+interface ILanguageSwitcher {
+  lang: TLocale;
+}
+
+export const LanguageSwitcher = ({ lang }: ILanguageSwitcher) => {
   const router = useRouter();
-  const locale = useLocale();
+  // const locale = useLocale();
   const pathname = usePathname();
-  const params = useParams();
 
   const handleChange = (event: SelectChangeEvent<string>) => {
     const newLocale = event.target.value as TLocale;
-    router.push(
-      // @ts-expect-error -- TypeScript will validate that only known `params`
-      // are used in combination with a given `pathname`. Since the two will
-      // always match for the current route, we can skip runtime checks.
-      { pathname, params },
-      { locale: newLocale },
-    );
+    // Calculate new path
+    const newPath = pathname.replace(`/${lang}`, `/${newLocale}`);
+
+    document.cookie = `lang=${newLocale}; path=/; max-age=31536000`;
+
+    // Navigate to the new path
+    router.push(newPath);
+    router.refresh();
   };
 
   return (
@@ -42,10 +44,10 @@ export const LanguageSwitcher = () => {
       <FormControl size="small">
         <Select
           sx={{ fontSize: p14, width: "64px" }}
-          value={locale || "en"}
+          value={lang}
           onChange={handleChange}
         >
-          {routing.locales.map((locale) => (
+          {Object.keys(dictionaries).map((locale: string) => (
             <MenuItem sx={{ fontSize: p14 }} key={locale} value={locale}>
               {locale.toUpperCase()}
             </MenuItem>

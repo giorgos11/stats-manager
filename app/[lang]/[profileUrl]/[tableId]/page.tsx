@@ -4,31 +4,32 @@ import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/Prefix
 import { getTableAndGroupedTablesById } from "@/utils/tables";
 import { getIsAdmin } from "@/utils/users";
 import { Box, Button } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 import { Fragment } from "react";
+import { getDictionary, TLocale } from "../../dictionaries";
 
 interface ITableView {
-  params: Promise<{ profileUrl: string; tableId: string }>;
+  params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
 }
 
 export default async function TableView({ params }: ITableView) {
   const { profileUrl, tableId } = await params;
-  const t = await getTranslations();
   const tables = await getTableAndGroupedTablesById({ tableId });
   const isAdmin = await getIsAdmin(profileUrl);
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
 
   const table = tables.find((table) => table.id === tableId);
   const groupedTables = tables.filter((table) => table.id !== tableId);
 
   if (!table) {
     return (
-      <ErrorHandler messageKey="errorMessages.noTable">
+      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
         <Button
           sx={{ marginTop: "8px" }}
           href={`/${profileUrl}`}
           variant="contained"
         >
-          {t("errorMessages.return")}
+          {dict.errorMessages.return}
         </Button>
       </ErrorHandler>
     );
@@ -45,20 +46,30 @@ export default async function TableView({ params }: ITableView) {
       }}
     >
       {table.type !== "custom" ? (
-        <PrefixedLeagueTable table={table} isAdmin={isAdmin} />
+        <PrefixedLeagueTable table={table} isAdmin={isAdmin} dict={dict} />
       ) : (
-        <CustomTable table={table} isAdmin={isAdmin} profileUrl={profileUrl} />
+        <CustomTable
+          table={table}
+          isAdmin={isAdmin}
+          profileUrl={profileUrl}
+          dict={dict}
+        />
       )}
       {!!groupedTables.length &&
         groupedTables.map((groupedTable) => (
           <Fragment key={groupedTable.id}>
             {groupedTable.type !== "custom" ? (
-              <PrefixedLeagueTable table={groupedTable} isAdmin={isAdmin} />
+              <PrefixedLeagueTable
+                table={groupedTable}
+                isAdmin={isAdmin}
+                dict={dict}
+              />
             ) : (
               <CustomTable
                 table={groupedTable}
                 isAdmin={isAdmin}
                 profileUrl={profileUrl}
+                dict={dict}
               />
             )}
           </Fragment>

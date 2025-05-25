@@ -13,11 +13,11 @@ import {
 } from "@mui/material";
 import { red } from "@mui/material/colors";
 import { User } from "@prisma/client";
-import { useTranslations } from "next-intl";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface IAddParticipants {
   tableId: string;
@@ -25,8 +25,8 @@ interface IAddParticipants {
 }
 
 export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
-  const t = useTranslations();
   const router = useRouter();
+  const dict = useTranslation();
   const [participants, setParticipants] = useState([""]);
 
   const { showSnackbar } = useSnackbar();
@@ -55,7 +55,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
 
     if (message === "error" && !isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         true,
         "error",
       );
@@ -64,12 +64,21 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
 
     if (isPending) {
       showSnackbar(
-        `${t("errorMessages.somethingWentWrong")} ${t("errorMessages.tryAgain")}`,
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         false,
         "error",
       );
     }
-  }, [isPending, message, router, showSnackbar, t, tableId, user.url]);
+  }, [
+    isPending,
+    message,
+    router,
+    showSnackbar,
+    tableId,
+    user.url,
+    dict.errorMessages.somethingWentWrong,
+    dict.errorMessages.tryAgain,
+  ]);
 
   return (
     <Box
@@ -100,7 +109,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
               }}
             >
               <TextField
-                label={`${t("participants.label")} ${index + 1}`}
+                label={`${dict.participants.label} ${index + 1}`}
                 name={`participant_${index}`}
                 required
                 sx={{ width: "100%" }}
@@ -130,7 +139,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
             startIcon={<AddIcon />}
             sx={{ width: "100%" }}
           >
-            {t("participants.add")}
+            {dict.participants.add}
           </Button>
           <Button
             type="submit"
@@ -138,7 +147,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
             variant="contained"
             sx={{ width: "100%" }}
           >
-            {isPending ? <CircularProgress size={24} /> : t("submit")}
+            {isPending ? <CircularProgress size={24} /> : dict.submit}
           </Button>
         </FormControl>
       </Form>

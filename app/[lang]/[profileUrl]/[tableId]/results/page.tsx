@@ -1,22 +1,24 @@
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getIsAdmin } from "@/utils/users";
 import { Box, Button, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 
 interface IResults {
-  params: Promise<{ profileUrl: string; tableId: string }>;
+  params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
 }
 
 export default async function Results({ params }: IResults) {
   const { tableId, profileUrl } = await params;
 
-  const isAdmin = await getIsAdmin(profileUrl);
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
 
-  const t = await getTranslations();
+  const isAdmin = await getIsAdmin(profileUrl);
 
   const participants = await getParticipantsByTableId({ tableId });
   const fixtures = await getFixturesByTableId({ tableId });
@@ -32,13 +34,13 @@ export default async function Results({ params }: IResults) {
     (isAdmin && !upcomingFixtures.length && !pastFixtures.length)
   ) {
     return (
-      <ErrorHandler messageKey="errorMessages.noResults">
+      <ErrorHandler messageKey="errorMessages.noResults" dict={dict}>
         <Button
           sx={{ marginTop: "8px" }}
           href={`/${profileUrl}/${tableId}`}
           variant="contained"
         >
-          {t("errorMessages.return")}
+          {dict.errorMessages.return}
         </Button>
       </ErrorHandler>
     );
@@ -61,7 +63,7 @@ export default async function Results({ params }: IResults) {
             textAlign="center"
             padding="16px"
           >
-            {t("results.add")}
+            {dict.results.add}
           </Typography>
           <AddResults
             upcomingFixtures={upcomingFixtures}
@@ -80,10 +82,12 @@ export default async function Results({ params }: IResults) {
             padding="16px"
             marginTop="24px"
           >
-            {t("results.view")}
+            {dict.results.view}
           </Typography>
 
-          <ViewResults participants={participants} fixtures={pastFixtures} />
+          <SuspenseWithLoader>
+            <ViewResults participants={participants} fixtures={pastFixtures} />
+          </SuspenseWithLoader>
         </>
       )}
     </Box>

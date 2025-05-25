@@ -1,30 +1,32 @@
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { CreateFixtures } from "@/app/components/CreateFixtures/CreateFixtures.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 
 interface IFixtures {
-  params: Promise<{ profileUrl: string; tableId: string }>;
+  params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
 }
 
 export default async function Fixtures({ params }: IFixtures) {
   const { tableId, profileUrl } = await params;
 
-  const t = await getTranslations();
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
   const user = await getUserByClerkID();
 
   if (!tableId) {
     return (
-      <ErrorHandler messageKey="errorMessages.noTable">
+      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
         <Button
           sx={{ marginTop: "8px" }}
           href={`/${profileUrl}`}
           variant="contained"
         >
-          {t("errorMessages.returnToHomepage")}
+          {dict.errorMessages.returnToHomepage}
         </Button>
       </ErrorHandler>
     );
@@ -32,9 +34,9 @@ export default async function Fixtures({ params }: IFixtures) {
 
   if (!user) {
     return (
-      <ErrorHandler messageKey="errorMessages.noUser">
+      <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
         <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
-          {t("header.signIn")}
+          {dict.header.signIn}
         </Button>
       </ErrorHandler>
     );
@@ -42,9 +44,9 @@ export default async function Fixtures({ params }: IFixtures) {
 
   if (user.url !== profileUrl) {
     return (
-      <ErrorHandler messageKey="errorMessages.notAdmin">
+      <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
         <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
-          {t("errorMessages.returnToHomepage")}
+          {dict.errorMessages.returnToHomepage}
         </Button>{" "}
       </ErrorHandler>
     );
@@ -80,9 +82,16 @@ export default async function Fixtures({ params }: IFixtures) {
         textAlign="center"
         padding="16px"
       >
-        {t("fixtures.create")}
+        {dict.fixtures.create}
       </Typography>
-      <CreateFixtures participants={participants} tableId={tableId} />
+
+      <SuspenseWithLoader>
+        <CreateFixtures
+          participants={participants}
+          tableId={tableId}
+          dict={dict}
+        />
+      </SuspenseWithLoader>
 
       {!!upcomingFixtures.length && (
         <>
@@ -92,7 +101,7 @@ export default async function Fixtures({ params }: IFixtures) {
             textAlign="center"
             sx={{ padding: "24px 0 8px" }}
           >
-            {t("fixtures.label")}
+            {dict.fixtures.label}
           </Typography>
           {upcomingFixtures.map((fixture) => (
             <Box

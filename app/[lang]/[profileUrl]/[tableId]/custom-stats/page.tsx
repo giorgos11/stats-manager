@@ -1,43 +1,44 @@
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableById } from "@/utils/tables";
 import { Box, Button, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 
 interface ICustomStats {
-  params: Promise<{ profileUrl: string; tableId: string }>;
+  params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
 }
 
 export default async function CustomStats({ params }: ICustomStats) {
   const { tableId, profileUrl } = await params;
-  const t = await getTranslations();
+  const { lang } = await params;
+  const dict = await getDictionary(lang);
 
   const table = await getTableById({ tableId });
 
   if (!table)
     return (
-      <ErrorHandler messageKey="errorMessages.noTable">
+      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
         <Button
           sx={{ marginTop: "8px" }}
           href={`/${profileUrl}`}
           variant="contained"
         >
-          {t("errorMessages.returnToHomepage")}
+          {dict.errorMessages.returnToHomepage}
         </Button>
       </ErrorHandler>
     );
 
   if (table?.type !== "custom")
     return (
-      <ErrorHandler messageKey="errorMessages.notCustom">
+      <ErrorHandler messageKey="errorMessages.notCustom" dict={dict}>
         <Button
           sx={{ marginTop: "8px" }}
           href={`/${profileUrl}/${tableId}`}
           variant="contained"
         >
-          {t("errorMessages.return")}
+          {dict.errorMessages.return}
         </Button>
       </ErrorHandler>
     );
@@ -46,18 +47,18 @@ export default async function CustomStats({ params }: ICustomStats) {
 
   if (!user)
     return (
-      <ErrorHandler messageKey="errorMessages.noUser">
+      <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
         <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
-          {t("header.signIn")}
+          {dict.header.signIn}
         </Button>
       </ErrorHandler>
     );
 
   if (user.url !== profileUrl)
     return (
-      <ErrorHandler messageKey="errorMessages.notAdmin">
+      <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
         <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
-          {t("errorMessages.returnToHomepage")}
+          {dict.errorMessages.returnToHomepage}
         </Button>
       </ErrorHandler>
     );
@@ -77,7 +78,7 @@ export default async function CustomStats({ params }: ICustomStats) {
         textAlign="center"
         padding="16px"
       >
-        {t("stats.title")}
+        {dict.stats.title}
       </Typography>
       <SnackbarProvider>
         <AddCustomStats tableId={tableId} user={user} />

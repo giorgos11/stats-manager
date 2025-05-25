@@ -1,14 +1,17 @@
+import { IRootDictionary } from "@/types/dictionary";
 import { Box, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
 
 interface IErrorHandler {
   messageKey: string;
   children?: React.ReactNode;
+  dict: IRootDictionary;
 }
 
-export const ErrorHandler = async ({ messageKey, children }: IErrorHandler) => {
-  const t = await getTranslations();
-
+export const ErrorHandler = async ({
+  messageKey,
+  children,
+  dict,
+}: IErrorHandler) => {
   return (
     <Box
       sx={{
@@ -24,7 +27,7 @@ export const ErrorHandler = async ({ messageKey, children }: IErrorHandler) => {
         maxWidth={360}
         sx={{ textAlign: "center", textWrap: "balance" }}
       >
-        {t(messageKey)}
+        {dict[messageKey as keyof IRootDictionary] as string}
       </Typography>
 
       {children}

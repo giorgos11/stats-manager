@@ -1,5 +1,6 @@
 import { TRow, updateStats } from "@/app/actions/updateTable";
 import { nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
+import { IRootDictionary } from "@/types/dictionary";
 import { TStat, TStats } from "@/types/stats";
 import { getUserByClerkID } from "@/utils/auth";
 import { getColumnValue } from "@/utils/columns";
@@ -15,12 +16,14 @@ interface ICustomTable {
   table: Tables;
   isAdmin: boolean;
   profileUrl: string;
+  dict: IRootDictionary;
 }
 
 export const CustomTable = async ({
   table,
   isAdmin,
   profileUrl,
+  dict,
 }: ICustomTable) => {
   const participants = await getParticipantsByTableId({ tableId: table.id });
   const stats = (await getStatsByTableId({ tableId: table.id })) as TStats[];
@@ -33,6 +36,7 @@ export const CustomTable = async ({
         url={`/${profileUrl}/${table.id}/participants`}
         buttonLabelKey="add"
         messageKey="errorMessages.noParticipants"
+        dict={dict}
       />
     );
   }
@@ -45,6 +49,7 @@ export const CustomTable = async ({
         url={url}
         buttonLabelKey="add"
         messageKey="errorMessages.noStats"
+        dict={dict}
       />
     );
   }

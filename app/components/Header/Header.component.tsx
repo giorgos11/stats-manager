@@ -1,15 +1,25 @@
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import { AppBar, Box, Link, Toolbar, Typography } from "@mui/material";
-import { getTranslations } from "next-intl/server";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { CustomUserButton } from "../CustomUserButton/CustomUserButton.component.client";
 import { LanguageSwitcher } from "../LanguageSwitcher/LanguageSwitcher.component.client";
 
-export const Header = async () => {
+const CustomUserButton = dynamic(() =>
+  import("../CustomUserButton/CustomUserButton.component.client").then(
+    (mod) => mod.CustomUserButton,
+  ),
+);
+
+interface IHeader {
+  lang: TLocale;
+}
+
+export const Header = async ({ lang }: IHeader) => {
   const user = await getUserByClerkID();
-  const t = await getTranslations();
+  const dict = await getDictionary(lang);
 
   return (
     <AppBar component="nav" position="static">
@@ -34,14 +44,14 @@ export const Header = async () => {
           }}
         >
           <SignedIn>
-            <CustomUserButton user={user} />
+            <CustomUserButton user={user} lang={lang} />
           </SignedIn>
           <SignedOut>
             <Link href="/sign-in">
-              <Typography>{t("header.signIn")}</Typography>
+              <Typography>{dict.header.signIn}</Typography>
             </Link>
           </SignedOut>
-          <LanguageSwitcher />
+          <LanguageSwitcher lang={lang} />
         </Box>
       </Toolbar>
     </AppBar>
