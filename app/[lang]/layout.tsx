@@ -47,15 +47,15 @@ export default async function RootLayout({ children, params }: IRootLayout) {
       <ClerkProvider localization={clerkLocaleMap[lang]}>
         <html lang={"en"}>
           <body>
-            <SuspenseWithLoader>
-              <ThemeProvider theme={theme}>
-                <CssBaseline />
-                <header>
+            <ThemeProvider theme={theme}>
+              <CssBaseline />
+              <header>
+                <SuspenseWithLoader>
                   <Header lang={lang} />
-                </header>
-                {children}
-              </ThemeProvider>
-            </SuspenseWithLoader>
+                </SuspenseWithLoader>
+              </header>
+              {children}
+            </ThemeProvider>
           </body>
         </html>
       </ClerkProvider>

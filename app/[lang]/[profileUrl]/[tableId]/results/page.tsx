@@ -13,9 +13,8 @@ interface IResults {
 }
 
 export default async function Results({ params }: IResults) {
-  const { tableId, profileUrl } = await params;
+  const { tableId, profileUrl, lang } = await params;
 
-  const { lang } = await params;
   const dict = await getDictionary(lang);
 
   const isAdmin = await getIsAdmin(profileUrl);
@@ -65,11 +64,13 @@ export default async function Results({ params }: IResults) {
           >
             {dict.results.add}
           </Typography>
-          <AddResults
-            upcomingFixtures={upcomingFixtures}
-            participants={participants}
-            tableId={tableId}
-          />
+          <SuspenseWithLoader>
+            <AddResults
+              upcomingFixtures={upcomingFixtures}
+              participants={participants}
+              tableId={tableId}
+            />
+          </SuspenseWithLoader>
         </>
       )}
 

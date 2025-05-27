@@ -12,9 +12,8 @@ interface IFixtures {
 }
 
 export default async function Fixtures({ params }: IFixtures) {
-  const { tableId, profileUrl } = await params;
+  const { tableId, profileUrl, lang } = await params;
 
-  const { lang } = await params;
   const dict = await getDictionary(lang);
   const user = await getUserByClerkID();
 

@@ -1,6 +1,7 @@
 import { getProfileTables } from "@/utils/tables";
 
 import { ProfileTables } from "@/app/components/ProfileTables/ProfileTables.component";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
@@ -18,11 +19,9 @@ interface IProfile {
 }
 
 export default async function Profile({ params }: IProfile) {
-  const { profileUrl } = await params;
+  const { profileUrl, lang } = await params;
   const tables = await getProfileTables({ profileUrl });
   const user = await getUserByClerkID();
-
-  const { lang } = await params;
   const dict = await getDictionary(lang);
 
   if (user?.url === profileUrl && user.username) {
@@ -39,9 +38,15 @@ export default async function Profile({ params }: IProfile) {
         paddingY: "20px",
       }}
     >
-      {!tables?.length && <CreateNewOptions dict={dict} />}
+      {!tables?.length && (
+        <SuspenseWithLoader>
+          <CreateNewOptions dict={dict} />
+        </SuspenseWithLoader>
+      )}
       {!!tables?.length && (
-        <ProfileTables profileUrl={profileUrl} dict={dict} />
+        <SuspenseWithLoader>
+          <ProfileTables profileUrl={profileUrl} dict={dict} />
+        </SuspenseWithLoader>
       )}
     </Box>
   );

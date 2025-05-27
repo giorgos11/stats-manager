@@ -1,6 +1,7 @@
 import { CustomTable } from "@/app/components/CustomTable/CustomTable.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getTableAndGroupedTablesById } from "@/utils/tables";
 import { getIsAdmin } from "@/utils/users";
 import { Box, Button } from "@mui/material";
@@ -12,10 +13,9 @@ interface ITableView {
 }
 
 export default async function TableView({ params }: ITableView) {
-  const { profileUrl, tableId } = await params;
+  const { profileUrl, tableId, lang } = await params;
   const tables = await getTableAndGroupedTablesById({ tableId });
   const isAdmin = await getIsAdmin(profileUrl);
-  const { lang } = await params;
   const dict = await getDictionary(lang);
 
   const table = tables.find((table) => table.id === tableId);
@@ -46,31 +46,39 @@ export default async function TableView({ params }: ITableView) {
       }}
     >
       {table.type !== "custom" ? (
-        <PrefixedLeagueTable table={table} isAdmin={isAdmin} dict={dict} />
+        <SuspenseWithLoader>
+          <PrefixedLeagueTable table={table} isAdmin={isAdmin} dict={dict} />
+        </SuspenseWithLoader>
       ) : (
-        <CustomTable
-          table={table}
-          isAdmin={isAdmin}
-          profileUrl={profileUrl}
-          dict={dict}
-        />
+        <SuspenseWithLoader>
+          <CustomTable
+            table={table}
+            isAdmin={isAdmin}
+            profileUrl={profileUrl}
+            dict={dict}
+          />
+        </SuspenseWithLoader>
       )}
       {!!groupedTables.length &&
         groupedTables.map((groupedTable) => (
           <Fragment key={groupedTable.id}>
             {groupedTable.type !== "custom" ? (
-              <PrefixedLeagueTable
-                table={groupedTable}
-                isAdmin={isAdmin}
-                dict={dict}
-              />
+              <SuspenseWithLoader>
+                <PrefixedLeagueTable
+                  table={groupedTable}
+                  isAdmin={isAdmin}
+                  dict={dict}
+                />
+              </SuspenseWithLoader>
             ) : (
-              <CustomTable
-                table={groupedTable}
-                isAdmin={isAdmin}
-                profileUrl={profileUrl}
-                dict={dict}
-              />
+              <SuspenseWithLoader>
+                <CustomTable
+                  table={groupedTable}
+                  isAdmin={isAdmin}
+                  profileUrl={profileUrl}
+                  dict={dict}
+                />
+              </SuspenseWithLoader>
             )}
           </Fragment>
         ))}

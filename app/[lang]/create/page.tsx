@@ -1,4 +1,5 @@
 import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TTableType } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
 import { getDictionary, TLocale } from "../dictionaries";
@@ -28,7 +29,9 @@ export default async function CreateOptions({
       <Typography marginTop="16px" variant="h1" textAlign="center">
         {dict.create.label}
       </Typography>
-      <CreateNewForm defaultType={type} dict={dict} />
+      <SuspenseWithLoader>
+        <CreateNewForm defaultType={type} dict={dict} />
+      </SuspenseWithLoader>
     </Box>
   );
 }

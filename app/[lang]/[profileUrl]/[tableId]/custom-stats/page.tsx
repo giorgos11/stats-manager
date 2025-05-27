@@ -2,6 +2,7 @@ import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableById } from "@/utils/tables";
 import { Box, Button, Typography } from "@mui/material";
@@ -11,8 +12,7 @@ interface ICustomStats {
 }
 
 export default async function CustomStats({ params }: ICustomStats) {
-  const { tableId, profileUrl } = await params;
-  const { lang } = await params;
+  const { tableId, profileUrl, lang } = await params;
   const dict = await getDictionary(lang);
 
   const table = await getTableById({ tableId });
@@ -81,7 +81,9 @@ export default async function CustomStats({ params }: ICustomStats) {
         {dict.stats.title}
       </Typography>
       <SnackbarProvider>
-        <AddCustomStats tableId={tableId} user={user} />
+        <SuspenseWithLoader>
+          <AddCustomStats tableId={tableId} user={user} />
+        </SuspenseWithLoader>
       </SnackbarProvider>
     </Box>
   );

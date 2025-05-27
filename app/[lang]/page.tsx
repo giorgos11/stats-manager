@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import { CreateNewOptions } from "../components/CreateNewOptions/CreateNewOptions.component";
+import { SuspenseWithLoader } from "../components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getDictionary, TLocale } from "./dictionaries";
 
 interface IHome {
@@ -20,7 +21,9 @@ export default async function Home({ params }: IHome) {
         paddingY: "20px",
       }}
     >
-      <CreateNewOptions dict={dict} />
+      <SuspenseWithLoader>
+        <CreateNewOptions dict={dict} />
+      </SuspenseWithLoader>
     </Box>
   );
 }

@@ -2,6 +2,7 @@ import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getAllTables, getUserTables } from "@/utils/tables";
 
@@ -17,9 +18,8 @@ interface IParticipants {
 }
 
 export default async function Participants({ params }: IParticipants) {
-  const { tableId, profileUrl } = await params;
+  const { tableId, profileUrl, lang } = await params;
   const userTables = await getUserTables();
-  const { lang } = await params;
   const dict = await getDictionary(lang);
   const user = await getUserByClerkID();
 
@@ -53,7 +53,7 @@ export default async function Participants({ params }: IParticipants) {
       <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
         <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
           {dict.errorMessages.returnToHomepage}
-        </Button>{" "}
+        </Button>
       </ErrorHandler>
     );
 
@@ -75,7 +75,9 @@ export default async function Participants({ params }: IParticipants) {
         {dict.participants.title}
       </Typography>
       <SnackbarProvider>
-        <AddParticipants tableId={tableId} user={user} />
+        <SuspenseWithLoader>
+          <AddParticipants tableId={tableId} user={user} />
+        </SuspenseWithLoader>
       </SnackbarProvider>
     </Box>
   );
