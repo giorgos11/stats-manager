@@ -1,5 +1,5 @@
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component";
+import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
