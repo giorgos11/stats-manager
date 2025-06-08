@@ -7,15 +7,10 @@ export async function generateStaticParams() {
 
   const langs = ["en", "el"];
 
-  if (!users || users.length === 0) {
-    // Optionally throw a friendly error
-    throw new Error("No profiles found in the database for static generation.");
-  }
-
   return langs.flatMap((lang) =>
     users.map((user) => ({
       lang,
-      profileUrl: user.username ?? user.url,
+      profileUrl: user?.username ?? user?.url ?? "",
     })),
   );
 }
