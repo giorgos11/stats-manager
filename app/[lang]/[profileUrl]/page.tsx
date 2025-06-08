@@ -11,6 +11,11 @@ import { getDictionary, TLocale } from "../dictionaries";
 
 export async function generateStaticParams() {
   const users = await getUsers();
+
+  if (!users || !users.length) {
+    return [{ profileUrl: "demo-user" }];
+  }
+
   return users.map((user) => ({ profileUrl: user.username ?? user.url }));
 }
 
