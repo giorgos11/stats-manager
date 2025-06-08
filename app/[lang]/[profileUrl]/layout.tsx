@@ -1,10 +1,21 @@
 import { getUsers } from "@/utils/users";
-import { TLocale } from "../dictionaries";
+import { dictionaryCodes, TLocale } from "../dictionaries";
 
 export async function generateStaticParams() {
   const users = await getUsers();
-  return users.map((user) => ({ profileUrl: user.username ?? user.url }));
+
+  const usernames = users?.length
+    ? users.map((u) => u.username ?? u.url)
+    : ["demo-user"];
+
+  return dictionaryCodes.flatMap((lang) =>
+    usernames.map((profileUrl) => ({
+      lang,
+      profileUrl,
+    })),
+  );
 }
+
 interface IProfileLayout {
   children: React.ReactNode;
   params: Promise<{ profileUrl: string; lang: TLocale }>;

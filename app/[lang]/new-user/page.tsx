@@ -22,7 +22,7 @@ const createNewUser = async () => {
       },
     });
   }
-  redirect("/username");
+  redirect("/");
 };
 
 const NewUser = async () => {

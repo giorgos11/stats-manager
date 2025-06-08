@@ -8,7 +8,7 @@ import theme from "@/theme/theme.constants.client";
 import { Header } from "../components/Header/Header.component";
 import { SuspenseWithLoader } from "../components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TranslationProvider } from "../components/TranslationProvider/TranslationProvider.context";
-import { getDictionary, TLocale } from "./dictionaries";
+import { dictionaryCodes, getDictionary, TLocale } from "./dictionaries";
 
 const clerkLocaleMap = {
   en: enUS,
@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: IRootLayout) {
 }
 
 export async function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "el" }];
+  return dictionaryCodes.map((lang) => ({
+    lang,
+  }));
 }
 
 export default async function RootLayout({ children, params }: IRootLayout) {
