@@ -15,10 +15,6 @@ interface IProfile {
 export default async function Profile({ params }: IProfile) {
   const { profileUrl, lang } = await params;
 
-  if (!profileUrl) {
-    return null;
-  }
-
   const tables = await getProfileTables({ profileUrl });
   const user = await getUserByClerkID();
   const dict = await getDictionary(lang);

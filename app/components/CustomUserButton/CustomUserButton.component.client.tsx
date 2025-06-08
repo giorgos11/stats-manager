@@ -2,7 +2,6 @@
 
 import { TLocale } from "@/app/[lang]/dictionaries";
 import { UserButton } from "@clerk/nextjs";
-import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import Person2Icon from "@mui/icons-material/Person2";
 import { User } from "@prisma/client";
 import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
@@ -23,7 +22,7 @@ export const CustomUserButton = ({ user }: ICustomUserButton) => {
           labelIcon={<Person2Icon sx={{ width: "16px", height: "16px" }} />}
           href={`/${user?.url}`}
         />
-        {!user?.username && (
+        {/* {!user?.username && (
           <UserButton.Link
             label={dict.username}
             labelIcon={
@@ -31,7 +30,7 @@ export const CustomUserButton = ({ user }: ICustomUserButton) => {
             }
             href="/username"
           />
-        )}
+        )} */}
         <UserButton.Action label="manageAccount" />
         <UserButton.Action label="signOut" />
       </UserButton.MenuItems>
