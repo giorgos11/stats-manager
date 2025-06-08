@@ -3,7 +3,9 @@ import { TLocale } from "../dictionaries";
 
 export async function generateStaticParams() {
   const users = await getUsers();
-  return users.map((user) => ({ profileUrl: user.username ?? user.url }));
+  return users.map((user) => ({
+    profileUrl: user?.username ?? user?.url ?? "",
+  }));
 }
 
 interface IProfileLayout {
