@@ -23,15 +23,17 @@ export default async function TableView({ params }: ITableView) {
 
   if (!table) {
     return (
-      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
-        <Button
-          sx={{ marginTop: "8px" }}
-          href={`/${profileUrl}`}
-          variant="contained"
-        >
-          {dict.errorMessages.return}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
+          <Button
+            sx={{ marginTop: "8px" }}
+            href={`/${profileUrl}`}
+            variant="contained"
+          >
+            {dict.errorMessages.return}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
   }
 

@@ -1,8 +1,10 @@
+"use client";
+
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { SignIn } from "@clerk/nextjs";
 import { Box } from "@mui/material";
 
-export default function SignInPage() {
+export const SignInClientPage = () => {
   return (
     <Box
       sx={{
@@ -17,4 +19,4 @@ export default function SignInPage() {
       </SuspenseWithLoader>
     </Box>
   );
-}
+};

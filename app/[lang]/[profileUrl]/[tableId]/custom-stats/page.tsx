@@ -19,48 +19,56 @@ export default async function CustomStats({ params }: ICustomStats) {
 
   if (!table)
     return (
-      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
-        <Button
-          sx={{ marginTop: "8px" }}
-          href={`/${profileUrl}`}
-          variant="contained"
-        >
-          {dict.errorMessages.returnToHomepage}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
+          <Button
+            sx={{ marginTop: "8px" }}
+            href={`/${profileUrl}`}
+            variant="contained"
+          >
+            {dict.errorMessages.returnToHomepage}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
 
   if (table?.type !== "custom")
     return (
-      <ErrorHandler messageKey="errorMessages.notCustom" dict={dict}>
-        <Button
-          sx={{ marginTop: "8px" }}
-          href={`/${profileUrl}/${tableId}`}
-          variant="contained"
-        >
-          {dict.errorMessages.return}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.notCustom" dict={dict}>
+          <Button
+            sx={{ marginTop: "8px" }}
+            href={`/${profileUrl}/${tableId}`}
+            variant="contained"
+          >
+            {dict.errorMessages.return}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
 
   const user = await getUserByClerkID();
 
   if (!user)
     return (
-      <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
-        <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
-          {dict.header.signIn}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
+          <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
+            {dict.header.signIn}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
 
   if (user.url !== profileUrl)
     return (
-      <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
-        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
-          {dict.errorMessages.returnToHomepage}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
+          <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+            {dict.errorMessages.returnToHomepage}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
 
   return (

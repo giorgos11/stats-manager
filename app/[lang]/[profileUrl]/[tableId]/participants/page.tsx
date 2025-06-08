@@ -4,14 +4,9 @@ import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.compone
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
-import { getAllTables, getUserTables } from "@/utils/tables";
+import { getUserTables } from "@/utils/tables";
 
 import { Box, Button, Typography } from "@mui/material";
-
-export async function generateStaticParams() {
-  const tables = await getAllTables();
-  return tables.map((table) => ({ tableId: table.id }));
-}
 
 interface IParticipants {
   params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
@@ -27,34 +22,40 @@ export default async function Participants({ params }: IParticipants) {
 
   if (!user)
     return (
-      <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
-        <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
-          {dict.header.signIn}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
+          <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
+            {dict.header.signIn}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
 
   if (!userTable) {
     return (
-      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
-        <Button
-          sx={{ marginTop: "8px" }}
-          href={`/${profileUrl}`}
-          variant="contained"
-        >
-          {dict.errorMessages.returnToHomepage}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
+          <Button
+            sx={{ marginTop: "8px" }}
+            href={`/${profileUrl}`}
+            variant="contained"
+          >
+            {dict.errorMessages.returnToHomepage}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
   }
 
   if (user.url !== profileUrl)
     return (
-      <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
-        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
-          {dict.errorMessages.returnToHomepage}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
+          <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+            {dict.errorMessages.returnToHomepage}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
 
   return (

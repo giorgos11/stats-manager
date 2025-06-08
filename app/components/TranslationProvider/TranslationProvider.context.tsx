@@ -2,6 +2,7 @@
 
 import { IRootDictionary } from "@/types/dictionary";
 import { createContext, useContext } from "react";
+import { SuspenseWithLoader } from "../SuspenseWithLoader/SuspenseWithLoader.component";
 
 const TranslationContext = createContext<unknown | undefined>(undefined);
 
@@ -14,9 +15,11 @@ export const TranslationProvider = ({
   dict,
   children,
 }: ITranslationProvider) => (
-  <TranslationContext.Provider value={dict}>
-    {children}
-  </TranslationContext.Provider>
+  <SuspenseWithLoader>
+    <TranslationContext.Provider value={dict}>
+      {children}
+    </TranslationContext.Provider>
+  </SuspenseWithLoader>
 );
 
 export const useTranslation = () => {

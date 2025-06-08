@@ -19,35 +19,41 @@ export default async function Fixtures({ params }: IFixtures) {
 
   if (!tableId) {
     return (
-      <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
-        <Button
-          sx={{ marginTop: "8px" }}
-          href={`/${profileUrl}`}
-          variant="contained"
-        >
-          {dict.errorMessages.returnToHomepage}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
+          <Button
+            sx={{ marginTop: "8px" }}
+            href={`/${profileUrl}`}
+            variant="contained"
+          >
+            {dict.errorMessages.returnToHomepage}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
   }
 
   if (!user) {
     return (
-      <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
-        <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
-          {dict.header.signIn}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
+          <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
+            {dict.header.signIn}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
   }
 
   if (user.url !== profileUrl) {
     return (
-      <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
-        <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
-          {dict.errorMessages.returnToHomepage}
-        </Button>{" "}
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
+          <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+            {dict.errorMessages.returnToHomepage}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
   }
 

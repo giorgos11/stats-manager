@@ -33,15 +33,17 @@ export default async function Results({ params }: IResults) {
     (isAdmin && !upcomingFixtures.length && !pastFixtures.length)
   ) {
     return (
-      <ErrorHandler messageKey="errorMessages.noResults" dict={dict}>
-        <Button
-          sx={{ marginTop: "8px" }}
-          href={`/${profileUrl}/${tableId}`}
-          variant="contained"
-        >
-          {dict.errorMessages.return}
-        </Button>
-      </ErrorHandler>
+      <SuspenseWithLoader>
+        <ErrorHandler messageKey="errorMessages.noResults" dict={dict}>
+          <Button
+            sx={{ marginTop: "8px" }}
+            href={`/${profileUrl}/${tableId}`}
+            variant="contained"
+          >
+            {dict.errorMessages.return}
+          </Button>
+        </ErrorHandler>
+      </SuspenseWithLoader>
     );
   }
 

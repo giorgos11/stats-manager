@@ -43,22 +43,24 @@ export default async function RootLayout({ children, params }: IRootLayout) {
   const dict = await getDictionary(lang);
 
   return (
-    <TranslationProvider dict={dict}>
-      <ClerkProvider localization={clerkLocaleMap[lang]}>
-        <html lang={"en"}>
-          <body>
-            <ThemeProvider theme={theme}>
-              <CssBaseline />
-              <header>
-                <SuspenseWithLoader>
-                  <Header lang={lang} />
-                </SuspenseWithLoader>
-              </header>
-              {children}
-            </ThemeProvider>
-          </body>
-        </html>
-      </ClerkProvider>
-    </TranslationProvider>
+    <SuspenseWithLoader>
+      <TranslationProvider dict={dict}>
+        <ClerkProvider localization={clerkLocaleMap[lang]}>
+          <html lang={"en"}>
+            <body>
+              <ThemeProvider theme={theme}>
+                <CssBaseline />
+                <header>
+                  <SuspenseWithLoader>
+                    <Header lang={lang} />
+                  </SuspenseWithLoader>
+                </header>
+                {children}
+              </ThemeProvider>
+            </body>
+          </html>
+        </ClerkProvider>
+      </TranslationProvider>
+    </SuspenseWithLoader>
   );
 }
