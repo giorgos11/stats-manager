@@ -4,8 +4,8 @@ import { TLocale } from "../dictionaries";
 export async function generateStaticParams() {
   const users = await getUsers();
 
-  return users.map((profileUrl) => ({
-    profileUrl,
+  return users.map((user) => ({
+    profileUrl: user.username ?? user.url,
   }));
 }
 
