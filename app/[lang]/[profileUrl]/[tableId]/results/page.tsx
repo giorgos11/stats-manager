@@ -1,37 +1,12 @@
-import {
-  dictionaryCodes,
-  getDictionary,
-  TLocale,
-} from "@/app/[lang]/dictionaries";
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
-import { getAllTables } from "@/utils/tables";
 import { getIsAdmin } from "@/utils/users";
 import { Box, Button, Typography } from "@mui/material";
-
-export async function generateStaticParams() {
-  const tables = await getAllTables();
-
-  if (!tables || tables.length === 0) {
-    return dictionaryCodes.map((lang) => ({
-      lang,
-      profileUrl: "demo-user",
-      tableId: "demo-table",
-    }));
-  }
-
-  return dictionaryCodes.flatMap((lang) =>
-    tables.map((table) => ({
-      lang,
-      profileUrl: table.userId,
-      tableId: table.id,
-    })),
-  );
-}
 
 interface IResults {
   params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;

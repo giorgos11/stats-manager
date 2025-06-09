@@ -1,36 +1,12 @@
-import {
-  dictionaryCodes,
-  getDictionary,
-  TLocale,
-} from "@/app/[lang]/dictionaries";
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
-import { getAllTables, getUserTables } from "@/utils/tables";
+import { getUserTables } from "@/utils/tables";
 
 import { Box, Button, Typography } from "@mui/material";
-
-export async function generateStaticParams() {
-  const tables = await getAllTables();
-
-  if (!tables || tables.length === 0) {
-    return dictionaryCodes.map((lang) => ({
-      lang,
-      profileUrl: "demo-user",
-      tableId: "demo-table",
-    }));
-  }
-
-  return dictionaryCodes.flatMap((lang) =>
-    tables.map((table) => ({
-      lang,
-      profileUrl: table.userId,
-      tableId: table.id,
-    })),
-  );
-}
 
 interface IParticipants {
   params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
