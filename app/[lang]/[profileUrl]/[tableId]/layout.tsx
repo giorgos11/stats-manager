@@ -2,7 +2,8 @@ import { getAllTables } from "@/utils/tables";
 import { dictionaryCodes, TLocale } from "../../dictionaries";
 
 export async function generateStaticParams() {
-  console.log("DATABASE_URL::", process.env.DATABASE_URL);
+  console.log("✅ Running in Vercel:", !!process.env.VERCEL);
+  console.log("🔍 DATABASE_URL:", process.env.DATABASE_URL);
 
   const tables = await getAllTables();
 
