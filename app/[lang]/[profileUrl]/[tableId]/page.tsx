@@ -2,34 +2,11 @@ import { CustomTable } from "@/app/components/CustomTable/CustomTable.component"
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { getAllTables, getTableAndGroupedTablesById } from "@/utils/tables";
+import { getTableAndGroupedTablesById } from "@/utils/tables";
 import { getIsAdmin } from "@/utils/users";
 import { Box, Button } from "@mui/material";
 import { Fragment } from "react";
-import { dictionaryCodes, getDictionary, TLocale } from "../../dictionaries";
-
-export async function generateStaticParams() {
-  console.log("✅ Running in Vercel:", !!process.env.VERCEL);
-  console.log("🔍 DATABASE_URL:", process.env.DATABASE_URL);
-
-  const tables = await getAllTables();
-
-  if (!tables || tables.length === 0) {
-    return dictionaryCodes.map((lang) => ({
-      lang,
-      profileUrl: "demo-user",
-      tableId: "demo-table",
-    }));
-  }
-
-  return dictionaryCodes.flatMap((lang) =>
-    tables.map((table) => ({
-      lang,
-      profileUrl: table.userId,
-      tableId: table.id,
-    })),
-  );
-}
+import { getDictionary, TLocale } from "../../dictionaries";
 
 interface ITableView {
   params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
