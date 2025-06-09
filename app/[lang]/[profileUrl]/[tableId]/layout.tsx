@@ -1,5 +1,5 @@
 import { getAllTables } from "@/utils/tables";
-import { TLocale } from "../../dictionaries";
+import { dictionaryCodes, TLocale } from "../../dictionaries";
 
 export async function generateStaticParams() {
   console.log("✅ Running in Vercel:", !!process.env.VERCEL);
@@ -7,9 +7,21 @@ export async function generateStaticParams() {
 
   const tables = await getAllTables();
 
-  return tables.map((table) => ({
-    tableId: table.id,
-  }));
+  if (!tables || tables.length === 0) {
+    return dictionaryCodes.map((lang) => ({
+      lang,
+      profileUrl: "demo-user",
+      tableId: "demo-table",
+    }));
+  }
+
+  return dictionaryCodes.flatMap((lang) =>
+    tables.map((table) => ({
+      lang,
+      profileUrl: table.userId,
+      tableId: table.id,
+    })),
+  );
 }
 
 interface ITableIdLayout {
