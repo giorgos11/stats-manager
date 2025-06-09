@@ -3,10 +3,26 @@ import { getProfileTables } from "@/utils/tables";
 import { ProfileTables } from "@/app/components/ProfileTables/ProfileTables.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
+import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
 import { redirect } from "next/navigation";
 import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
-import { getDictionary, TLocale } from "../dictionaries";
+import { dictionaryCodes, getDictionary, TLocale } from "../dictionaries";
+
+export async function generateStaticParams() {
+  const users = await getUsers();
+
+  const usernames = users?.length
+    ? users.map((u) => u.username ?? u.url)
+    : ["demo-user"];
+
+  return dictionaryCodes.flatMap((lang) =>
+    usernames.map((profileUrl) => ({
+      lang,
+      profileUrl,
+    })),
+  );
+}
 
 interface IProfile {
   params: Promise<{ profileUrl: string; lang: TLocale }>;
