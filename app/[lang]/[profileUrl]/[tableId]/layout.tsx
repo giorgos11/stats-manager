@@ -2,7 +2,7 @@ import { getAllTables } from "@/utils/tables";
 import { dictionaryCodes, TLocale } from "../../dictionaries";
 
 export async function generateStaticParams() {
-  console.log("DATABASE_URL::", process.env);
+  console.log("DATABASE_URL::", process.env.DATABASE_URL);
 
   const tables = await getAllTables();
 
