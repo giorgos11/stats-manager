@@ -4,6 +4,9 @@ import { dictionaryCodes, TLocale } from "../dictionaries";
 export async function generateStaticParams() {
   const users = await getUsers();
 
+  console.log("✅ Building static paths for profileUrls");
+  console.log("🔍 Found users:", users);
+
   const usernames = users?.length
     ? users.map((u) => u.username ?? u.url)
     : ["demo-user"];
