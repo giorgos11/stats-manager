@@ -1,20 +1,19 @@
-import { getUsers } from "@/utils/users";
-import { dictionaryCodes, TLocale } from "../dictionaries";
+import { TLocale } from "../dictionaries";
 
-export async function generateStaticParams() {
-  const users = await getUsers();
+// export async function generateStaticParams() {
+//   const users = await getUsers();
 
-  const usernames = users?.length
-    ? users.map((u) => u.username ?? u.url)
-    : ["demo-user"];
+//   const usernames = users?.length
+//     ? users.map((u) => u.username ?? u.url)
+//     : ["demo-user"];
 
-  return dictionaryCodes.flatMap((lang) =>
-    usernames.map((profileUrl) => ({
-      lang,
-      profileUrl,
-    })),
-  );
-}
+//   return dictionaryCodes.flatMap((lang) =>
+//     usernames.map((profileUrl) => ({
+//       lang,
+//       profileUrl,
+//     })),
+//   );
+// }
 
 interface IProfileLayout {
   children: React.ReactNode;
