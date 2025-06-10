@@ -2,6 +2,7 @@ import { getUsers } from "@/utils/users";
 import { dictionaryCodes, TLocale } from "../dictionaries";
 
 export async function generateStaticParams() {
+  console.log("process.env.DATABASE_URL", process.env.DATABASE_URL);
   const users = await getUsers();
 
   const usernames = users?.length
