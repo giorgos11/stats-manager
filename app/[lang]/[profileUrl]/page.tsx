@@ -3,16 +3,10 @@ import { getProfileTables } from "@/utils/tables";
 import { ProfileTables } from "@/app/components/ProfileTables/ProfileTables.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
-import { getUsers } from "@/utils/users";
 import { Box } from "@mui/material";
 import { redirect } from "next/navigation";
 import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
 import { getDictionary, TLocale } from "../dictionaries";
-
-export async function generateStaticParams() {
-  const users = await getUsers();
-  return users.map((user) => ({ profileUrl: user.username ?? user.url }));
-}
 
 interface IProfile {
   params: Promise<{ profileUrl: string; lang: TLocale }>;
@@ -20,6 +14,7 @@ interface IProfile {
 
 export default async function Profile({ params }: IProfile) {
   const { profileUrl, lang } = await params;
+
   const tables = await getProfileTables({ profileUrl });
   const user = await getUserByClerkID();
   const dict = await getDictionary(lang);

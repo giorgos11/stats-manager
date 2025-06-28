@@ -1,10 +1,8 @@
-"use client";
-
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { SignUp } from "@clerk/nextjs";
+import { SignIn } from "@clerk/nextjs";
 import { Box } from "@mui/material";
 
-export const SignUpClientPage = () => {
+export const SignInClientPage = () => {
   return (
     <Box
       sx={{
@@ -15,7 +13,7 @@ export const SignUpClientPage = () => {
       }}
     >
       <SuspenseWithLoader>
-        <SignUp signInUrl="/sign-in" />
+        <SignIn signUpUrl="/sign-up" />
       </SuspenseWithLoader>
     </Box>
   );
