@@ -22,7 +22,8 @@ export const getProfileTables = async ({ profileUrl }: TGetUser) => {
   try {
     const user = await prisma.user.findFirst({
       where: {
-        OR: [{ url: profileUrl }, { username: profileUrl }],
+        // OR: [{ url: profileUrl }, { username: profileUrl }],
+        url: profileUrl,
       },
     });
 
