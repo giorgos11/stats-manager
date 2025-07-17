@@ -2,9 +2,10 @@ import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
-import { AppBar, Box, Link, Toolbar, Typography } from "@mui/material";
+import { AppBar, Box, Toolbar, Typography } from "@mui/material";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 
 const CustomUserButton = dynamic(() =>
   import("../CustomUserButton/CustomUserButton.component.client").then(
