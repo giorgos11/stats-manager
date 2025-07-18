@@ -12,8 +12,6 @@ interface IProfileTables {
 export const ProfileTables = async ({ profileUrl, dict }: IProfileTables) => {
   const tables = await getProfileTables({ profileUrl });
 
-  console.log("tables", tables);
-
   return (
     <Box
       sx={{
