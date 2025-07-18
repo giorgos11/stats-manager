@@ -33,7 +33,7 @@ export default async function Profile({ params }: IProfile) {
         paddingY: "20px",
       }}
     >
-      {tables?.length && (
+      {!tables?.length && (
         <>
           <Typography
             sx={{
@@ -52,7 +52,7 @@ export default async function Profile({ params }: IProfile) {
           </SuspenseWithLoader>
         </>
       )}
-      {!tables?.length && (
+      {!!tables?.length && (
         <SuspenseWithLoader>
           <ProfileTables profileUrl={profileUrl} dict={dict} />
         </SuspenseWithLoader>
