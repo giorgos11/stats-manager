@@ -42,6 +42,7 @@ export default async function Profile({ params }: IProfile) {
               border: "2px solid",
               borderColor: "error.main",
               color: "error.main",
+              borderRadius: 1,
             }}
           >
             {dict.profile.noTables}
