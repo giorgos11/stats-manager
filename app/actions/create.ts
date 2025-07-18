@@ -10,11 +10,8 @@ import {
   revalidateTableAndGroupedTablesById,
   revalidateUserTablesById,
 } from "@/utils/tables";
-import { Tables } from "@prisma/client";
 
-import { redirect } from "next/navigation";
-
-type TablesWithoutId = Omit<Tables, "id">;
+import { redirect, RedirectType } from "next/navigation";
 
 export async function createTable(formData: FormData) {
   const name = formData.get("leagueName") as string;
@@ -48,7 +45,7 @@ export async function createTable(formData: FormData) {
     throw new Error("errorMessages.duplicateTable");
   }
 
-  const data: TablesWithoutId = {
+  const data = {
     name,
     season,
     type,
@@ -58,7 +55,7 @@ export async function createTable(formData: FormData) {
   let table = { id: "" };
   try {
     table = await prisma.tables.create({ data });
-    await revalidateProfileTables({ profileUrl: user.url });
+    await revalidateProfileTables({ profileUrl: user.username ?? user.url });
     await revalidateUserTablesById();
     // if user grouped the new table we should revalidate the request that returns
     // grouped tables of that table
@@ -67,5 +64,8 @@ export async function createTable(formData: FormData) {
     console.error("Error creating table:", error);
     throw new Error("Failed to create the table. Please try again.");
   }
-  redirect(`${user.url}/${table.id}/participants`); //TODO: test this
+  redirect(
+    `${user.username ?? user.url}/${table.id}/participants`,
+    RedirectType.push,
+  );
 }

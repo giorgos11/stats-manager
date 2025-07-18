@@ -49,7 +49,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
 
   useEffect(() => {
     if (message === "success" && !isPending) {
-      router.push(`/${user.url}/${tableId}`);
+      router.push(`/${user.username ?? user.url}/${tableId}`);
       return;
     }
 
@@ -75,6 +75,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
     router,
     showSnackbar,
     tableId,
+    user.username,
     user.url,
     dict.errorMessages.somethingWentWrong,
     dict.errorMessages.tryAgain,

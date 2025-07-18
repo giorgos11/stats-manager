@@ -42,7 +42,9 @@ export const CustomTable = async ({
   }
 
   if (!stats.length || !stats[0].stats[0]?.name) {
-    const url = user?.url ? `/${user.url}/${table.id}/custom-stats` : "/";
+    const url = user?.url
+      ? `/${user.username ?? user.url}/${table.id}/custom-stats`
+      : "/";
     return (
       <EmptyTable
         title={`${table.name} - ${table.season}`}

@@ -47,7 +47,7 @@ export default async function Participants({ params }: IParticipants) {
     );
   }
 
-  if (user.url !== profileUrl)
+  if (user.url !== profileUrl && user.username !== profileUrl)
     return (
       <SuspenseWithLoader>
         <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>

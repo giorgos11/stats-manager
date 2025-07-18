@@ -37,6 +37,8 @@ model Tables {
   participants Participant[]
   stats        Stats[]
   fixtures     Fixtures[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
 }
 
 model Participant {

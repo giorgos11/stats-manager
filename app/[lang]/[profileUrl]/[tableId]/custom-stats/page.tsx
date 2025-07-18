@@ -60,7 +60,7 @@ export default async function CustomStats({ params }: ICustomStats) {
       </SuspenseWithLoader>
     );
 
-  if (user.url !== profileUrl)
+  if (user.url !== profileUrl && user.username !== profileUrl)
     return (
       <SuspenseWithLoader>
         <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>

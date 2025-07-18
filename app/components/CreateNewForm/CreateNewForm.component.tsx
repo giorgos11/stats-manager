@@ -13,7 +13,6 @@ import {
   TextField,
   Tooltip,
 } from "@mui/material";
-import Form from "next/form";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
 
 interface ICreateNewForm {
@@ -25,7 +24,7 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
   const tables = await getUserTables();
 
   return (
-    <Form action={createTable}>
+    <form action={createTable}>
       <FormControl
         size="small"
         sx={{
@@ -108,6 +107,6 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
         )}
         <SubmitButton />
       </FormControl>
-    </Form>
+    </form>
   );
 };

@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "push:dev": "dotenv -e .env.local -- npx prisma db push",
+    "push:prod": "dotenv -e .env -- npx prisma db push --accept-data-loss"
   },
   "dependencies": {
     "@clerk/localizations": "^3.16.1",
@@ -25,7 +27,7 @@
     "@types/negotiator": "^0.6.3",
     "@vercel/postgres": "^0.10.0",
     "negotiator": "^1.0.0",
-    "next": "^15.4.0-canary.71",
+    "next": "^15.4.2-canary.8",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "slug": "^11.0.0"

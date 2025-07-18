@@ -17,8 +17,9 @@ import { redirect } from "next/navigation";
 
 export async function deleteTable(table: Tables) {
   const tableId = table.id;
+  let user = null;
   try {
-    const user = await getUserByClerkID();
+    user = await getUserByClerkID();
     if (!user) {
       console.error("User not found");
       throw new Error("Invalid user");
@@ -55,16 +56,15 @@ export async function deleteTable(table: Tables) {
         id: tableId,
       },
     });
-    await revalidateProfileTables({ profileUrl: user.url });
+    await revalidateProfileTables({ profileUrl: user.username ?? user.url });
     await revalidateUserTablesById();
 
     await revalidateTableById({ tableId });
     await revalidateGroupedTablesById({ tableId });
     await revalidateTableAndGroupedTablesById({ tableId });
-
-    redirect(`/${user.url}`);
   } catch (error) {
     console.error("Error deleting table:", error);
     throw new Error("Error deleting table");
   }
+  redirect(`/${user.url}`);
 }

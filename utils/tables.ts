@@ -32,6 +32,11 @@ export const getProfileTables = async ({ profileUrl }: TGetUser) => {
       where: {
         userId: user.id,
       },
+      orderBy: [
+        {
+          createdAt: "desc",
+        },
+      ],
     });
     return tables;
   } catch (error) {

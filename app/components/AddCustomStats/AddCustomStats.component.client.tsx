@@ -43,7 +43,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
 
   useEffect(() => {
     if (message === "success" && !isPending) {
-      router.push(`/${user.url}/${tableId}`);
+      router.push(`/${user.username ?? user.url}/${tableId}`);
       return;
     }
 
@@ -70,8 +70,9 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
     message,
     router,
     showSnackbar,
-    user.url,
     tableId,
+    user.username,
+    user.url,
   ]);
 
   return (

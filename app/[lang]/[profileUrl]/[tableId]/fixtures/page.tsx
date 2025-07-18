@@ -45,7 +45,7 @@ export default async function Fixtures({ params }: IFixtures) {
     );
   }
 
-  if (user.url !== profileUrl) {
+  if (user.url !== profileUrl && user.username !== profileUrl) {
     return (
       <SuspenseWithLoader>
         <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
