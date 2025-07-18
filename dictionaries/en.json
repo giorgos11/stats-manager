@@ -145,5 +145,8 @@
       "title": "Your username",
       "rules": "You can not change username!"
     }
+  },
+  "profile": {
+    "noTables": "No tables found. Please create a new table!"
   }
 }

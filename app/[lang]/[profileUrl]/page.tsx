@@ -3,7 +3,7 @@ import { getProfileTables } from "@/utils/tables";
 import { ProfileTables } from "@/app/components/ProfileTables/ProfileTables.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { redirect } from "next/navigation";
 import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
 import { getDictionary, TLocale } from "../dictionaries";
@@ -33,12 +33,26 @@ export default async function Profile({ params }: IProfile) {
         paddingY: "20px",
       }}
     >
-      {!tables?.length && (
-        <SuspenseWithLoader>
-          <CreateNewOptions dict={dict} />
-        </SuspenseWithLoader>
+      {tables?.length && (
+        <>
+          <Typography
+            sx={{
+              marginY: 2,
+              padding: 1,
+              border: "2px solid",
+              borderColor: "error.main",
+              color: "error.main",
+              borderRadius: 1,
+            }}
+          >
+            {dict.profile.noTables}
+          </Typography>
+          <SuspenseWithLoader>
+            <CreateNewOptions dict={dict} />
+          </SuspenseWithLoader>
+        </>
       )}
-      {!!tables?.length && (
+      {!tables?.length && (
         <SuspenseWithLoader>
           <ProfileTables profileUrl={profileUrl} dict={dict} />
         </SuspenseWithLoader>
