@@ -1,17 +1,11 @@
-import { IRootDictionary } from "@/types/dictionary";
 import { Box, Typography } from "@mui/material";
 
 interface IErrorHandler {
-  messageKey: string;
+  message: string;
   children?: React.ReactNode;
-  dict: IRootDictionary;
 }
 
-export const ErrorHandler = async ({
-  messageKey,
-  children,
-  dict,
-}: IErrorHandler) => {
+export const ErrorHandler = async ({ message, children }: IErrorHandler) => {
   return (
     <Box
       sx={{
@@ -27,7 +21,7 @@ export const ErrorHandler = async ({
         maxWidth={360}
         sx={{ textAlign: "center", textWrap: "balance" }}
       >
-        {dict[messageKey as keyof IRootDictionary] as string}
+        {message}
       </Typography>
 
       {children}

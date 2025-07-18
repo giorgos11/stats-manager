@@ -34,7 +34,7 @@ export default async function Results({ params }: IResults) {
   ) {
     return (
       <SuspenseWithLoader>
-        <ErrorHandler messageKey="errorMessages.noResults" dict={dict}>
+        <ErrorHandler message={dict.errorMessages.noResults}>
           <Button
             sx={{ marginTop: "8px" }}
             href={`/${profileUrl}/${tableId}`}

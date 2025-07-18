@@ -24,7 +24,7 @@ export default async function TableView({ params }: ITableView) {
   if (!table) {
     return (
       <SuspenseWithLoader>
-        <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
+        <ErrorHandler message={dict.errorMessages.noTable}>
           <Button
             sx={{ marginTop: "8px" }}
             href={`/${profileUrl}`}

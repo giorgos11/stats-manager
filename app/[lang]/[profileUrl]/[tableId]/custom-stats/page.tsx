@@ -20,7 +20,7 @@ export default async function CustomStats({ params }: ICustomStats) {
   if (!table)
     return (
       <SuspenseWithLoader>
-        <ErrorHandler messageKey="errorMessages.noTable" dict={dict}>
+        <ErrorHandler message={dict.errorMessages.noTable}>
           <Button
             sx={{ marginTop: "8px" }}
             href={`/${profileUrl}`}
@@ -35,7 +35,7 @@ export default async function CustomStats({ params }: ICustomStats) {
   if (table?.type !== "custom")
     return (
       <SuspenseWithLoader>
-        <ErrorHandler messageKey="errorMessages.notCustom" dict={dict}>
+        <ErrorHandler message={dict.errorMessages.notCustom}>
           <Button
             sx={{ marginTop: "8px" }}
             href={`/${profileUrl}/${tableId}`}
@@ -52,7 +52,7 @@ export default async function CustomStats({ params }: ICustomStats) {
   if (!user)
     return (
       <SuspenseWithLoader>
-        <ErrorHandler messageKey="errorMessages.noUser" dict={dict}>
+        <ErrorHandler message={dict.errorMessages.noUser}>
           <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
             {dict.header.signIn}
           </Button>
@@ -63,7 +63,7 @@ export default async function CustomStats({ params }: ICustomStats) {
   if (user.url !== profileUrl && user.username !== profileUrl)
     return (
       <SuspenseWithLoader>
-        <ErrorHandler messageKey="errorMessages.notAdmin" dict={dict}>
+        <ErrorHandler message={dict.errorMessages.notAdmin}>
           <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
             {dict.errorMessages.returnToHomepage}
           </Button>

@@ -34,9 +34,8 @@ export const CustomTable = async ({
       <EmptyTable
         title={`${table.name} - ${table.season}`}
         url={`/${profileUrl}/${table.id}/participants`}
-        buttonLabelKey="add"
-        messageKey="errorMessages.noParticipants"
-        dict={dict}
+        buttonLabel={dict.add}
+        message={dict.errorMessages.noParticipants}
       />
     );
   }
@@ -49,9 +48,8 @@ export const CustomTable = async ({
       <EmptyTable
         title={`${table.name} - ${table.season}`}
         url={url}
-        buttonLabelKey="add"
-        messageKey="errorMessages.noStats"
-        dict={dict}
+        buttonLabel={dict.add}
+        message={dict.errorMessages.noStats}
       />
     );
   }
