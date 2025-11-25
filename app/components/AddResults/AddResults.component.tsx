@@ -1,3 +1,5 @@
+"use client";
+
 import { addResults } from "@/app/actions/fixtures";
 import {
   Box,
@@ -8,7 +10,11 @@ import {
 } from "@mui/material";
 import { Fixtures, Participant } from "@prisma/client";
 import Form from "next/form";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
+import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface IAddResults {
   upcomingFixtures: Fixtures[];
@@ -21,6 +27,41 @@ export const AddResults = ({
   participants,
   tableId,
 }: IAddResults) => {
+  const router = useRouter();
+  const { showSnackbar } = useSnackbar();
+  const dict = useTranslation();
+
+  const [message, formAction, isPending] = useActionState(addResults, null);
+
+  useEffect(() => {
+    if (message === "success" && !isPending) {
+      router.refresh();
+      showSnackbar(
+        dict.results.addedSuccessfully || "Results added successfully",
+        false,
+        "success",
+      );
+      return;
+    }
+
+    if (message === "error" && !isPending) {
+      showSnackbar(
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        true,
+        "error",
+      );
+      return;
+    }
+  }, [
+    isPending,
+    message,
+    router,
+    showSnackbar,
+    dict.errorMessages.somethingWentWrong,
+    dict.errorMessages.tryAgain,
+    dict.results.addedSuccessfully,
+  ]);
+
   const participantsNameMap = participants.reduce(
     (acc, participant) => ({
       ...acc,
@@ -34,7 +75,7 @@ export const AddResults = ({
   }
 
   return (
-    <Form action={addResults}>
+    <Form action={formAction}>
       <input type="hidden" name="tableId" value={tableId} />
       <FormControl sx={{ display: "flex", gap: "16px" }}>
         {upcomingFixtures.map((fixture) => (

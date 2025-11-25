@@ -129,7 +129,8 @@
   },
   "results": {
     "add": "Add Result",
-    "view": "View Results"
+    "view": "View Results",
+    "addedSuccessfully": "Results added successfully!"
   },
   "actions": {
     "participants": "Participants",

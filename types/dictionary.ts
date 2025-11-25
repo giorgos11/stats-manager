@@ -175,6 +175,7 @@ export interface IFixtures {
 export interface IResults {
   add: string;
   view: string;
+  addedSuccessfully: string;
 }
 
 export interface IActions {

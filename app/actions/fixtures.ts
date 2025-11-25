@@ -55,7 +55,10 @@ export async function addFixture(
   }
 }
 
-export async function addResults(formData: FormData) {
+export async function addResults(
+  _currentState: string | null,
+  formData: FormData,
+) {
   const tableId = formData.get("tableId") as string;
 
   const homeGoals: string[] = [];
@@ -151,8 +154,9 @@ export async function addResults(formData: FormData) {
 
     revalidateFixturesByTableId({ tableId });
     revalidateStatsByTableId({ tableId });
+    return "success";
   } catch (error) {
     console.error("Error on fixtures update", error);
-    throw new Error("Error on fixtures update");
+    return "error";
   }
 }
