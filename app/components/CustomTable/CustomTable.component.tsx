@@ -1,4 +1,3 @@
-import { TRow, updateStats } from "@/app/actions/updateTable";
 import { nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
 import { IRootDictionary } from "@/types/dictionary";
 import { TStat, TStats } from "@/types/stats";
@@ -7,10 +6,11 @@ import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
 import { Box, Tooltip, Typography } from "@mui/material";
-import { DataGrid, GridColDef, GridRowsProp } from "@mui/x-data-grid";
+import { GridColDef, GridRowsProp } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
 import { Actions } from "../Actions/Actions.component.client";
 import { EmptyTable } from "../EmptyTable/EmptyTable.component";
+import { CustomTableDataGrid } from "./CustomTableDataGrid.component.client";
 
 interface ICustomTable {
   table: Tables;
@@ -127,15 +127,10 @@ export const CustomTable = async ({
         </Tooltip>
         {isAdmin && <Actions table={table} isAdmin={isAdmin} />}
       </Box>
-      <DataGrid
-        rows={rows as TRow[]}
+      <CustomTableDataGrid
+        rows={rows}
         columns={columns}
-        processRowUpdate={updateStats}
-        initialState={{
-          sorting: {
-            sortModel: [{ field: tableColumns[0].field, sort: "desc" }],
-          },
-        }}
+        defaultSortField={tableColumns[0].field}
       />
     </Box>
   );

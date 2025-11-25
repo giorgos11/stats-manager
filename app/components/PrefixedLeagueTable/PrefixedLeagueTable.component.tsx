@@ -10,9 +10,10 @@ import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
 import { Box, Tooltip, Typography } from "@mui/material";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { GridColDef } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
 import { Actions } from "../Actions/Actions.component.client";
+import { PrefixedLeagueTableDataGrid } from "./PrefixedLeagueTableDataGrid.component.client";
 
 interface IPrefixedLeagueTable {
   table: Tables;
@@ -102,14 +103,10 @@ export const PrefixedLeagueTable = async ({
         </Tooltip>
         <Actions table={table} isAdmin={isAdmin} />
       </Box>
-      <DataGrid
+      <PrefixedLeagueTableDataGrid
         rows={rows}
         columns={columns}
-        initialState={{
-          sorting: {
-            sortModel: [{ field: defaultSorting, sort: "desc" }],
-          },
-        }}
+        defaultSortField={defaultSorting}
       />
     </Box>
   );
