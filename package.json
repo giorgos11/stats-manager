@@ -13,8 +13,8 @@
     "push:prod": "dotenv -e .env -- npx prisma db push --accept-data-loss"
   },
   "dependencies": {
-    "@clerk/localizations": "^3.16.1",
-    "@clerk/nextjs": "^6.20.0",
+    "@clerk/localizations": "^3.28.5",
+    "@clerk/nextjs": "^6.35.5",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
@@ -22,8 +22,9 @@
     "@formatjs/intl-localematcher": "^0.6.1",
     "@mui/icons-material": "^7.1.0",
     "@mui/material": "^7.1.0",
+    "@mui/system": "^7.1.0",
     "@mui/x-data-grid": "^8.4.0",
-    "@prisma/client": "^6.8.2",
+    "@prisma/client": "^6.19.0",
     "@types/negotiator": "^0.6.3",
     "@vercel/postgres": "^0.10.0",
     "negotiator": "^1.0.0",
@@ -33,19 +34,19 @@
     "slug": "^11.0.0"
   },
   "devDependencies": {
-    "@types/node": "^22.15.21",
+    "@types/node": "^24.10.1",
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
     "@types/slug": "^5.0.9",
     "eslint": "^9.27.0",
-    "eslint-config-next": "15.4.0-canary.51",
+    "eslint-config-next": "^16.0.4",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
     "postcss": "^8.5.3",
     "prettier": "^3.5.3",
-    "prisma": "^6.8.2",
+    "prisma": "^6.19.0",
     "typescript": "^5.8.3"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
