@@ -48,7 +48,7 @@ export default async function RootLayout({ children, params }: IRootLayout) {
     <SuspenseWithLoader>
       <TranslationProvider dict={dict}>
         <ClerkProvider localization={clerkLocaleMap[lang]}>
-          <html lang={"en"}>
+          <html lang={lang}>
             <body>
               <ThemeProvider theme={theme}>
                 <CssBaseline />

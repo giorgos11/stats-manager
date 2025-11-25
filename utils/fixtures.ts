@@ -1,5 +1,5 @@
-import { revalidateTag } from "next/cache";
-import { cacheTag } from "next/dist/server/use-cache/cache-tag";
+import { cacheTag, revalidateTag } from "next/cache";
+
 import { prisma } from "./db";
 
 type TFixturesByTableId = {
@@ -11,7 +11,7 @@ const fixturesByTableIdCacheKey = (tableId: string) =>
 
 export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
   "use cache";
-  cacheTag(fixturesByTableIdCacheKey(tableId)); // cache per table id
+  cacheTag(fixturesByTableIdCacheKey(tableId), "max"); // cache per table id
   try {
     const fixtures = await prisma.fixtures.findMany({
       where: {
@@ -31,7 +31,7 @@ export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
 export const revalidateFixturesByTableId = async ({
   tableId,
 }: TFixturesByTableId) => {
-  revalidateTag(fixturesByTableIdCacheKey(tableId));
+  revalidateTag(fixturesByTableIdCacheKey(tableId), "max");
 };
 
 type TFixturesById = {
@@ -57,5 +57,5 @@ export const getFixtureById = async ({ id }: TFixturesById) => {
 };
 
 export const revalidateFixturesById = async ({ id }: TFixturesById) => {
-  revalidateTag(fixturesByIdCacheKey(id));
+  revalidateTag(fixturesByIdCacheKey(id), "max");
 };

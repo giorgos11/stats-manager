@@ -27,8 +27,8 @@
     "@types/negotiator": "^0.6.3",
     "@vercel/postgres": "^0.10.0",
     "negotiator": "^1.0.0",
-    "next": "^15.4.2-canary.8",
-    "react": "^19.1.0",
+    "next": "^16.0.4",
+    "react": "^19.2.0",
     "react-dom": "^19.1.0",
     "slug": "^11.0.0"
   },

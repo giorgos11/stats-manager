@@ -1,7 +1,7 @@
 import { columnsPerType } from "@/constants/tableColumns";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { unstable_cacheTag as cacheTag, revalidateTag } from "next/cache";
+import { cacheTag, revalidateTag } from "next/cache";
 import { getColumnValue } from "./columns";
 import { prisma } from "./db";
 
@@ -31,7 +31,7 @@ export const getStatsByTableId = async ({ tableId }: TStatsByTableId) => {
 export const revalidateStatsByTableId = async ({
   tableId,
 }: TStatsByTableId) => {
-  revalidateTag(statsByTableIdCacheKey(tableId));
+  revalidateTag(statsByTableIdCacheKey(tableId), "max");
 };
 
 type TGetUpdatedStats = {

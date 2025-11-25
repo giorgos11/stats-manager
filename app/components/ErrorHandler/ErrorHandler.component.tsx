@@ -1,3 +1,5 @@
+"use client";
+
 import { Box, Typography } from "@mui/material";
 
 interface IErrorHandler {
@@ -5,7 +7,7 @@ interface IErrorHandler {
   children?: React.ReactNode;
 }
 
-export const ErrorHandler = async ({ message, children }: IErrorHandler) => {
+export const ErrorHandler = ({ message, children }: IErrorHandler) => {
   return (
     <Box
       sx={{

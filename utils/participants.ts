@@ -1,4 +1,4 @@
-import { unstable_cacheTag as cacheTag, revalidateTag } from "next/cache";
+import { cacheTag, revalidateTag } from "next/cache";
 import { prisma } from "./db";
 
 type TParticipantsByTableId = {
@@ -29,7 +29,7 @@ export const getParticipantsByTableId = async ({
 export const revalidateParticipantsByTableId = async ({
   tableId,
 }: TParticipantsByTableId) => {
-  revalidateTag(participantsByTableIdCacheKey(tableId));
+  revalidateTag(participantsByTableIdCacheKey(tableId), "max");
 };
 
 type TParticipantsById = {
@@ -55,5 +55,5 @@ export const getParticipantsById = async ({ id }: TParticipantsById) => {
 };
 
 export const revalidateParticipantsById = async ({ id }: TParticipantsById) => {
-  revalidateTag(participantsByIdCacheKey(id));
+  revalidateTag(participantsByIdCacheKey(id), "max");
 };
