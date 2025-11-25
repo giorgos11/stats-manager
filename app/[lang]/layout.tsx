@@ -6,6 +6,7 @@ import "./globals.css";
 
 import theme from "@/theme/theme.constants.client";
 import { Header } from "../components/Header/Header.component";
+import { SnackbarProvider } from "../components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "../components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TranslationProvider } from "../components/TranslationProvider/TranslationProvider.context";
 import { dictionaryCodes, getDictionary, TLocale } from "./dictionaries";
@@ -57,7 +58,7 @@ export default async function RootLayout({ children, params }: IRootLayout) {
                     <Header lang={lang} />
                   </SuspenseWithLoader>
                 </header>
-                {children}
+                <SnackbarProvider>{children}</SnackbarProvider>
               </ThemeProvider>
             </body>
           </html>

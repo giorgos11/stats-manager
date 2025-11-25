@@ -1,9 +1,14 @@
+"use client";
+
 import { addFixture } from "@/app/actions/fixtures";
 import { p14 } from "@/constants/css";
 import { IRootDictionary } from "@/types/dictionary";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Participant } from "@prisma/client";
 import Form from "next/form";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
+import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
 
 interface ICreateFixtures {
@@ -17,8 +22,42 @@ export const CreateFixtures = ({
   tableId,
   dict,
 }: ICreateFixtures) => {
+  const router = useRouter();
+  const { showSnackbar } = useSnackbar();
+
+  const [message, formAction, isPending] = useActionState(addFixture, null);
+
+  useEffect(() => {
+    if (message === "success" && !isPending) {
+      router.refresh();
+      showSnackbar(
+        dict.fixtures.createdSuccessfully || "Fixture created successfully",
+        false,
+        "success",
+      );
+      return;
+    }
+
+    if (message === "error" && !isPending) {
+      showSnackbar(
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        true,
+        "error",
+      );
+      return;
+    }
+  }, [
+    isPending,
+    message,
+    router,
+    showSnackbar,
+    dict.errorMessages.somethingWentWrong,
+    dict.errorMessages.tryAgain,
+    dict.fixtures.createdSuccessfully,
+  ]);
+
   return (
-    <Form action={addFixture}>
+    <Form action={formAction}>
       <FormControl
         sx={{
           display: "flex",

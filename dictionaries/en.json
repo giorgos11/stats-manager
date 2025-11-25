@@ -124,7 +124,8 @@
     "selectTeam": "Select team",
     "homeTeam": "Opponent 1",
     "awayTeam": "Opponent 2",
-    "label": "Fixtures"
+    "label": "Fixtures",
+    "createdSuccessfully": "Fixture created successfully!"
   },
   "results": {
     "add": "Add Result",

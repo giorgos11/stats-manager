@@ -169,6 +169,7 @@ export interface IFixtures {
   homeTeam: string;
   awayTeam: string;
   label: string;
+  createdSuccessfully: string;
 }
 
 export interface IResults {

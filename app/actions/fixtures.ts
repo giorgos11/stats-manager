@@ -13,7 +13,10 @@ import {
 import { getTableById, getUserTables } from "@/utils/tables";
 import { Fixtures, Tables } from "@prisma/client";
 
-export async function addFixture(formData: FormData) {
+export async function addFixture(
+  _currentState: string | null,
+  formData: FormData,
+) {
   const tableId = formData.get("tableId") as string;
   const homeTeamId = formData.get("homeTeam") as string;
   const awayTeamId = formData.get("awayTeam") as string;
@@ -45,9 +48,10 @@ export async function addFixture(formData: FormData) {
   try {
     await prisma.fixtures.create({ data });
     await revalidateFixturesByTableId({ tableId });
+    return "success";
   } catch (error) {
     console.error("Error creating fixture:", error);
-    throw new Error("Error creating fixture");
+    return "error";
   }
 }
 

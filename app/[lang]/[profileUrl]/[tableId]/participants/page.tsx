@@ -1,7 +1,6 @@
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getUserTables } from "@/utils/tables";
@@ -75,11 +74,9 @@ export default async function Participants({ params }: IParticipants) {
       >
         {dict.participants.title}
       </Typography>
-      <SnackbarProvider>
-        <SuspenseWithLoader>
-          <AddParticipants tableId={tableId} user={user} />
-        </SuspenseWithLoader>
-      </SnackbarProvider>
+      <SuspenseWithLoader>
+        <AddParticipants tableId={tableId} user={user} />
+      </SuspenseWithLoader>
     </Box>
   );
 }

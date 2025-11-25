@@ -1,7 +1,6 @@
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getTableById } from "@/utils/tables";
@@ -88,11 +87,9 @@ export default async function CustomStats({ params }: ICustomStats) {
       >
         {dict.stats.title}
       </Typography>
-      <SnackbarProvider>
-        <SuspenseWithLoader>
-          <AddCustomStats tableId={tableId} user={user} />
-        </SuspenseWithLoader>
-      </SnackbarProvider>
+      <SuspenseWithLoader>
+        <AddCustomStats tableId={tableId} user={user} />
+      </SuspenseWithLoader>
     </Box>
   );
 }
