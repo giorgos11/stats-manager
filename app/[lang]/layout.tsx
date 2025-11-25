@@ -18,12 +18,12 @@ const clerkLocaleMap = {
 
 interface IRootLayout {
   children: React.ReactNode;
-  params: Promise<{ lang: TLocale }>;
+  params: Promise<{ lang: string }>;
 }
 
 export async function generateMetadata({ params }: IRootLayout) {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
+  const dict = await getDictionary(lang as TLocale);
 
   return {
     title: dict.meta.title,
@@ -43,19 +43,20 @@ export async function generateStaticParams() {
 
 export default async function RootLayout({ children, params }: IRootLayout) {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
+  const langTyped = lang as TLocale;
+  const dict = await getDictionary(langTyped);
 
   return (
     <SuspenseWithLoader>
       <TranslationProvider dict={dict}>
-        <ClerkProvider localization={clerkLocaleMap[lang]}>
+        <ClerkProvider localization={clerkLocaleMap[langTyped]}>
           <html lang={lang}>
             <body>
               <ThemeProvider theme={theme}>
                 <CssBaseline />
                 <header>
                   <SuspenseWithLoader>
-                    <Header lang={lang} />
+                    <Header lang={langTyped} />
                   </SuspenseWithLoader>
                 </header>
                 <SnackbarProvider>{children}</SnackbarProvider>

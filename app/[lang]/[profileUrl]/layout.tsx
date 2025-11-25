@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 interface IProfileLayout {
   children: React.ReactNode;
-  params: Promise<{ profileUrl: string; lang: TLocale }>;
+  params: Promise<{ profileUrl: string; lang: string }>;
 }
 
 export default async function ProfileLayout({ children }: IProfileLayout) {
