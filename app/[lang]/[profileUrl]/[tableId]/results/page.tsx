@@ -56,7 +56,7 @@ export default async function Results({ params }: IResults) {
         alignItems: "center",
       }}
     >
-      {isAdmin && (
+      {isAdmin && !!upcomingFixtures.length && (
         <>
           <Typography
             fontWeight={500}
