@@ -2,7 +2,42 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- A package manager: npm, yarn, pnpm, or bun
+
+### Installation
+
+**Important for Windows users:** If you encounter build errors or "page not found" issues:
+
+1. **Delete existing node_modules and lock files:**
+   ```bash
+   # On Windows (PowerShell or CMD)
+   rmdir /s /q node_modules
+   del bun.lock
+   del package-lock.json
+   del yarn.lock
+   ```
+
+2. **Install dependencies using npm (recommended for Windows):**
+   ```bash
+   npm install
+   ```
+   
+   This will install all dependencies including `@mui/icons-material` and generate a `package-lock.json` file.
+
+3. **Alternative: If using yarn:**
+   ```bash
+   yarn install
+   ```
+
+4. **Alternative: If using bun:**
+   ```bash
+   bun install
+   ```
+
+### Running the Development Server
 
 ```bash
 npm run dev
