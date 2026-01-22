@@ -1,4 +1,4 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { NextRequest, NextResponse } from "next/server";
@@ -40,15 +40,10 @@ function getLocale(request: NextRequest): TLocale {
   return match(languages, dictionaryCodes, defaultDictionary) as TLocale;
 }
 
-// Protected routes pattern
-const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"]);
-
-// Compose the middleware
+// Clerk middleware is required for Clerk to detect usage
+// Authentication should be handled in Layout components or Route Handlers
+// This middleware only handles locale routing
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) {
-    await auth.protect();
-  }
-
   const pathname = req.nextUrl.pathname;
 
   // Check if the pathname is missing a locale
