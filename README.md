@@ -11,31 +11,34 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 **Important for Windows users:** If you encounter build errors or "page not found" issues:
 
-1. **Delete existing node_modules and lock files:**
+1. **Delete existing node_modules and lock files (keep bun.lock if using bun):**
    ```bash
    # On Windows (PowerShell or CMD)
    rmdir /s /q node_modules
-   del bun.lock
+   # Only delete bun.lock if NOT using bun
    del package-lock.json
    del yarn.lock
    ```
 
-2. **Install dependencies using npm (recommended for Windows):**
-   ```bash
-   npm install
-   ```
-   
-   This will install all dependencies including `@mui/icons-material` and generate a `package-lock.json` file.
+2. **Install dependencies (choose one):**
 
-3. **Alternative: If using yarn:**
-   ```bash
-   yarn install
-   ```
-
-4. **Alternative: If using bun:**
+   **Option A: Using Bun (recommended - project has bun.lock):**
    ```bash
    bun install
    ```
+   This will use the existing `bun.lock` file and install all dependencies including `@mui/icons-material`.
+
+   **Option B: Using npm:**
+   ```bash
+   npm install
+   ```
+   This will install all dependencies and generate a `package-lock.json` file.
+
+   **Option C: Using yarn:**
+   ```bash
+   yarn install
+   ```
+   This will install all dependencies and generate a `yarn.lock` file.
 
 ### Running the Development Server
 
