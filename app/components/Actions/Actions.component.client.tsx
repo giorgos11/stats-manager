@@ -61,36 +61,36 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
       </IconButton>
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={onCloseMenu}>
         {isAdmin && (
-          <MenuItem onClick={onCloseMenu}>
-            <Link href={`${prefixUrl}/participants`}>
+          <Link href={`${prefixUrl}/participants`} onClick={onCloseMenu}>
+            <MenuItem>
               <Typography variant="body2">
                 {dict.actions.participants}
               </Typography>
-            </Link>
-          </MenuItem>
+            </MenuItem>
+          </Link>
         )}
         {table.type !== "custom" && isAdmin && (
-          <MenuItem onClick={onCloseMenu}>
-            <Link href={`${prefixUrl}/fixtures`}>
+          <Link href={`${prefixUrl}/fixtures`} onClick={onCloseMenu} passHref>
+            <MenuItem>
               <Typography variant="body2">{dict.actions.fixtures}</Typography>
-            </Link>
-          </MenuItem>
+            </MenuItem>
+          </Link>
         )}
         {table.type !== "custom" && (
-          <MenuItem onClick={onCloseMenu}>
-            <Link href={`${prefixUrl}/results`}>
+          <Link href={`${prefixUrl}/results`} onClick={onCloseMenu}>
+            <MenuItem>
               <Typography variant="body2">{dict.actions.results}</Typography>
-            </Link>
-          </MenuItem>
+            </MenuItem>
+          </Link>
         )}
         {table.type === "custom" && isAdmin && (
-          <MenuItem onClick={onCloseMenu}>
-            <Link href={`${prefixUrl}/custom-stats`}>
+          <Link href={`${prefixUrl}/custom-stats`} onClick={onCloseMenu}>
+            <MenuItem>
               <Typography variant="body2">
                 {dict.actions.customStats}
               </Typography>
-            </Link>
-          </MenuItem>
+            </MenuItem>
+          </Link>
         )}
         {isAdmin && (
           <MenuItem onClick={onDelete}>
