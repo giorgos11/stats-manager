@@ -74,7 +74,9 @@
   "participants": {
     "title": "Add Participants Data",
     "label": "Participant",
-    "add": "Add Participant"
+    "add": "Add Participant",
+    "placeholder": "Enter team or player name…",
+    "yourRoster": "Your roster"
   },
   "stats": {
     "title": "Add Custom Stats Names",

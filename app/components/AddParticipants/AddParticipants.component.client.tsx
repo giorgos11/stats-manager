@@ -1,23 +1,31 @@
 "use client";
 
-import { addParticipants } from "@/app/actions/participants";
 import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import {
   Box,
   Button,
-  CircularProgress,
   FormControl,
-  IconButton,
-  TextField,
+  InputBase,
+  Paper,
+  Stack,
+  Typography,
 } from "@mui/material";
-import { red } from "@mui/material/colors";
 import { User } from "@prisma/client";
 import Form from "next/form";
-import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
-import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
+import { ParticipantCard } from "../ParticipantCard/ParticipantCard.component";
+import { ParticipantCardDeleteAction } from "../ParticipantCard/ParticipantCardDeleteAction.component.client";
+import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
 import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import {
+  addParticipantsAddButtonSx,
+  addParticipantsFormControlSx,
+  addParticipantsInputBaseSx,
+  addParticipantsInputPaperSx,
+  addParticipantsRosterHeaderStackSx,
+  addParticipantsRootSx,
+  getAddParticipantsRosterListStackSx,
+} from "./AddParticipants.styles";
+import { useAddParticipantsService } from "./AddParticipants.service";
 
 interface IAddParticipants {
   tableId: string;
@@ -25,131 +33,88 @@ interface IAddParticipants {
 }
 
 export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
-  const router = useRouter();
   const dict = useTranslation();
-  const [participants, setParticipants] = useState([""]);
 
-  const { showSnackbar } = useSnackbar();
-
-  const [message, formAction, isPending] = useActionState(
-    addParticipants,
-    null,
-  );
-
-  const addParticipant = () => {
-    setParticipants([...participants, ""]);
-  };
-
-  const deleteParticipant = (index: number) => {
-    const updatedParticipants = participants.filter(
-      (_participant, i) => i !== index,
-    );
-    setParticipants(updatedParticipants);
-  };
-
-  useEffect(() => {
-    if (message === "success" && !isPending) {
-      router.push(`/${user.username ?? user.url}/${tableId}`);
-      return;
-    }
-
-    if (message === "error" && !isPending) {
-      showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
-        true,
-        "error",
-      );
-      return;
-    }
-
-    if (isPending) {
-      showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
-        false,
-        "error",
-      );
-    }
-  }, [
+  const {
+    formAction,
     isPending,
-    message,
-    router,
-    showSnackbar,
-    tableId,
-    user.username,
-    user.url,
-    dict.errorMessages.somethingWentWrong,
-    dict.errorMessages.tryAgain,
-  ]);
+    participants,
+    name,
+    onChangeParticipantName,
+    commitDraft,
+    deleteParticipant,
+    handleKeyDownParticipantName,
+  } = useAddParticipantsService({ tableId, user });
 
   return (
-    <Box
-      sx={{
-        width: "300px",
-      }}
-    >
+    <Box sx={addParticipantsRootSx}>
       <Form action={formAction}>
         <input type="hidden" name="tableId" value={tableId} />
+        {participants.map((participant, index) => (
+          <input
+            key={`participant_${index}_${participant}`}
+            type="hidden"
+            name={`participant_${index}`}
+            value={participant}
+          />
+        ))}
 
-        <FormControl
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "16px",
-            width: "100%",
-          }}
-        >
-          {participants.map((participant, index) => (
-            <FormControl
-              size="small"
-              key={index}
-              sx={{
-                position: "relative",
-                width: "100%",
-              }}
+        <FormControl sx={addParticipantsFormControlSx}>
+          <Paper elevation={0} sx={addParticipantsInputPaperSx}>
+            <InputBase
+              sx={addParticipantsInputBaseSx}
+              placeholder={dict.participants.placeholder}
+              value={name}
+              onChange={onChangeParticipantName}
+              onKeyDown={handleKeyDownParticipantName}
+              autoComplete="off"
+            />
+            <Button
+              type="button"
+              variant="contained"
+              disableElevation
+              onClick={commitDraft}
+              aria-label={dict.participants.add}
+              sx={addParticipantsAddButtonSx}
             >
-              <TextField
-                label={`${dict.participants.label} ${index + 1}`}
-                name={`participant_${index}`}
-                required
-                sx={{ width: "100%" }}
-              >
-                {participant}
-              </TextField>
-              {participants.length > 1 && (
-                <IconButton
-                  onClick={() => deleteParticipant(index)}
-                  aria-label="Add"
-                  sx={{
-                    position: "absolute",
-                    right: "0",
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    color: red[500],
-                  }}
-                >
-                  <DeleteOutlineIcon />
-                </IconButton>
-              )}
-            </FormControl>
-          ))}
+              <AddIcon />
+            </Button>
+          </Paper>
 
-          <Button
-            onClick={addParticipant}
-            startIcon={<AddIcon />}
-            sx={{ width: "100%" }}
+          <Stack
+            direction="row"
+            alignItems="baseline"
+            justifyContent="space-between"
+            sx={addParticipantsRosterHeaderStackSx}
           >
-            {dict.participants.add}
-          </Button>
-          <Button
-            type="submit"
-            disabled={isPending}
-            variant="contained"
-            sx={{ width: "100%" }}
+            <Typography component="span" variant="h6" fontWeight={600}>
+              {dict.participants.yourRoster}
+            </Typography>
+            <Typography variant="h6" fontWeight={700} color="primary">
+              {participants.length}
+            </Typography>
+          </Stack>
+
+          <Stack
+            spacing={1.25}
+            sx={getAddParticipantsRosterListStackSx(participants.length > 0)}
           >
-            {isPending ? <CircularProgress size={24} /> : dict.submit}
-          </Button>
+            {participants.map((name, index) => (
+              <ParticipantCard
+                key={`${index}-${name}`}
+                name={name}
+                index={index}
+                subtitle={`${dict.participants.label} · #${index + 1}`}
+              >
+                <ParticipantCardDeleteAction
+                  ariaLabel={dict.delete}
+                  onClick={() => deleteParticipant(index)}
+                />
+              </ParticipantCard>
+            ))}
+          </Stack>
+
+          <SubmitButton disabled={isPending || participants.length === 0} />
         </FormControl>
       </Form>
     </Box>

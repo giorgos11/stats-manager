@@ -3,12 +3,20 @@ import { Button, CircularProgress } from "@mui/material";
 import { useFormStatus } from "react-dom";
 import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
-export const SubmitButton = () => {
+interface ISubmitButton {
+  disabled?: boolean;
+}
+
+export const SubmitButton = ({ disabled }: ISubmitButton) => {
   const status = useFormStatus();
   const dict = useTranslation();
 
   return (
-    <Button type="submit" disabled={status.pending} variant="contained">
+    <Button
+      type="submit"
+      disabled={status.pending || disabled}
+      variant="contained"
+    >
       {status.pending ? <CircularProgress size={24} /> : dict.submit}
     </Button>
   );

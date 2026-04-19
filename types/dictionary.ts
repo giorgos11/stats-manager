@@ -106,6 +106,8 @@ export interface IParticipants {
   title: string;
   label: string;
   add: string;
+  placeholder: string;
+  yourRoster: string;
 }
 
 export interface IStats {

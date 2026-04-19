@@ -1,0 +1,101 @@
+import { addParticipants } from "@/app/actions/participants";
+import { User } from "@prisma/client";
+import { useRouter } from "next/navigation";
+import { useActionState, useCallback, useEffect, useState } from "react";
+import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+
+interface IAddParticipantsService {
+  tableId: string;
+  user: User;
+}
+
+export const useAddParticipantsService = ({
+  tableId,
+  user,
+}: IAddParticipantsService) => {
+  const router = useRouter();
+  const dict = useTranslation();
+  const [name, setName] = useState("");
+  const [participants, setParticipants] = useState<string[]>([]);
+
+  const { showSnackbar } = useSnackbar();
+
+  const [message, formAction, isPending] = useActionState(
+    addParticipants,
+    null,
+  );
+
+  const commitDraft = useCallback(() => {
+    if (!name.trim()) return;
+    setParticipants((prev) => [...prev, name.trim()]);
+    setName("");
+  }, [name, setParticipants]);
+
+  const deleteParticipant = useCallback((index: number) => {
+    setParticipants((prev) => prev.filter((_p, i) => i !== index));
+  }, []);
+
+  const onChangeParticipantName = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setName(e.target.value);
+    },
+    [],
+  );
+
+  const handleKeyDownParticipantName = useCallback(
+    (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitDraft();
+      }
+    },
+    [commitDraft],
+  );
+
+  useEffect(() => {
+    if (message === "success" && !isPending) {
+      router.push(`/${user.username ?? user.url}/${tableId}`);
+      return;
+    }
+
+    if (message === "error" && !isPending) {
+      showSnackbar(
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        true,
+        "error",
+      );
+      return;
+    }
+
+    if (isPending) {
+      showSnackbar(
+        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        false,
+        "error",
+      );
+    }
+  }, [
+    isPending,
+    message,
+    router,
+    showSnackbar,
+    tableId,
+    user.username,
+    user.url,
+    dict.errorMessages.somethingWentWrong,
+    dict.errorMessages.tryAgain,
+  ]);
+
+  return {
+    formAction,
+    isPending,
+    participants,
+    name,
+    setParticipants,
+    onChangeParticipantName,
+    commitDraft,
+    deleteParticipant,
+    handleKeyDownParticipantName,
+  };
+};
