@@ -13,8 +13,8 @@
     "push:prod": "dotenv -e .env -- npx prisma db push --accept-data-loss"
   },
   "dependencies": {
-    "@clerk/localizations": "^3.28.5",
-    "@clerk/nextjs": "^6.35.5",
+    "@clerk/localizations": "^4.5.2",
+    "@clerk/nextjs": "^6.39.2",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -28,18 +28,18 @@
     "@types/negotiator": "^0.6.4",
     "@vercel/postgres": "^0.10.0",
     "negotiator": "^1.0.0",
-    "next": "^16.0.6",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "next": "16.2.4",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
     "slug": "^11.0.1"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
     "@types/slug": "^5.0.9",
     "eslint": "^9.39.1",
-    "eslint-config-next": "^16.0.6",
+    "eslint-config-next": "16.2.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
@@ -48,5 +48,9 @@
     "prettier": "^3.7.3",
     "prisma": "^6.19.0",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3"
   }
 }
