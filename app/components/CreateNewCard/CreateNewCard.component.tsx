@@ -23,18 +23,11 @@ export const CreateNewCard = async ({ tableType, dict }: ICreateNewCard) => {
   const text = textMap[tableType];
 
   return (
-    <Card
-      sx={{
-        width: "360px",
-        padding: "8px",
-      }}
-    >
-      <Box
+    <Link href={`/create?type=${tableType}`}>
+      <Card
         sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          justifyContent: "space-between",
+          width: "360px",
+          padding: "8px",
         }}
       >
         <Box
@@ -42,19 +35,27 @@ export const CreateNewCard = async ({ tableType, dict }: ICreateNewCard) => {
             display: "flex",
             alignItems: "center",
             gap: "8px",
+            justifyContent: "space-between",
           }}
         >
-          <TableTypeIcon type={tableType} />
-          <Typography>
-            {dict.supportedTypes[tableType]}: {text}
-          </Typography>
-        </Box>
-        <Link href={`/create?type=${tableType}`}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <TableTypeIcon type={tableType} />
+            <Typography>
+              {dict.supportedTypes[tableType]}: {text}
+            </Typography>
+          </Box>
+
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <TrendingFlatIcon sx={{ width: "16px", height: "16px" }} />
           </Box>
-        </Link>
-      </Box>
-    </Card>
+        </Box>
+      </Card>
+    </Link>
   );
 };
