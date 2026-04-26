@@ -16,7 +16,7 @@ import { Tables } from "@prisma/client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState, type FC, type MouseEvent } from "react";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IActions {
   table: Tables;

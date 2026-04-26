@@ -3,7 +3,7 @@ import { IRootDictionary } from "@/types/dictionary";
 import InfoIcon from "@mui/icons-material/Info";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { Fragment } from "react";
-import { CreateNewCard } from "../CreateNewCard/CreateNewCard.component";
+import { CreateNewCard } from "@/app/components/CreateNewCard/CreateNewCard.component";
 
 interface ICreateNewOptions {
   dict: IRootDictionary;

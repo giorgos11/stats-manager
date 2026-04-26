@@ -1,6 +1,6 @@
 import { getAllTables } from "@/utils/tables";
 import type { ReactNode } from "react";
-import { dictionaryCodes } from "../../dictionaries";
+import { dictionaryCodes } from "@/app/[lang]/dictionaries";
 
 export async function generateStaticParams() {
   const tables = await getAllTables();

@@ -9,8 +9,8 @@ import {
   type ChangeEvent,
   type KeyboardEvent,
 } from "react";
-import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IAddParticipantsService {
   tableId: string;

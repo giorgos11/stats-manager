@@ -12,9 +12,9 @@ import { Fixtures, Participant } from "@prisma/client";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
-import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
-import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
+import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IAddResults {
   upcomingFixtures: Fixtures[];

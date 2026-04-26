@@ -1,6 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { cacheTag, revalidateTag } from "next/cache";
-import { prisma } from "./db";
+import { prisma } from "@/utils/db";
 
 type TGetUser = {
   userId: string;

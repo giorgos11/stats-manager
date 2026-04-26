@@ -8,9 +8,9 @@ import { getStatsByTableId } from "@/utils/stats";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { GridColDef, GridRowsProp } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
-import { Actions } from "../Actions/Actions.component.client";
-import { EmptyTable } from "../EmptyTable/EmptyTable.component";
-import { CustomTableDataGrid } from "./CustomTableDataGrid.component.client";
+import { Actions } from "@/app/components/Actions/Actions.component.client";
+import { EmptyTable } from "@/app/components/EmptyTable/EmptyTable.component";
+import { CustomTableDataGrid } from "@/app/components/CustomTable/CustomTableDataGrid.component.client";
 
 interface ICustomTable {
   table: Tables;

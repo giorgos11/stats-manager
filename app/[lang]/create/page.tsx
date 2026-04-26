@@ -2,7 +2,7 @@ import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.comp
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TTableType } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
-import { getDictionary, TLocale } from "../dictionaries";
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 
 interface ICreateOptions {
   searchParams: Promise<{ [type: string]: string | undefined }>;

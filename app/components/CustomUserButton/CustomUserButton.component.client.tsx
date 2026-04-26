@@ -5,7 +5,7 @@ import { UserButton } from "@clerk/nextjs";
 import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import Person2Icon from "@mui/icons-material/Person2";
 import { User } from "@prisma/client";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 interface ICustomUserButton {
   user: User | null;
   lang: TLocale;

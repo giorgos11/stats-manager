@@ -1,5 +1,5 @@
-import { getUserByClerkID } from "./auth";
-import { prisma } from "./db";
+import { getUserByClerkID } from "@/utils/auth";
+import { prisma } from "@/utils/db";
 
 // use only for static params
 export const getUsers = async () => {

@@ -1,6 +1,6 @@
 import { mappedErrors } from "@/constants/errors";
 import { Box, Button, Typography } from "@mui/material";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IDefaultError {
   onClick: () => void;

@@ -3,7 +3,7 @@
 import { IRootDictionary } from "@/types/dictionary";
 import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
-import { SuspenseWithLoader } from "../SuspenseWithLoader/SuspenseWithLoader.component";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 
 const TranslationContext = createContext<unknown | undefined>(undefined);
 

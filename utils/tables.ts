@@ -1,6 +1,6 @@
 import { cacheTag, revalidateTag } from "next/cache";
-import { getUserByClerkID } from "./auth";
-import { prisma } from "./db";
+import { getUserByClerkID } from "@/utils/auth";
+import { prisma } from "@/utils/db";
 
 type TGetUser = {
   profileUrl: string;

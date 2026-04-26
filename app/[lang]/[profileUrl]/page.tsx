@@ -5,8 +5,8 @@ import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/Suspense
 import { getUserByClerkID } from "@/utils/auth";
 import { Box, Typography } from "@mui/material";
 import { redirect } from "next/navigation";
-import { CreateNewOptions } from "../../components/CreateNewOptions/CreateNewOptions.component";
-import { getDictionary, TLocale } from "../dictionaries";
+import { CreateNewOptions } from "@/app/components/CreateNewOptions/CreateNewOptions.component";
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 
 interface IProfile {
   params: Promise<{ profileUrl: string; lang: TLocale }>;

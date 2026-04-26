@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import {
   type ISnackbarContext,
   useSnackbarContext,
-} from "./SnackbarProvider.context.client";
+} from "@/app/components/Snackbars/SnackbarProvider.context.client";
 
 export const useSnackbar = () => {
   const { setIsOpen, setMessage, setSeverity } = useSnackbarContext();

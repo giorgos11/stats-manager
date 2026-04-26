@@ -1,6 +1,6 @@
 import { cacheTag, revalidateTag } from "next/cache";
 
-import { prisma } from "./db";
+import { prisma } from "@/utils/db";
 
 type TFixturesByTableId = {
   tableId: string;

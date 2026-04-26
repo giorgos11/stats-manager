@@ -5,8 +5,8 @@ import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import EventIcon from "@mui/icons-material/Event";
 import { Box, Button, Card, Typography } from "@mui/material";
 import { Tables } from "@prisma/client";
-import { Actions } from "../Actions/Actions.component.client";
-import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
+import { Actions } from "@/app/components/Actions/Actions.component.client";
+import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
 
 interface ITableCard {
   table: Tables;

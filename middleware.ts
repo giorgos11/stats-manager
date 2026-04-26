@@ -6,7 +6,7 @@ import {
   defaultDictionary,
   dictionaryCodes,
   TLocale,
-} from "./app/[lang]/dictionaries";
+} from "@/app/[lang]/dictionaries";
 
 function getLocale(request: NextRequest): TLocale {
   // Check for locale cookie
