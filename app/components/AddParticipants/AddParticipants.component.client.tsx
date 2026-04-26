@@ -83,14 +83,18 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
 
           <Stack
             direction="row"
-            alignItems="baseline"
-            justifyContent="space-between"
-            sx={addParticipantsRosterHeaderStackSx}
-          >
-            <Typography component="span" variant="h6" fontWeight={600}>
+            sx={[{
+              alignItems: "baseline",
+              justifyContent: "space-between"
+            }, ...(Array.isArray(addParticipantsRosterHeaderStackSx) ? addParticipantsRosterHeaderStackSx : [addParticipantsRosterHeaderStackSx])]}>
+            <Typography component="span" variant="h6" sx={{
+              fontWeight: 600
+            }}>
               {dict.participants.yourRoster}
             </Typography>
-            <Typography variant="h6" fontWeight={700} color="primary">
+            <Typography variant="h6" color="primary" sx={{
+              fontWeight: 700
+            }}>
               {participants.length}
             </Typography>
           </Stack>

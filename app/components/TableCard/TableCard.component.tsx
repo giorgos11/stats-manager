@@ -32,9 +32,10 @@ export const TableCard = async ({ table, profileUrl, dict }: ITableCard) => {
         <TableTypeIcon type={table.type as TTableType} />
         <Typography
           variant="body1"
-          fontWeight="500"
-          sx={{ textDecoration: "underline" }}
-        >
+          sx={{
+            fontWeight: "500",
+            textDecoration: "underline"
+          }}>
           {dict.supportedTypes[table.type as TTableType]}
         </Typography>
         <Box sx={{ marginLeft: "auto" }}>
@@ -49,7 +50,6 @@ export const TableCard = async ({ table, profileUrl, dict }: ITableCard) => {
         <EventIcon />
         <Typography variant="body2">{table.season}</Typography>
       </Box>
-
       <Button
         sx={{ marginTop: "8px" }}
         href={`/${profileUrl}/${table.id}`}

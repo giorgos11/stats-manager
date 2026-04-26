@@ -26,7 +26,12 @@ export default async function CreateOptions({
         alignItems: "center",
       }}
     >
-      <Typography marginTop="16px" variant="h1" textAlign="center">
+      <Typography
+        variant="h1"
+        sx={{
+          marginTop: "16px",
+          textAlign: "center"
+        }}>
         {dict.create.label}
       </Typography>
       <SuspenseWithLoader>

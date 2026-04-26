@@ -9,6 +9,12 @@ import { Box, Typography, alpha } from "@mui/material";
 import { grey } from "@mui/material/colors";
 import { useState } from "react";
 
+const formatDescriptions = {
+  roundRobin: "Every team plays each other",
+  singleElim: "One loss and you're out",
+  doubleElim: "Two-bracket survival",
+};
+
 type TournamentFormat = "roundRobin" | "singleElim" | "doubleElim";
 
 const options: {
@@ -52,11 +58,16 @@ export const TournamentFormatOptions = () => {
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
         <AccountTreeIcon sx={{ color: "primary.main", fontSize: 26 }} />
-        <Typography component="h2" variant="body1" fontWeight={700}>
+        <Typography
+          component="h2"
+          variant="body1"
+          sx={{
+            fontWeight: 700,
+          }}
+        >
           Tournament Format
         </Typography>
       </Box>
-
       {options.map((option) => {
         const isSelected = selected === option.id;
         const Icon = option.Icon;
@@ -112,7 +123,6 @@ export const TournamentFormatOptions = () => {
                 <CheckIcon sx={{ fontSize: 16, color: "common.white" }} />
               </Box>
             )}
-
             <Box sx={{ display: "flex", gap: 2, alignItems: "flex-start" }}>
               <Icon
                 sx={{
@@ -122,13 +132,21 @@ export const TournamentFormatOptions = () => {
                 }}
               />
               <Box>
-                <Typography variant="body1" fontWeight={700}>
+                <Typography
+                  variant="body1"
+                  sx={{
+                    fontWeight: 700,
+                  }}
+                >
                   {option.title}
                 </Typography>
                 <Typography
                   variant="body2"
-                  color="text.secondary"
-                  sx={{ mt: 0.5, lineHeight: 1.4 }}
+                  sx={{
+                    color: "text.secondary",
+                    mt: 0.5,
+                    lineHeight: 1.4,
+                  }}
                 >
                   {option.description}
                 </Typography>

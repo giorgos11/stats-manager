@@ -31,11 +31,12 @@ export const UpcomingFixtures = async ({
   return (
     <>
       <Typography
-        fontWeight={500}
         variant="body1"
-        textAlign="center"
-        sx={{ padding: "24px 0 8px" }}
-      >
+        sx={{
+          fontWeight: 500,
+          textAlign: "center",
+          padding: "24px 0 8px"
+        }}>
         {dict.fixtures.label}
       </Typography>
       {upcomingFixtures.map((fixture) => (
@@ -53,14 +54,13 @@ export const UpcomingFixtures = async ({
           <Tooltip title={participantsNameMap.get(fixture.homeTeamId)}>
             <Typography
               variant="body2"
-              fontWeight={500}
               sx={{
+                fontWeight: 500,
                 textOverflow: "ellipsis",
                 overflow: "hidden",
                 whiteSpace: "nowrap",
-                width: "170px",
-              }}
-            >
+                width: "170px"
+              }}>
               {participantsNameMap.get(fixture.homeTeamId)}
             </Typography>
           </Tooltip>
@@ -68,15 +68,14 @@ export const UpcomingFixtures = async ({
           <Tooltip title={participantsNameMap.get(fixture.awayTeamId)}>
             <Typography
               variant="body2"
-              fontWeight={500}
               sx={{
+                fontWeight: 500,
                 textOverflow: "ellipsis",
                 overflow: "hidden",
                 whiteSpace: "nowrap",
                 width: "170px",
-                textAlign: "right",
-              }}
-            >
+                textAlign: "right"
+              }}>
               {participantsNameMap.get(fixture.awayTeamId)}
             </Typography>
           </Tooltip>

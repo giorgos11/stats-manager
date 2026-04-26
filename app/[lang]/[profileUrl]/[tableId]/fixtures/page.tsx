@@ -70,18 +70,17 @@ export default async function Fixtures({ params }: IFixtures) {
       }}
     >
       <Typography
-        fontWeight={500}
         variant="body1"
-        textAlign="center"
-        padding="16px"
-      >
+        sx={{
+          fontWeight: 500,
+          textAlign: "center",
+          padding: "16px"
+        }}>
         {dict.fixtures.create}
       </Typography>
-
       <SuspenseWithLoader>
         <TournamentFormatOptions />
       </SuspenseWithLoader>
-
       <SuspenseWithLoader>
         <CreateFixtures
           participants={participants}
@@ -89,7 +88,6 @@ export default async function Fixtures({ params }: IFixtures) {
           dict={dict}
         />
       </SuspenseWithLoader>
-
       <SuspenseWithLoader>
         <UpcomingFixtures
           participants={participants}

@@ -59,11 +59,12 @@ export default async function Results({ params }: IResults) {
       {isAdmin && !!upcomingFixtures.length && (
         <>
           <Typography
-            fontWeight={500}
             variant="body1"
-            textAlign="center"
-            padding="16px"
-          >
+            sx={{
+              fontWeight: 500,
+              textAlign: "center",
+              padding: "16px"
+            }}>
             {dict.results.add}
           </Typography>
           <SuspenseWithLoader>
@@ -75,16 +76,16 @@ export default async function Results({ params }: IResults) {
           </SuspenseWithLoader>
         </>
       )}
-
       {!!pastFixtures.length && (
         <>
           <Typography
-            fontWeight={500}
             variant="body1"
-            textAlign="center"
-            padding="16px"
-            marginTop="24px"
-          >
+            sx={{
+              fontWeight: 500,
+              textAlign: "center",
+              padding: "16px",
+              marginTop: "24px"
+            }}>
             {dict.results.view}
           </Typography>
 

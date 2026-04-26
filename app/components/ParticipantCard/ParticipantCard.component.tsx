@@ -48,10 +48,14 @@ export const ParticipantCard = ({
         {name.trim().charAt(0).toUpperCase()}
       </Avatar>
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="subtitle1" fontWeight={600} noWrap>
+        <Typography variant="subtitle1" noWrap sx={{
+          fontWeight: 600
+        }}>
           {name}
         </Typography>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" sx={{
+          color: "text.secondary"
+        }}>
           {subtitle}
         </Typography>
       </Box>
