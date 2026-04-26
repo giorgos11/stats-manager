@@ -2,6 +2,7 @@ import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { CreateFixtures } from "@/app/components/CreateFixtures/CreateFixtures.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { TournamentFormatOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
 import { UpcomingFixtures } from "@/app/components/UpcomingFixtures/UpcomingFixtures.component";
 import { getUserByClerkID } from "@/utils/auth";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -76,6 +77,10 @@ export default async function Fixtures({ params }: IFixtures) {
       >
         {dict.fixtures.create}
       </Typography>
+
+      <SuspenseWithLoader>
+        <TournamentFormatOptions />
+      </SuspenseWithLoader>
 
       <SuspenseWithLoader>
         <CreateFixtures
