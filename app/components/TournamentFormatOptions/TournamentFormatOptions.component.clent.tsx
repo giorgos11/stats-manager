@@ -1,45 +1,34 @@
 "use client";
 
-import AccountTreeIcon from "@mui/icons-material/AccountTree";
+import { getOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.service";
+import { IRootDictionary } from "@/types/dictionary";
 import CheckIcon from "@mui/icons-material/Check";
 import FormatListNumberedIcon from "@mui/icons-material/FormatListNumbered";
 import LayersIcon from "@mui/icons-material/Layers";
 import LoopIcon from "@mui/icons-material/Loop";
-import { Box, Typography, alpha } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { grey } from "@mui/material/colors";
-import { useState } from "react";
 
 type TTournamentFormat = "roundRobin" | "singleElim" | "doubleElim";
 
-const options: {
-  id: TTournamentFormat;
-  title: string;
-  description: string;
-  Icon: typeof LoopIcon;
-}[] = [
-  {
-    id: "roundRobin",
-    title: "Round Robin",
-    description: "Every team plays each other",
-    Icon: LoopIcon,
-  },
-  {
-    id: "singleElim",
-    title: "Single Elim.",
-    description: "One loss and you're out",
-    Icon: FormatListNumberedIcon,
-  },
-  {
-    id: "doubleElim",
-    title: "Double Elim.",
-    description: "Two-bracket survival",
-    Icon: LayersIcon,
-  },
-];
+export const optionsIconsMap = {
+  roundRobin: LoopIcon,
+  singleElim: FormatListNumberedIcon,
+  doubleElim: LayersIcon,
+};
 
-export const TournamentFormatOptions = () => {
-  const [selected, setSelected] = useState<TTournamentFormat>("roundRobin");
+interface ITournamentFormatOptionsProps {
+  selected: TTournamentFormat;
+  onSelect: (format: TTournamentFormat) => void;
+  dict: IRootDictionary;
+}
 
+export const TournamentFormatOptions = ({
+  selected,
+  onSelect,
+  dict,
+}: ITournamentFormatOptionsProps) => {
+  const options = getOptions(dict);
   return (
     <Box
       sx={{
@@ -50,18 +39,6 @@ export const TournamentFormatOptions = () => {
         gap: "12px",
       }}
     >
-      <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-        <AccountTreeIcon sx={{ color: "primary.main", fontSize: 26 }} />
-        <Typography
-          component="h2"
-          variant="body1"
-          sx={{
-            fontWeight: 700,
-          }}
-        >
-          Tournament Format
-        </Typography>
-      </Box>
       {options.map((option) => {
         const isSelected = selected === option.id;
         const Icon = option.Icon;
@@ -69,13 +46,7 @@ export const TournamentFormatOptions = () => {
         return (
           <Box
             key={option.id}
-            onClick={() => setSelected(option.id)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setSelected(option.id);
-              }
-            }}
+            onClick={() => onSelect(option.id)}
             role="button"
             tabIndex={0}
             sx={{
@@ -90,10 +61,6 @@ export const TournamentFormatOptions = () => {
               borderColor: isSelected ? "primary.main" : "transparent",
               transition: "border-color 160ms ease",
               outline: "none",
-              "&:focus-visible": {
-                boxShadow: (t) =>
-                  `0 0 0 2px ${alpha(t.palette.primary.main, 0.5)}`,
-              },
               "&:hover": {
                 backgroundColor: grey[700],
               },

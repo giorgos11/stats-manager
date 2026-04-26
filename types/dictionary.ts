@@ -165,6 +165,11 @@ export interface ITennis {
   gd: string;
 }
 
+export interface ITournamentFormatLabels {
+  title: string;
+  description: string;
+}
+
 export interface IFixtures {
   create: string;
   selectTeam: string;
@@ -172,6 +177,14 @@ export interface IFixtures {
   awayTeam: string;
   label: string;
   createdSuccessfully: string;
+  generateFromFormat: string;
+  addManually: string;
+  previewFixtures: string;
+  tournamentFormats: {
+    roundRobin: ITournamentFormatLabels;
+    singleElim: ITournamentFormatLabels;
+    doubleElim: ITournamentFormatLabels;
+  };
 }
 
 export interface IResults {

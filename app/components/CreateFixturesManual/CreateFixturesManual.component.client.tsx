@@ -1,6 +1,8 @@
 "use client";
 
 import { addFixture } from "@/app/actions/fixtures";
+import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
+import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { p14 } from "@/constants/css";
 import { IRootDictionary } from "@/types/dictionary";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
@@ -8,8 +10,6 @@ import { Participant } from "@prisma/client";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 
 interface ICreateFixtures {
   participants: Participant[];
@@ -17,7 +17,7 @@ interface ICreateFixtures {
   dict: IRootDictionary;
 }
 
-export const CreateFixtures = ({
+export const CreateFixturesManual = ({
   participants,
   tableId,
   dict,

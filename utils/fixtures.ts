@@ -1,5 +1,6 @@
 import { cacheTag, revalidateTag } from "next/cache";
 
+import { TFixture } from "@/types/fixtues";
 import { prisma } from "@/utils/db";
 
 type TFixturesByTableId = {
@@ -21,7 +22,7 @@ export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
         updatedAt: "desc",
       },
     });
-    return fixtures;
+    return fixtures as TFixture[];
   } catch (error) {
     console.error("Error fetching fixtures by table id", error);
     throw new Error("Failed to fetch fixtures by table id");

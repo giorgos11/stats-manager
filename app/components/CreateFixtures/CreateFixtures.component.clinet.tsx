@@ -1,0 +1,81 @@
+"use client";
+
+import { CreateFixturesAuto } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.component.client";
+import { CreateFixturesManual } from "@/app/components/CreateFixturesManual/CreateFixturesManual.component.client";
+import { IRootDictionary } from "@/types/dictionary";
+import { TFixture } from "@/types/fixtues";
+import { Box, Chip } from "@mui/material";
+import { Participant } from "@prisma/client";
+import { useState } from "react";
+
+type TFixtureMode = "auto" | "manual";
+
+interface ICreateFixtures {
+  fixtures: TFixture[];
+  participants: Participant[];
+  tableId: string;
+  dict: IRootDictionary;
+}
+
+export const CreateFixtures = ({
+  fixtures,
+  participants,
+  tableId,
+  dict,
+}: ICreateFixtures) => {
+  const isFixturesGenerated = fixtures.length > 0;
+  const defaultMode = isFixturesGenerated ? "manual" : "auto";
+  const [mode, setMode] = useState<TFixtureMode>(defaultMode);
+
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 2,
+        width: "100%",
+      }}
+    >
+      <Box
+        role="group"
+        aria-label={dict.fixtures.create}
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 1,
+          justifyContent: "center",
+        }}
+      >
+        <Chip
+          label={dict.fixtures.generateFromFormat}
+          onClick={() => setMode("auto")}
+          color={mode === "auto" ? "primary" : "default"}
+          variant={mode === "auto" ? "filled" : "outlined"}
+          aria-pressed={mode === "auto"}
+          disabled={isFixturesGenerated}
+        />
+        <Chip
+          label={dict.fixtures.addManually}
+          onClick={() => setMode("manual")}
+          color={mode === "manual" ? "primary" : "default"}
+          variant={mode === "manual" ? "filled" : "outlined"}
+          aria-pressed={mode === "manual"}
+        />
+      </Box>
+      {mode === "auto" ? (
+        <CreateFixturesAuto
+          participants={participants}
+          tableId={tableId}
+          dict={dict}
+        />
+      ) : (
+        <CreateFixturesManual
+          participants={participants}
+          tableId={tableId}
+          dict={dict}
+        />
+      )}
+    </Box>
+  );
+};
