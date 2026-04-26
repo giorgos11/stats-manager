@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import {
-  SnackbarContextI,
+  type ISnackbarContext,
   useSnackbarContext,
 } from "./SnackbarProvider.context.client";
 
@@ -13,7 +13,7 @@ export const useSnackbar = () => {
     (
       message: string,
       isVisible: boolean,
-      severity?: SnackbarContextI["severity"],
+      severity?: ISnackbarContext["severity"],
     ) => {
       setMessage(message);
       setIsOpen(isVisible);

@@ -1,8 +1,8 @@
 import { Box, CircularProgress } from "@mui/material";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 
 interface ISuspenseWithLoader {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export const SuspenseWithLoader = ({ children }: ISuspenseWithLoader) => {

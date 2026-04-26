@@ -12,7 +12,7 @@ import {
 } from "@mui/material";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useState, type ChangeEvent } from "react";
 import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
 import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
@@ -29,7 +29,7 @@ export const Username = ({ existingUsername }: IUsername) => {
 
   const [message, formAction, isPending] = useActionState(addUsername, null);
 
-  const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
     setUsername(event.target.value.toLowerCase());
   };
 

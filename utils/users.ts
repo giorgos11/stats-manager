@@ -6,7 +6,7 @@ export const getUsers = async () => {
   try {
     const users = await prisma.user.findMany();
     return users;
-  } catch (err) {
+  } catch {
     return [];
   }
 };

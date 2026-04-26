@@ -1,10 +1,11 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
+import type { ReactNode } from "react";
 
 interface IErrorHandler {
   message: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 export const ErrorHandler = ({ message, children }: IErrorHandler) => {

@@ -9,16 +9,10 @@ import { Box, Typography, alpha } from "@mui/material";
 import { grey } from "@mui/material/colors";
 import { useState } from "react";
 
-const formatDescriptions = {
-  roundRobin: "Every team plays each other",
-  singleElim: "One loss and you're out",
-  doubleElim: "Two-bracket survival",
-};
-
-type TournamentFormat = "roundRobin" | "singleElim" | "doubleElim";
+type TTournamentFormat = "roundRobin" | "singleElim" | "doubleElim";
 
 const options: {
-  id: TournamentFormat;
+  id: TTournamentFormat;
   title: string;
   description: string;
   Icon: typeof LoopIcon;
@@ -44,7 +38,7 @@ const options: {
 ];
 
 export const TournamentFormatOptions = () => {
-  const [selected, setSelected] = useState<TournamentFormat>("roundRobin");
+  const [selected, setSelected] = useState<TTournamentFormat>("roundRobin");
 
   return (
     <Box

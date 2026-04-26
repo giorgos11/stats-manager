@@ -1,6 +1,7 @@
 import { elGR, enUS } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CssBaseline, ThemeProvider } from "@mui/material";
+import type { ReactNode } from "react";
 
 import "./globals.css";
 
@@ -17,7 +18,7 @@ const clerkLocaleMap = {
 };
 
 interface IRootLayout {
-  children: React.ReactNode;
+  children: ReactNode;
   params: Promise<{ lang: string }>;
 }
 

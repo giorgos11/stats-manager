@@ -13,7 +13,7 @@ import { getUserTables } from "@/utils/tables";
 
 import { Participant } from "@prisma/client";
 
-type ParticipantsWithoutId = Omit<Participant, "id">;
+type TParticipantsWithoutId = Omit<Participant, "id">;
 
 export async function addParticipants(
   _currentState: string | null,
@@ -52,7 +52,7 @@ export async function addParticipants(
       }
     }
 
-    const data: ParticipantsWithoutId[] = participants.map((participant) => ({
+    const data: TParticipantsWithoutId[] = participants.map((participant) => ({
       name: participant as string,
       tableId,
     }));

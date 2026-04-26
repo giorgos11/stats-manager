@@ -1,5 +1,6 @@
 import { getUsers } from "@/utils/users";
-import { dictionaryCodes, TLocale } from "../dictionaries";
+import type { ReactNode } from "react";
+import { dictionaryCodes } from "../dictionaries";
 
 export async function generateStaticParams() {
   const users = await getUsers();
@@ -17,7 +18,7 @@ export async function generateStaticParams() {
 }
 
 interface IProfileLayout {
-  children: React.ReactNode;
+  children: ReactNode;
   params: Promise<{ profileUrl: string; lang: string }>;
 }
 

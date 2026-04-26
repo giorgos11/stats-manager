@@ -2,13 +2,14 @@
 
 import { IRootDictionary } from "@/types/dictionary";
 import { createContext, useContext } from "react";
+import type { ReactNode } from "react";
 import { SuspenseWithLoader } from "../SuspenseWithLoader/SuspenseWithLoader.component";
 
 const TranslationContext = createContext<unknown | undefined>(undefined);
 
 interface ITranslationProvider {
   dict: IRootDictionary;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export const TranslationProvider = ({

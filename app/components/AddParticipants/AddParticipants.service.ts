@@ -1,7 +1,14 @@
 import { addParticipants } from "@/app/actions/participants";
 import { User } from "@prisma/client";
 import { useRouter } from "next/navigation";
-import { useActionState, useCallback, useEffect, useState } from "react";
+import {
+  useActionState,
+  useCallback,
+  useEffect,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from "react";
 import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
 import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
@@ -37,14 +44,14 @@ export const useAddParticipantsService = ({
   }, []);
 
   const onChangeParticipantName = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
+    (e: ChangeEvent<HTMLInputElement>) => {
       setName(e.target.value);
     },
     [],
   );
 
   const handleKeyDownParticipantName = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
+    (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter") {
         e.preventDefault();
         commitDraft();

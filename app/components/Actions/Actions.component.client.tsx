@@ -15,7 +15,7 @@ import { red } from "@mui/material/colors";
 import { Tables } from "@prisma/client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import React, { useState } from "react";
+import { useState, type FC, type MouseEvent } from "react";
 import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
 
 interface IActions {
@@ -23,7 +23,7 @@ interface IActions {
   isAdmin: boolean;
 }
 
-export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
+export const Actions: FC<IActions> = ({ table, isAdmin }) => {
   const dict = useTranslation();
 
   const params = useParams<{ profileUrl: string }>();
@@ -32,7 +32,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const onClick = (event: React.MouseEvent<HTMLElement>) => {
+  const onClick = (event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
