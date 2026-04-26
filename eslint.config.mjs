@@ -52,12 +52,6 @@ export default defineConfig([
 
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/ban-ts-comment": "warn",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        {
-          argsIgnorePattern: "^_",
-        },
-      ],
 
       "prefer-rest-params": "warn",
       "func-names": ["warn", "always"],
