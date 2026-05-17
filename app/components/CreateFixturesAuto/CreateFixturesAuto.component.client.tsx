@@ -12,7 +12,7 @@ import { Box, FormControl, Typography } from "@mui/material";
 import { Participant, User } from "@prisma/client";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 
 interface ICreateFixturesAuto {
   participants: Participant[];
@@ -33,6 +33,7 @@ export const CreateFixturesAuto = ({
     addFixturesAuto,
     null,
   );
+  const wasPendingRef = useRef(false);
 
   const onSelect = (format: TTournamentFormat) => {
     setSelected(format);
@@ -52,12 +53,23 @@ export const CreateFixturesAuto = ({
   }, [participants, rounds, tableId, selected]);
 
   useEffect(() => {
-    if (message === "success" && !isPending) {
+    if (isPending) {
+      wasPendingRef.current = true;
+      return;
+    }
+
+    if (!wasPendingRef.current) {
+      return;
+    }
+
+    wasPendingRef.current = false;
+
+    if (message === "success") {
       router.push(`/${user?.username ?? user?.url}/${tableId}`);
       return;
     }
 
-    if (message === "error" && !isPending) {
+    if (message === "error") {
       showSnackbar(
         `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         true,

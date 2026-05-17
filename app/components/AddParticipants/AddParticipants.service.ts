@@ -7,6 +7,7 @@ import {
   useActionState,
   useCallback,
   useEffect,
+  useRef,
   useState,
   type ChangeEvent,
   type KeyboardEvent,
@@ -32,6 +33,7 @@ export const useAddParticipantsService = ({
     addParticipants,
     null,
   );
+  const wasPendingRef = useRef(false);
 
   const commitDraft = useCallback(() => {
     if (!name.trim()) return;
@@ -61,24 +63,26 @@ export const useAddParticipantsService = ({
   );
 
   useEffect(() => {
-    if (message === "success" && !isPending) {
+    if (isPending) {
+      wasPendingRef.current = true;
+      return;
+    }
+
+    if (!wasPendingRef.current) {
+      return;
+    }
+
+    wasPendingRef.current = false;
+
+    if (message === "success") {
       router.push(`/${user?.username ?? user?.url}/${tableId}`);
       return;
     }
 
-    if (message === "error" && !isPending) {
+    if (message === "error") {
       showSnackbar(
         `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         true,
-        "error",
-      );
-      return;
-    }
-
-    if (isPending) {
-      showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
-        false,
         "error",
       );
     }

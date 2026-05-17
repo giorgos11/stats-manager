@@ -6,7 +6,7 @@ import { IRootDictionary } from "@/types/dictionary";
 import { TFixture } from "@/types/fixtues";
 import { Box, Chip } from "@mui/material";
 import { Participant, User } from "@prisma/client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type TFixtureMode = "auto" | "manual";
 
@@ -28,6 +28,10 @@ export const CreateFixtures = ({
   const isFixturesGenerated = fixtures.length > 0;
   const defaultMode = isFixturesGenerated ? "manual" : "auto";
   const [mode, setMode] = useState<TFixtureMode>(defaultMode);
+
+  useEffect(() => {
+    setMode(defaultMode);
+  }, [defaultMode]);
 
   return (
     <Box
