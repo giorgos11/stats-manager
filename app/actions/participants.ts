@@ -85,8 +85,8 @@ export async function addParticipants(
 
     await prisma.stats.createMany({ data: newParticipantsWithStats });
 
-    revalidateParticipantsByTableId({ tableId });
-    revalidateStatsByTableId({ tableId });
+    await revalidateParticipantsByTableId({ tableId });
+    await revalidateStatsByTableId({ tableId });
     return "success";
   } catch (error) {
     console.error("Error creating table:", error);

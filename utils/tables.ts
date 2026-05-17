@@ -1,6 +1,6 @@
-import { cacheTag, revalidateTag } from "next/cache";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
+import { cacheTag, revalidateTag } from "next/cache";
 
 type TGetUser = {
   profileUrl: string;
@@ -50,7 +50,7 @@ export const getProfileTables = async ({ profileUrl }: TGetUser) => {
  * @param {string} profileUrl - The URL of the profile the current user is visiting.
  */
 export const revalidateProfileTables = async ({ profileUrl }: TGetUser) => {
-  revalidateTag(profileTablesCacheKey(profileUrl), "max");
+  await revalidateTag(profileTablesCacheKey(profileUrl), "max");
 };
 
 type TGetUserTablesById = {
@@ -87,7 +87,7 @@ const getUserTablesById = async ({ userId }: TGetUserTablesById) => {
  */
 export const revalidateUserTablesById = async () => {
   const user = await getUserByClerkID();
-  revalidateTag(userTablesCacheKey(user?.id ?? ""), "max");
+  await revalidateTag(userTablesCacheKey(user?.id ?? ""), "max");
 };
 
 export const getUserTables = async () => {
@@ -133,7 +133,7 @@ export const getTableById = async ({ tableId }: TGetTableById) => {
 };
 
 export const revalidateTableById = async ({ tableId }: TGetTableById) => {
-  revalidateTag(tableByIdCacheKey(tableId), "max");
+  await revalidateTag(tableByIdCacheKey(tableId), "max");
 };
 
 type TGetGroupedTablesById = {
@@ -165,7 +165,7 @@ export const getGroupedTablesById = async ({
 export const revalidateGroupedTablesById = async ({
   tableId,
 }: TGetTableById) => {
-  revalidateTag(groupedTablesByIdCacheKey(tableId), "max");
+  await revalidateTag(groupedTablesByIdCacheKey(tableId), "max");
 };
 
 type TGetTableAndGroupTableById = {
@@ -201,5 +201,5 @@ type TTableAndGroupedTablesById = {
 export const revalidateTableAndGroupedTablesById = async ({
   tableId,
 }: TTableAndGroupedTablesById) => {
-  revalidateTag(tableAndGroupedTablesByIdCacheKey(tableId), "max");
+  await revalidateTag(tableAndGroupedTablesByIdCacheKey(tableId), "max");
 };

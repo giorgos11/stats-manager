@@ -58,7 +58,7 @@ export async function addUsername(
       },
       data: { username },
     });
-    revalidateUserById();
+    await revalidateUserById();
 
     return "success";
   } catch (error) {

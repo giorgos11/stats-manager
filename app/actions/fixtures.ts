@@ -218,8 +218,8 @@ export async function addResults(
 
     await Promise.all(fixturesUpdates);
 
-    revalidateFixturesByTableId({ tableId });
-    revalidateStatsByTableId({ tableId });
+    await revalidateFixturesByTableId({ tableId });
+    await revalidateStatsByTableId({ tableId });
     return "success";
   } catch (error) {
     console.error("Error on fixtures update", error);

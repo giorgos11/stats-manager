@@ -35,21 +35,21 @@ export async function deleteTable(table: Tables) {
         tableId,
       },
     });
-    revalidateStatsByTableId({ tableId });
+    await revalidateStatsByTableId({ tableId });
 
     await prisma.fixtures.deleteMany({
       where: {
         tableId,
       },
     });
-    revalidateFixturesByTableId({ tableId });
+    await revalidateFixturesByTableId({ tableId });
 
     await prisma.participant.deleteMany({
       where: {
         tableId,
       },
     });
-    revalidateParticipantsByTableId({ tableId });
+    await revalidateParticipantsByTableId({ tableId });
 
     await prisma.tables.delete({
       where: {

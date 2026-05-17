@@ -33,7 +33,7 @@ export async function updateStats(updatedRow: TRow): Promise<TRow> {
         stats: data,
       },
     });
-    revalidateStatsByTableId({ tableId: updatedStats.tableId });
+    await revalidateStatsByTableId({ tableId: updatedStats.tableId });
     return updatedRow;
   } catch (error) {
     console.error("Error on updating stats", error);

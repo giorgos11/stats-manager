@@ -51,7 +51,7 @@ export async function addCustomStats(
 
     await Promise.all(statsUpdates);
 
-    revalidateStatsByTableId({ tableId });
+    await revalidateStatsByTableId({ tableId });
 
     return "success";
   } catch (error) {

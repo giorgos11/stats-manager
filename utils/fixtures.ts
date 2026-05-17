@@ -32,7 +32,7 @@ export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
 export const revalidateFixturesByTableId = async ({
   tableId,
 }: TFixturesByTableId) => {
-  revalidateTag(fixturesByTableIdCacheKey(tableId), "max");
+  await revalidateTag(fixturesByTableIdCacheKey(tableId), "max");
 };
 
 type TFixturesById = {
@@ -58,5 +58,5 @@ export const getFixtureById = async ({ id }: TFixturesById) => {
 };
 
 export const revalidateFixturesById = async ({ id }: TFixturesById) => {
-  revalidateTag(fixturesByIdCacheKey(id), "max");
+  await revalidateTag(fixturesByIdCacheKey(id), "max");
 };
