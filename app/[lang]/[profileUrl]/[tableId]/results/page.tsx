@@ -7,6 +7,7 @@ import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getIsAdmin } from "@/utils/users";
 import { Box, Button, Typography } from "@mui/material";
+import { Fixtures } from "@prisma/client";
 
 interface IResults {
   params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;
@@ -63,13 +64,14 @@ export default async function Results({ params }: IResults) {
             sx={{
               fontWeight: 500,
               textAlign: "center",
-              padding: "16px"
-            }}>
+              padding: "16px",
+            }}
+          >
             {dict.results.add}
           </Typography>
           <SuspenseWithLoader>
             <AddResults
-              upcomingFixtures={upcomingFixtures}
+              upcomingFixtures={upcomingFixtures as Fixtures[]}
               participants={participants}
               tableId={tableId}
             />
@@ -84,13 +86,17 @@ export default async function Results({ params }: IResults) {
               fontWeight: 500,
               textAlign: "center",
               padding: "16px",
-              marginTop: "24px"
-            }}>
+              marginTop: "24px",
+            }}
+          >
             {dict.results.view}
           </Typography>
 
           <SuspenseWithLoader>
-            <ViewResults participants={participants} fixtures={pastFixtures} />
+            <ViewResults
+              participants={participants}
+              fixtures={pastFixtures as Fixtures[]}
+            />
           </SuspenseWithLoader>
         </>
       )}
