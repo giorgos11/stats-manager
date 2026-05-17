@@ -1,10 +1,15 @@
 "use server";
 
+import {
+  generateRoundRobinFixtures,
+  TRoundRobinRounds,
+} from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
 import { TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import { getFixtureById, revalidateFixturesByTableId } from "@/utils/fixtures";
+import { getParticipantsByTableId } from "@/utils/participants";
 import {
   getStatsByTableId,
   getUpdatedStats,
@@ -51,6 +56,67 @@ export async function addFixture(
     return "success";
   } catch (error) {
     console.error("Error creating fixture:", error);
+    return "error";
+  }
+}
+
+export async function addFixturesAuto(
+  _currentState: string | null,
+  formData: FormData,
+) {
+  const tableId = formData.get("tableId") as string;
+  const rounds = Number(formData.get("rounds")) as TRoundRobinRounds;
+
+  const user = await getUserByClerkID();
+  if (!user) {
+    throw new Error("User don't found");
+  }
+
+  const tables = await getUserTables();
+  const isTableOwner = !!tables.find((table) => table.id === tableId);
+
+  if (!isTableOwner) {
+    console.error("Not table owner");
+    throw new Error("Not table owner");
+  }
+
+  if (rounds !== 1 && rounds !== 2) {
+    return "error";
+  }
+
+  try {
+    const existingFixturesCount = await prisma.fixtures.count({
+      where: { tableId },
+    });
+
+    if (existingFixturesCount > 0) {
+      return "error";
+    }
+
+    const participants = await getParticipantsByTableId({ tableId });
+
+    if (participants.length < 2) {
+      return "error";
+    }
+
+    const fixtures = generateRoundRobinFixtures({
+      participants,
+      tableId,
+      rounds,
+    });
+
+    await prisma.fixtures.createMany({
+      data: fixtures.map(({ homeTeamId, awayTeamId }) => ({
+        homeTeamId,
+        awayTeamId,
+        tableId,
+      })),
+    });
+
+    await revalidateFixturesByTableId({ tableId });
+    return "success";
+  } catch (error) {
+    console.error("Error creating fixtures:", error);
     return "error";
   }
 }
