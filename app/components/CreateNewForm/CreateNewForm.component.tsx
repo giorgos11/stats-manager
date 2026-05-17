@@ -1,4 +1,5 @@
 import { createTable } from "@/app/actions/create";
+import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { p14 } from "@/constants/css";
 import { supportedTypes } from "@/constants/tableTypes";
 import { IRootDictionary } from "@/types/dictionary";
@@ -13,7 +14,6 @@ import {
   TextField,
   Tooltip,
 } from "@mui/material";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 
 interface ICreateNewForm {
   defaultType?: TTableType;
@@ -42,6 +42,7 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
             labelId="type"
             label={`${dict.create.new.type} *`}
             defaultValue={defaultType ?? ""}
+            disabled={!!defaultType}
             required
           >
             {supportedTypes.map((type) => (
