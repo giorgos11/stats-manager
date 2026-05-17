@@ -7,7 +7,6 @@ import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.compone
 import { TournamentFormatOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
 import { TTournamentFormat } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.service";
 import { UpcomingFixture } from "@/app/components/UpcomingFixture/UpcomingFixture.component";
-import { redirectDelay } from "@/constants/redirections";
 import { IRootDictionary } from "@/types/dictionary";
 import { Box, FormControl, Typography } from "@mui/material";
 import { Participant, User } from "@prisma/client";
@@ -66,9 +65,7 @@ export const CreateFixturesAuto = ({
     wasPendingRef.current = false;
 
     if (message === "success") {
-      setTimeout(() => {
-        router.push(`/${user?.username ?? user?.url}/${tableId}`);
-      }, redirectDelay);
+      router.push(`/${user?.username ?? user?.url}/${tableId}`);
       return;
     }
 

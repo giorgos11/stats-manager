@@ -1,6 +1,5 @@
 "use server";
 
-import { redirectDelay } from "@/constants/redirections";
 import { supportedTypes } from "@/constants/tableTypes";
 import { TTableType } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
@@ -65,10 +64,8 @@ export async function createTable(formData: FormData) {
     console.error("Error creating table:", error);
     throw new Error("Failed to create the table. Please try again.");
   }
-  setTimeout(() => {
-    redirect(
-      `${user.username ?? user.url}/${table.id}/participants`,
-      RedirectType.push,
-    );
-  }, redirectDelay);
+  redirect(
+    `${user.username ?? user.url}/${table.id}/participants`,
+    RedirectType.push,
+  );
 }
