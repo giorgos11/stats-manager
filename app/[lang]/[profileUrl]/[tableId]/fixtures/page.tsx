@@ -1,5 +1,5 @@
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { CreateFixtures } from "@/app/components/CreateFixtures/CreateFixtures.component.clinet";
+import { CreateFixtures } from "@/app/components/CreateFixtures/CreateFixtures.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { UpcomingFixtures } from "@/app/components/UpcomingFixtures/UpcomingFixtures.component";
@@ -86,6 +86,7 @@ export default async function Fixtures({ params }: IFixtures) {
           participants={participants}
           tableId={tableId}
           dict={dict}
+          user={user}
         />
       </SuspenseWithLoader>
       <SuspenseWithLoader>

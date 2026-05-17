@@ -1,6 +1,7 @@
 "use client";
 
 import { deleteTable } from "@/app/actions/deleteTable";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
   Box,
@@ -16,7 +17,6 @@ import { Tables } from "@prisma/client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState, type FC, type MouseEvent } from "react";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IActions {
   table: Tables;
@@ -94,7 +94,7 @@ export const Actions: FC<IActions> = ({ table, isAdmin }) => {
         )}
         {isAdmin && (
           <MenuItem onClick={onDelete}>
-            <Typography variant="body2" color={red[500]}>
+            <Typography variant="body2" sx={{ color: red[500] }}>
               {dict.delete}
             </Typography>
           </MenuItem>

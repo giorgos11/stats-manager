@@ -9,7 +9,7 @@ import { TTournamentFormat } from "@/app/components/TournamentFormatOptions/Tour
 import { UpcomingFixture } from "@/app/components/UpcomingFixture/UpcomingFixture.component";
 import { IRootDictionary } from "@/types/dictionary";
 import { Box, FormControl, Typography } from "@mui/material";
-import { Participant } from "@prisma/client";
+import { Participant, User } from "@prisma/client";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useMemo, useState } from "react";
@@ -18,11 +18,13 @@ interface ICreateFixturesAuto {
   participants: Participant[];
   tableId: string;
   dict: IRootDictionary;
+  user: User;
 }
 export const CreateFixturesAuto = ({
   participants,
   tableId,
   dict,
+  user,
 }: ICreateFixturesAuto) => {
   const router = useRouter();
   const { showSnackbar } = useSnackbar();
@@ -51,12 +53,7 @@ export const CreateFixturesAuto = ({
 
   useEffect(() => {
     if (message === "success" && !isPending) {
-      router.refresh();
-      showSnackbar(
-        dict.fixtures.createdSuccessfully || "Fixtures created successfully",
-        false,
-        "success",
-      );
+      router.push(`/${user?.username ?? user?.url}/${tableId}`);
       return;
     }
 
@@ -74,7 +71,9 @@ export const CreateFixturesAuto = ({
     showSnackbar,
     dict.errorMessages.somethingWentWrong,
     dict.errorMessages.tryAgain,
-    dict.fixtures.createdSuccessfully,
+    user?.username,
+    user?.url,
+    tableId,
   ]);
 
   return (

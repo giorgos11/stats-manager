@@ -1,4 +1,6 @@
 import { addParticipants } from "@/app/actions/participants";
+import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import { User } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import {
@@ -9,8 +11,6 @@ import {
   type ChangeEvent,
   type KeyboardEvent,
 } from "react";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IAddParticipantsService {
   tableId: string;
@@ -62,7 +62,7 @@ export const useAddParticipantsService = ({
 
   useEffect(() => {
     if (message === "success" && !isPending) {
-      router.push(`/${user.username ?? user.url}/${tableId}`);
+      router.push(`/${user?.username ?? user?.url}/${tableId}`);
       return;
     }
 
@@ -88,8 +88,8 @@ export const useAddParticipantsService = ({
     router,
     showSnackbar,
     tableId,
-    user.username,
-    user.url,
+    user?.username,
+    user?.url,
     dict.errorMessages.somethingWentWrong,
     dict.errorMessages.tryAgain,
   ]);
