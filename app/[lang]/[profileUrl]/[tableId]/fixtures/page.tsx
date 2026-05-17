@@ -27,7 +27,7 @@ export default async function Fixtures({ params }: IFixtures) {
             href={`/${profileUrl}`}
             variant="contained"
           >
-            {dict.errorMessages.returnToHomepage}
+            {dict.errorMessages.return}
           </Button>
         </ErrorHandler>
       </SuspenseWithLoader>

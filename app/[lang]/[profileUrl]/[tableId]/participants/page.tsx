@@ -39,7 +39,7 @@ export default async function Participants({ params }: IParticipants) {
             href={`/${profileUrl}`}
             variant="contained"
           >
-            {dict.errorMessages.returnToHomepage}
+            {dict.errorMessages.return}
           </Button>
         </ErrorHandler>
       </SuspenseWithLoader>
@@ -71,8 +71,9 @@ export default async function Participants({ params }: IParticipants) {
         sx={{
           fontWeight: 500,
           textAlign: "center",
-          padding: "16px"
-        }}>
+          padding: "16px",
+        }}
+      >
         {dict.participants.title}
       </Typography>
       <SuspenseWithLoader>

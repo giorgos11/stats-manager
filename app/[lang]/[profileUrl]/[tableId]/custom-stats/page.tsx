@@ -25,7 +25,7 @@ export default async function CustomStats({ params }: ICustomStats) {
             href={`/${profileUrl}`}
             variant="contained"
           >
-            {dict.errorMessages.returnToHomepage}
+            {dict.errorMessages.return}
           </Button>
         </ErrorHandler>
       </SuspenseWithLoader>
@@ -84,8 +84,9 @@ export default async function CustomStats({ params }: ICustomStats) {
         sx={{
           fontWeight: 500,
           textAlign: "center",
-          padding: "16px"
-        }}>
+          padding: "16px",
+        }}
+      >
         {dict.stats.title}
       </Typography>
       <SuspenseWithLoader>
