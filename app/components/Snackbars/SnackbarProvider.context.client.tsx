@@ -7,20 +7,22 @@ import {
   SetStateAction,
   useContext,
   useState,
+  type FC,
+  type ReactNode,
 } from "react";
 
-type SeverityI = AlertProps["severity"];
+type TSnackbarSeverity = AlertProps["severity"];
 
-export interface SnackbarContextI {
+export interface ISnackbarContext {
   isOpen: boolean;
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   message: string;
   setMessage: Dispatch<SetStateAction<string>>;
-  severity: SeverityI;
-  setSeverity: Dispatch<SetStateAction<SeverityI>>;
+  severity: TSnackbarSeverity;
+  setSeverity: Dispatch<SetStateAction<TSnackbarSeverity>>;
 }
 
-const SnackbarContext = createContext<SnackbarContextI | undefined>(undefined);
+const SnackbarContext = createContext<ISnackbarContext | undefined>(undefined);
 
 export const useSnackbarContext = () => {
   const snackbarContext = useContext(SnackbarContext);
@@ -32,16 +34,14 @@ export const useSnackbarContext = () => {
   return snackbarContext;
 };
 
-export interface SnackbarProviderProps {
-  children: React.ReactNode;
+export interface ISnackbarProviderProps {
+  children: ReactNode;
 }
 
-export const SnackbarProvider: React.FC<SnackbarProviderProps> = ({
-  children,
-}) => {
+export const SnackbarProvider: FC<ISnackbarProviderProps> = ({ children }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
-  const [severity, setSeverity] = useState<SeverityI>("success");
+  const [severity, setSeverity] = useState<TSnackbarSeverity>("success");
 
   const onClose = () => setIsOpen(false);
 

@@ -1,7 +1,7 @@
 "use client";
 import { Button, CircularProgress } from "@mui/material";
 import { useFormStatus } from "react-dom";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface ISubmitButton {
   disabled?: boolean;

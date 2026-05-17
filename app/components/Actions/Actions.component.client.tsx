@@ -1,6 +1,7 @@
 "use client";
 
 import { deleteTable } from "@/app/actions/deleteTable";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
   Box,
@@ -15,15 +16,14 @@ import { red } from "@mui/material/colors";
 import { Tables } from "@prisma/client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import React, { useState } from "react";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useState, type FC, type MouseEvent } from "react";
 
 interface IActions {
   table: Tables;
   isAdmin: boolean;
 }
 
-export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
+export const Actions: FC<IActions> = ({ table, isAdmin }) => {
   const dict = useTranslation();
 
   const params = useParams<{ profileUrl: string }>();
@@ -32,7 +32,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const onClick = (event: React.MouseEvent<HTMLElement>) => {
+  const onClick = (event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -94,7 +94,7 @@ export const Actions: React.FC<IActions> = ({ table, isAdmin }) => {
         )}
         {isAdmin && (
           <MenuItem onClick={onDelete}>
-            <Typography variant="body2" color={red[500]}>
+            <Typography variant="body2" sx={{ color: red[500] }}>
               {dict.delete}
             </Typography>
           </MenuItem>

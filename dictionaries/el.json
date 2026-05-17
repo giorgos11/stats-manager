@@ -130,7 +130,28 @@
     "homeTeam": "Αντίπαλος 1",
     "awayTeam": "Αντίπαλος 2",
     "label": "Αγωνιστικές",
-    "createdSuccessfully": "Η αγωνιστική δημιουργήθηκε επιτυχώς!"
+    "createdSuccessfully": "Η αγωνιστική δημιουργήθηκε επιτυχώς!",
+    "generateFromFormat": "Αυτόματα",
+    "addManually": "Χειροκίνητα",
+    "previewFixtures": "Προεπισκόπηση αγωνιστικών",
+    "tournamentFormats": {
+      "roundRobin": {
+        "title": "Όλοι εναντίον όλων",
+        "description": "Κάθε ομάδα παίζει μία φορά με κάθε άλλη"
+      },
+      "twoRounds": {
+        "title": "Όλοι εναντίον όλων (2 γύροι)",
+        "description": "Κάθε ομάδα παίζει μία φορά με κάθε άλλη σε δύο γύρους"
+      },
+      "singleElim": {
+        "title": "Μονός αποκλεισμός",
+        "description": "Ένα αποτέλεσμα ήττας και αποκλείεσαι"
+      },
+      "doubleElim": {
+        "title": "Διπλός αποκλεισμός",
+        "description": "Κατάταξη με δύο ομίλους επιβίωσης"
+      }
+    }
   },
   "results": {
     "add": "Προσθήκη αποτελεσμάτων",

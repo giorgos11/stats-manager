@@ -2,7 +2,7 @@
 
 import { addCustomStats } from "@/app/actions/addCustomStats";
 import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import {
   Box,
   Button,
@@ -17,8 +17,8 @@ import { User } from "@prisma/client";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
-import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IAddCustomStats {
   tableId: string;

@@ -7,7 +7,7 @@ export const dictionaries = {
 };
 
 export type TLocale = keyof typeof dictionaries;
-export type Dictionary = Awaited<ReturnType<(typeof dictionaries)[TLocale]>>;
+export type TDictionary = Awaited<ReturnType<(typeof dictionaries)[TLocale]>>;
 
 export async function getDictionary(locale: TLocale = "en") {
   return dictionaries[locale]();

@@ -1,10 +1,11 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
+import type { ReactNode } from "react";
 
 interface IErrorHandler {
   message: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 export const ErrorHandler = ({ message, children }: IErrorHandler) => {
@@ -20,12 +21,13 @@ export const ErrorHandler = ({ message, children }: IErrorHandler) => {
     >
       <Typography
         variant="body1"
-        maxWidth={360}
-        sx={{ textAlign: "center", textWrap: "balance" }}
-      >
+        sx={{
+          maxWidth: 360,
+          textAlign: "center",
+          textWrap: "balance"
+        }}>
         {message}
       </Typography>
-
       {children}
     </Box>
   );

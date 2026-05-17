@@ -2,8 +2,8 @@ import { columnsPerType } from "@/constants/tableColumns";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { cacheTag, revalidateTag } from "next/cache";
-import { getColumnValue } from "./columns";
-import { prisma } from "./db";
+import { getColumnValue } from "@/utils/columns";
+import { prisma } from "@/utils/db";
 
 type TStatsByTableId = {
   tableId: string;

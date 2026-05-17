@@ -13,7 +13,7 @@ import {
   TextField,
   Tooltip,
 } from "@mui/material";
-import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
+import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 
 interface ICreateNewForm {
   defaultType?: TTableType;

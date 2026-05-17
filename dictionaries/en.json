@@ -127,7 +127,28 @@
     "homeTeam": "Opponent 1",
     "awayTeam": "Opponent 2",
     "label": "Fixtures",
-    "createdSuccessfully": "Fixture created successfully!"
+    "createdSuccessfully": "Fixture created successfully!",
+    "generateFromFormat": "Auto-generate",
+    "addManually": "Add manually",
+    "previewFixtures": "Preview fixtures",
+    "tournamentFormats": {
+      "roundRobin": {
+        "title": "Round Robin",
+        "description": "Every team plays each other"
+      },
+      "twoRounds": {
+        "title": "Round Robin (2 rounds)",
+        "description": "Every team plays each other twice"
+      },
+      "singleElim": {
+        "title": "Single elim.",
+        "description": "One loss and you're out"
+      },
+      "doubleElim": {
+        "title": "Double elim.",
+        "description": "Two-bracket survival"
+      }
+    }
   },
   "results": {
     "add": "Add Result",

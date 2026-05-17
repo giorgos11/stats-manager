@@ -2,7 +2,7 @@ import { IRootDictionary } from "@/types/dictionary";
 import { getProfileTables } from "@/utils/tables";
 import { Box } from "@mui/material";
 import { Fragment } from "react";
-import { TableCard } from "../TableCard/TableCard.component";
+import { TableCard } from "@/app/components/TableCard/TableCard.component";
 
 interface IProfileTables {
   profileUrl: string;

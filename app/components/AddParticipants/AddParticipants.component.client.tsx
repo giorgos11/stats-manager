@@ -12,10 +12,10 @@ import {
 } from "@mui/material";
 import { User } from "@prisma/client";
 import Form from "next/form";
-import { ParticipantCard } from "../ParticipantCard/ParticipantCard.component";
-import { ParticipantCardDeleteAction } from "../ParticipantCard/ParticipantCardDeleteAction.component.client";
-import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { ParticipantCard } from "@/app/components/ParticipantCard/ParticipantCard.component";
+import { ParticipantCardDeleteAction } from "@/app/components/ParticipantCard/ParticipantCardDeleteAction.component.client";
+import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import {
   addParticipantsAddButtonSx,
   addParticipantsFormControlSx,
@@ -24,8 +24,8 @@ import {
   addParticipantsRosterHeaderStackSx,
   addParticipantsRootSx,
   getAddParticipantsRosterListStackSx,
-} from "./AddParticipants.styles";
-import { useAddParticipantsService } from "./AddParticipants.service";
+} from "@/app/components/AddParticipants/AddParticipants.styles";
+import { useAddParticipantsService } from "@/app/components/AddParticipants/AddParticipants.service";
 
 interface IAddParticipants {
   tableId: string;
@@ -83,14 +83,18 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
 
           <Stack
             direction="row"
-            alignItems="baseline"
-            justifyContent="space-between"
-            sx={addParticipantsRosterHeaderStackSx}
-          >
-            <Typography component="span" variant="h6" fontWeight={600}>
+            sx={[{
+              alignItems: "baseline",
+              justifyContent: "space-between"
+            }, ...(Array.isArray(addParticipantsRosterHeaderStackSx) ? addParticipantsRosterHeaderStackSx : [addParticipantsRosterHeaderStackSx])]}>
+            <Typography component="span" variant="h6" sx={{
+              fontWeight: 600
+            }}>
               {dict.participants.yourRoster}
             </Typography>
-            <Typography variant="h6" fontWeight={700} color="primary">
+            <Typography variant="h6" color="primary" sx={{
+              fontWeight: 700
+            }}>
               {participants.length}
             </Typography>
           </Stack>

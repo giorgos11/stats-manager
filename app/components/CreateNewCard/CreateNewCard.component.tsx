@@ -4,7 +4,7 @@ import { IRootDictionary } from "@/types/dictionary";
 import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import { Box, Card, Typography } from "@mui/material";
 import Link from "next/link";
-import { TableTypeIcon } from "../TableTypeIcon/TableTypeIcon.component";
+import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
 
 interface ICreateNewCard {
   tableType: TTableType;

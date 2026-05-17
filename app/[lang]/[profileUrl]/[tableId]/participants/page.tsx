@@ -67,11 +67,12 @@ export default async function Participants({ params }: IParticipants) {
       }}
     >
       <Typography
-        fontWeight={500}
         variant="body1"
-        textAlign="center"
-        padding="16px"
-      >
+        sx={{
+          fontWeight: 500,
+          textAlign: "center",
+          padding: "16px"
+        }}>
         {dict.participants.title}
       </Typography>
       <SuspenseWithLoader>

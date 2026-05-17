@@ -1,6 +1,6 @@
 import { mappedErrors } from "@/constants/errors";
 import { Box, Button, Typography } from "@mui/material";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IDefaultError {
   onClick: () => void;
@@ -23,11 +23,15 @@ export const DefaultError = ({ onClick, message }: IDefaultError) => {
         padding: "16px",
       }}
     >
-      <Typography variant="body1" textAlign="center">
+      <Typography variant="body1" sx={{
+        textAlign: "center"
+      }}>
         {dict.errorMessages.somethingWentWrong}
       </Typography>
       {showMessage && (
-        <Typography variant="body2" textAlign="center">
+        <Typography variant="body2" sx={{
+          textAlign: "center"
+        }}>
           {dict[message as keyof typeof dict] as string}
         </Typography>
       )}

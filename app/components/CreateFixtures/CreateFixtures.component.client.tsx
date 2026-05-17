@@ -1,114 +1,88 @@
 "use client";
 
-import { addFixture } from "@/app/actions/fixtures";
-import { p14 } from "@/constants/css";
+import { CreateFixturesAuto } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.component.client";
+import { CreateFixturesManual } from "@/app/components/CreateFixturesManual/CreateFixturesManual.component.client";
 import { IRootDictionary } from "@/types/dictionary";
-import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
-import { Participant } from "@prisma/client";
-import Form from "next/form";
-import { useRouter } from "next/navigation";
-import { useActionState, useEffect } from "react";
-import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
-import { SubmitButton } from "../SubmitButton/SubmitButton.component.client";
+import { TFixture } from "@/types/fixtues";
+import { Box, Chip } from "@mui/material";
+import { Participant, User } from "@prisma/client";
+import { useEffect, useState } from "react";
+
+type TFixtureMode = "auto" | "manual";
 
 interface ICreateFixtures {
+  fixtures: TFixture[];
   participants: Participant[];
   tableId: string;
   dict: IRootDictionary;
+  user: User;
 }
 
 export const CreateFixtures = ({
+  fixtures,
   participants,
   tableId,
   dict,
+  user,
 }: ICreateFixtures) => {
-  const router = useRouter();
-  const { showSnackbar } = useSnackbar();
-
-  const [message, formAction, isPending] = useActionState(addFixture, null);
+  const isFixturesGenerated = fixtures.length > 0;
+  const defaultMode = isFixturesGenerated ? "manual" : "auto";
+  const [mode, setMode] = useState<TFixtureMode>(defaultMode);
 
   useEffect(() => {
-    if (message === "success" && !isPending) {
-      router.refresh();
-      showSnackbar(
-        dict.fixtures.createdSuccessfully || "Fixture created successfully",
-        false,
-        "success",
-      );
-      return;
-    }
-
-    if (message === "error" && !isPending) {
-      showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
-        true,
-        "error",
-      );
-      return;
-    }
-  }, [
-    isPending,
-    message,
-    router,
-    showSnackbar,
-    dict.errorMessages.somethingWentWrong,
-    dict.errorMessages.tryAgain,
-    dict.fixtures.createdSuccessfully,
-  ]);
+    setMode(defaultMode);
+  }, [defaultMode]);
 
   return (
-    <Form action={formAction}>
-      <FormControl
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 2,
+        width: "100%",
+      }}
+    >
+      <Box
+        role="group"
+        aria-label={dict.fixtures.create}
         sx={{
           display: "flex",
-          flexDirection: "column",
-          gap: "16px",
-          width: "300px",
+          flexWrap: "wrap",
+          gap: 1,
+          justifyContent: "center",
         }}
       >
-        <input type="hidden" name="tableId" value={tableId} />
-        <FormControl>
-          <InputLabel id="homeTeam">{`${dict.fixtures.homeTeam} *`}</InputLabel>
-          <Select
-            name="homeTeam"
-            labelId="homeTeam"
-            label={`${dict.fixtures.homeTeam} *`}
-            defaultValue=""
-            required
-          >
-            {participants.map((participant) => (
-              <MenuItem
-                key={participant.id}
-                sx={{ fontSize: p14 }}
-                value={participant.id}
-              >
-                {participant.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <FormControl>
-          <InputLabel id="awayTeam">{`${dict.fixtures.awayTeam} *`}</InputLabel>
-          <Select
-            name="awayTeam"
-            labelId="awayTeam"
-            label={`${dict.fixtures.awayTeam} *`}
-            defaultValue=""
-            required
-          >
-            {participants.map((participant) => (
-              <MenuItem
-                key={participant.id}
-                sx={{ fontSize: p14 }}
-                value={participant.id}
-              >
-                {participant.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <SubmitButton />
-      </FormControl>
-    </Form>
+        <Chip
+          label={dict.fixtures.generateFromFormat}
+          onClick={() => setMode("auto")}
+          color={mode === "auto" ? "primary" : "default"}
+          variant={mode === "auto" ? "filled" : "outlined"}
+          aria-pressed={mode === "auto"}
+          disabled={isFixturesGenerated}
+        />
+        <Chip
+          label={dict.fixtures.addManually}
+          onClick={() => setMode("manual")}
+          color={mode === "manual" ? "primary" : "default"}
+          variant={mode === "manual" ? "filled" : "outlined"}
+          aria-pressed={mode === "manual"}
+        />
+      </Box>
+      {mode === "auto" ? (
+        <CreateFixturesAuto
+          participants={participants}
+          tableId={tableId}
+          dict={dict}
+          user={user}
+        />
+      ) : (
+        <CreateFixturesManual
+          participants={participants}
+          tableId={tableId}
+          dict={dict}
+        />
+      )}
+    </Box>
   );
 };

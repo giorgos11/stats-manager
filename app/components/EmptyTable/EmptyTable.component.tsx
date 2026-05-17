@@ -1,5 +1,5 @@
 import { Box, Button, Tooltip, Typography } from "@mui/material";
-import { ErrorHandler } from "../ErrorHandler/ErrorHandler.component";
+import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 
 interface IEmptyTable {
   title: string;

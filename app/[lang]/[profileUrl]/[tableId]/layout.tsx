@@ -1,5 +1,6 @@
 import { getAllTables } from "@/utils/tables";
-import { dictionaryCodes } from "../../dictionaries";
+import type { ReactNode } from "react";
+import { dictionaryCodes } from "@/app/[lang]/dictionaries";
 
 export async function generateStaticParams() {
   const tables = await getAllTables();
@@ -21,7 +22,7 @@ export async function generateStaticParams() {
   );
 }
 interface ITableIdLayout {
-  children: React.ReactNode;
+  children: ReactNode;
   params: Promise<{ profileUrl: string; lang: string; tableId: string }>;
 }
 

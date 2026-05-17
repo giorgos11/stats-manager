@@ -6,7 +6,7 @@ import { getTableAndGroupedTablesById } from "@/utils/tables";
 import { getIsAdmin } from "@/utils/users";
 import { Box, Button } from "@mui/material";
 import { Fragment } from "react";
-import { getDictionary, TLocale } from "../../dictionaries";
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 
 interface ITableView {
   params: Promise<{ profileUrl: string; tableId: string; lang: TLocale }>;

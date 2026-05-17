@@ -1,15 +1,16 @@
 import { elGR, enUS } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CssBaseline, ThemeProvider } from "@mui/material";
+import type { ReactNode } from "react";
 
-import "./globals.css";
+import "@/app/[lang]/globals.css";
 
 import theme from "@/theme/theme.constants.client";
-import { Header } from "../components/Header/Header.component";
-import { SnackbarProvider } from "../components/Snackbars/SnackbarProvider.context.client";
-import { SuspenseWithLoader } from "../components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { TranslationProvider } from "../components/TranslationProvider/TranslationProvider.context";
-import { dictionaryCodes, getDictionary, TLocale } from "./dictionaries";
+import { Header } from "@/app/components/Header/Header.component";
+import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { TranslationProvider } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import { dictionaryCodes, getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 
 const clerkLocaleMap = {
   en: enUS,
@@ -17,7 +18,7 @@ const clerkLocaleMap = {
 };
 
 interface IRootLayout {
-  children: React.ReactNode;
+  children: ReactNode;
   params: Promise<{ lang: string }>;
 }
 

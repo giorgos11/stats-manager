@@ -1,9 +1,17 @@
 import { addParticipants } from "@/app/actions/participants";
+import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import { User } from "@prisma/client";
 import { useRouter } from "next/navigation";
-import { useActionState, useCallback, useEffect, useState } from "react";
-import { useSnackbar } from "../Snackbars/useSnackbar.hook.client";
-import { useTranslation } from "../TranslationProvider/TranslationProvider.context";
+import {
+  useActionState,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from "react";
 
 interface IAddParticipantsService {
   tableId: string;
@@ -25,6 +33,7 @@ export const useAddParticipantsService = ({
     addParticipants,
     null,
   );
+  const wasPendingRef = useRef(false);
 
   const commitDraft = useCallback(() => {
     if (!name.trim()) return;
@@ -37,14 +46,14 @@ export const useAddParticipantsService = ({
   }, []);
 
   const onChangeParticipantName = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
+    (e: ChangeEvent<HTMLInputElement>) => {
       setName(e.target.value);
     },
     [],
   );
 
   const handleKeyDownParticipantName = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
+    (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter") {
         e.preventDefault();
         commitDraft();
@@ -54,24 +63,26 @@ export const useAddParticipantsService = ({
   );
 
   useEffect(() => {
-    if (message === "success" && !isPending) {
-      router.push(`/${user.username ?? user.url}/${tableId}`);
+    if (isPending) {
+      wasPendingRef.current = true;
       return;
     }
 
-    if (message === "error" && !isPending) {
+    if (!wasPendingRef.current) {
+      return;
+    }
+
+    wasPendingRef.current = false;
+
+    if (message === "success") {
+      router.push(`/${user?.username ?? user?.url}/${tableId}`);
+      return;
+    }
+
+    if (message === "error") {
       showSnackbar(
         `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         true,
-        "error",
-      );
-      return;
-    }
-
-    if (isPending) {
-      showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
-        false,
         "error",
       );
     }
@@ -81,8 +92,8 @@ export const useAddParticipantsService = ({
     router,
     showSnackbar,
     tableId,
-    user.username,
-    user.url,
+    user?.username,
+    user?.url,
     dict.errorMessages.somethingWentWrong,
     dict.errorMessages.tryAgain,
   ]);

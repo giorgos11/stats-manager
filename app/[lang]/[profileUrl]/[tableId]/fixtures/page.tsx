@@ -4,6 +4,7 @@ import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.compone
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { UpcomingFixtures } from "@/app/components/UpcomingFixtures/UpcomingFixtures.component";
 import { getUserByClerkID } from "@/utils/auth";
+import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { Box, Button, Typography } from "@mui/material";
 
@@ -58,6 +59,7 @@ export default async function Fixtures({ params }: IFixtures) {
   }
 
   const participants = await getParticipantsByTableId({ tableId });
+  const fixtures = await getFixturesByTableId({ tableId });
 
   return (
     <Box
@@ -69,22 +71,24 @@ export default async function Fixtures({ params }: IFixtures) {
       }}
     >
       <Typography
-        fontWeight={500}
         variant="body1"
-        textAlign="center"
-        padding="16px"
+        sx={{
+          fontWeight: 500,
+          textAlign: "center",
+          padding: "16px",
+        }}
       >
         {dict.fixtures.create}
       </Typography>
-
       <SuspenseWithLoader>
         <CreateFixtures
+          fixtures={fixtures}
           participants={participants}
           tableId={tableId}
           dict={dict}
+          user={user}
         />
       </SuspenseWithLoader>
-
       <SuspenseWithLoader>
         <UpcomingFixtures
           participants={participants}
