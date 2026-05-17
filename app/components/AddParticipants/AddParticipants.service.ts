@@ -1,6 +1,7 @@
 import { addParticipants } from "@/app/actions/participants";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import { redirectDelay } from "@/constants/redirections";
 import { User } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import {
@@ -75,7 +76,9 @@ export const useAddParticipantsService = ({
     wasPendingRef.current = false;
 
     if (message === "success") {
-      router.push(`/${user?.username ?? user?.url}/${tableId}`);
+      setTimeout(() => {
+        router.push(`/${user?.username ?? user?.url}/${tableId}`);
+      }, redirectDelay);
       return;
     }
 
