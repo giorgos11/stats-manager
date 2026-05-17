@@ -13,7 +13,6 @@ import {
   revalidateUserTablesById,
 } from "@/utils/tables";
 import { Tables } from "@prisma/client";
-import { redirect } from "next/navigation";
 
 export async function deleteTable(table: Tables) {
   const tableId = table.id;
@@ -66,5 +65,5 @@ export async function deleteTable(table: Tables) {
     console.error("Error deleting table:", error);
     throw new Error("Error deleting table");
   }
-  redirect(`/${user.url}`);
+  return { success: true };
 }

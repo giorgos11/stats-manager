@@ -15,7 +15,7 @@ import {
 import { red } from "@mui/material/colors";
 import { Tables } from "@prisma/client";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useState, type FC, type MouseEvent } from "react";
 
 interface IActions {
@@ -25,7 +25,7 @@ interface IActions {
 
 export const Actions: FC<IActions> = ({ table, isAdmin }) => {
   const dict = useTranslation();
-
+  const router = useRouter();
   const params = useParams<{ profileUrl: string }>();
   const { profileUrl } = params;
   const prefixUrl = `/${profileUrl}/${table.id}`;
@@ -49,7 +49,11 @@ export const Actions: FC<IActions> = ({ table, isAdmin }) => {
   };
 
   const onConfirm = async () => {
-    deleteTable(table);
+    const result = await deleteTable(table);
+    if (result.success) {
+      onCloseModal();
+      router.refresh();
+    }
   };
 
   if (!isAdmin && table.type === "custom") return null;
