@@ -182,6 +182,7 @@ export interface IFixtures {
   previewFixtures: string;
   tournamentFormats: {
     roundRobin: ITournamentFormatLabels;
+    twoRounds: ITournamentFormatLabels;
     singleElim: ITournamentFormatLabels;
     doubleElim: ITournamentFormatLabels;
   };

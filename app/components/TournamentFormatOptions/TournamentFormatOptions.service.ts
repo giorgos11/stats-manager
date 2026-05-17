@@ -1,7 +1,11 @@
 import { optionsIconsMap } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
 import { IRootDictionary } from "@/types/dictionary";
 
-type TTournamentFormat = "roundRobin" | "singleElim" | "doubleElim";
+export type TTournamentFormat =
+  | "roundRobin"
+  | "twoRounds"
+  | "singleElim"
+  | "doubleElim";
 
 export type TOption = {
   id: TTournamentFormat;
@@ -10,7 +14,7 @@ export type TOption = {
   Icon: (typeof optionsIconsMap)[keyof typeof optionsIconsMap];
 };
 
-const availableFormats: TTournamentFormat[] = ["roundRobin"];
+const availableFormats: TTournamentFormat[] = ["roundRobin", "twoRounds"];
 
 export const getOptions = (dict: IRootDictionary): TOption[] => {
   const { tournamentFormats } = dict.fixtures;

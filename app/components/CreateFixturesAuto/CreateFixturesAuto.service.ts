@@ -1,14 +1,18 @@
 import { TFixture } from "@/types/fixtues";
 import { Participant } from "@prisma/client";
 
+export type TRoundRobinRounds = 1 | 2;
+
 interface IGenerateRoundRobinFixtures {
   participants: Participant[];
   tableId: string;
+  rounds: TRoundRobinRounds;
 }
 
 export const generateRoundRobinFixtures = ({
   participants,
   tableId,
+  rounds,
 }: IGenerateRoundRobinFixtures): TFixture[] => {
   const now = new Date();
   const fixtures: TFixture[] = [];
@@ -32,5 +36,16 @@ export const generateRoundRobinFixtures = ({
     }
   }
 
-  return fixtures;
+  if (rounds === 1) {
+    return fixtures;
+  }
+
+  const returnLegFixtures = fixtures.map((fixture) => ({
+    ...fixture,
+    id: `preview-${fixture.awayTeamId}-${fixture.homeTeamId}`,
+    homeTeamId: fixture.awayTeamId,
+    awayTeamId: fixture.homeTeamId,
+  }));
+
+  return [...fixtures, ...returnLegFixtures];
 };

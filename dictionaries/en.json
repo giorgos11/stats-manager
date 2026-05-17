@@ -136,6 +136,10 @@
         "title": "Round Robin",
         "description": "Every team plays each other"
       },
+      "twoRounds": {
+        "title": "Round Robin (2 rounds)",
+        "description": "Every team plays each other twice"
+      },
       "singleElim": {
         "title": "Single elim.",
         "description": "One loss and you're out"

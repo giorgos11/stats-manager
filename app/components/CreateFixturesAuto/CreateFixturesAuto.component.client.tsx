@@ -3,13 +3,12 @@
 import { generateRoundRobinFixtures } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { TournamentFormatOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
+import { TTournamentFormat } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.service";
 import { UpcomingFixture } from "@/app/components/UpcomingFixture/UpcomingFixture.component";
 import { IRootDictionary } from "@/types/dictionary";
 import { Box, Typography } from "@mui/material";
 import { Participant } from "@prisma/client";
 import { useMemo, useState } from "react";
-
-type TTournamentFormat = "roundRobin" | "singleElim" | "doubleElim";
 
 interface ICreateFixturesAuto {
   participants: Participant[];
@@ -28,10 +27,14 @@ export const CreateFixturesAuto = ({
   };
 
   const previewFixtures = useMemo(() => {
-    if (selected !== "roundRobin") {
+    if (selected !== "roundRobin" && selected !== "twoRounds") {
       return [];
     }
-    return generateRoundRobinFixtures({ participants, tableId });
+    return generateRoundRobinFixtures({
+      participants,
+      tableId,
+      rounds: selected === "roundRobin" ? 1 : 2,
+    });
   }, [participants, selected, tableId]);
 
   return (
