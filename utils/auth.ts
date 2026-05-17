@@ -1,6 +1,6 @@
 import { prisma } from "@/utils/db";
 import { auth } from "@clerk/nextjs/server";
-import { cacheTag, revalidateTag } from "next/cache";
+import { cacheTag, updateTag } from "next/cache";
 
 type TGetUser = {
   userId: string;
@@ -35,5 +35,5 @@ export const getUserByClerkID = async () => {
 
 export const revalidateUserById = async () => {
   const { userId } = await auth();
-  await revalidateTag(userCacheKey(userId ?? ""), "max");
+  await updateTag(userCacheKey(userId ?? ""));
 };

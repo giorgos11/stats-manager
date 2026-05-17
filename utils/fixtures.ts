@@ -1,4 +1,4 @@
-import { cacheTag, revalidateTag } from "next/cache";
+import { cacheTag, updateTag } from "next/cache";
 
 import { TFixture } from "@/types/fixtues";
 import { prisma } from "@/utils/db";
@@ -32,7 +32,7 @@ export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
 export const revalidateFixturesByTableId = async ({
   tableId,
 }: TFixturesByTableId) => {
-  await revalidateTag(fixturesByTableIdCacheKey(tableId), "max");
+  await updateTag(fixturesByTableIdCacheKey(tableId));
 };
 
 type TFixturesById = {
@@ -58,5 +58,5 @@ export const getFixtureById = async ({ id }: TFixturesById) => {
 };
 
 export const revalidateFixturesById = async ({ id }: TFixturesById) => {
-  await revalidateTag(fixturesByIdCacheKey(id), "max");
+  await updateTag(fixturesByIdCacheKey(id));
 };
