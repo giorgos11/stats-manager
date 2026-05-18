@@ -4,6 +4,7 @@ import { p14 } from "@/constants/css";
 import { supportedTypes } from "@/constants/tableTypes";
 import { IRootDictionary } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";
+import { getUserByClerkID } from "@/utils/auth";
 import { getUserTables } from "@/utils/tables";
 import InfoIcon from "@mui/icons-material/Info";
 import {
@@ -14,6 +15,7 @@ import {
   TextField,
   Tooltip,
 } from "@mui/material";
+import { redirect } from "next/navigation";
 
 interface ICreateNewForm {
   defaultType?: TTableType;
@@ -22,6 +24,11 @@ interface ICreateNewForm {
 
 export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
   const tables = await getUserTables();
+  const user = await getUserByClerkID();
+
+  if (!user) {
+    redirect(`/sign-in`);
+  }
 
   return (
     <form action={createTable}>
@@ -35,6 +42,7 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
           width: "300px",
         }}
       >
+        {defaultType && <input type="hidden" name="type" value={defaultType} />}
         <FormControl>
           <InputLabel id="type">{`${dict.create.new.type} *`}</InputLabel>
           <Select

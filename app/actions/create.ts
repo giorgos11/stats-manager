@@ -19,6 +19,8 @@ export async function createTable(formData: FormData) {
   const groupedWith = (formData.get("groupedWith") as string) ?? "";
   const type = formData.get("type") as string;
 
+  console.log("formData", formData);
+
   if (!name || !season || !type) {
     throw new Error("Empty form data values");
   }
