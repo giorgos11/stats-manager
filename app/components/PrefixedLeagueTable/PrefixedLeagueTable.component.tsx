@@ -77,7 +77,7 @@ export const PrefixedLeagueTable = async ({
   return (
     <Box
       sx={{
-        maxWidth: "90vw",
+        maxWidth: "99vw",
       }}
     >
       <Box
