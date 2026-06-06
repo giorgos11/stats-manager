@@ -1,33 +1,9 @@
-import { prisma } from "@/utils/db";
-import { currentUser } from "@clerk/nextjs/server";
+import { createNewUser } from "@/app/actions/addNewUser";
+import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { Box, CircularProgress } from "@mui/material";
-import { redirect } from "next/navigation";
 
-const createNewUser = async () => {
-  const user = await currentUser();
-
-  const match = await prisma.user.findUnique({
-    where: {
-      clerkId: user?.id ?? "",
-    },
-  });
-
-  if (!match) {
-    await prisma.user.create({
-      data: {
-        clerkId: user?.id ?? "",
-        email: user?.emailAddresses[0].emailAddress ?? "",
-        firstName: user?.firstName,
-        lastName: user?.lastName,
-      },
-    });
-  }
-  redirect("/");
-};
-
-const NewUser = async () => {
+const NewUserWrapper = async () => {
   await createNewUser();
-
   return (
     <Box
       sx={{
@@ -39,6 +15,14 @@ const NewUser = async () => {
     >
       <CircularProgress />
     </Box>
+  );
+};
+
+const NewUser = async () => {
+  return (
+    <SuspenseWithLoader>
+      <NewUserWrapper />
+    </SuspenseWithLoader>
   );
 };
 
