@@ -15,4 +15,4 @@ export async function getDictionary(locale: TLocale = "en") {
 
 export const dictionaryCodes: TLocale[] = ["el", "en"];
 
-export const defaultDictionary = "en";
+export const defaultDictionary = "el";

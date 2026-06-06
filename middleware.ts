@@ -1,12 +1,12 @@
-import { clerkMiddleware } from "@clerk/nextjs/server";
-import { match } from "@formatjs/intl-localematcher";
-import Negotiator from "negotiator";
-import { NextRequest, NextResponse } from "next/server";
 import {
   defaultDictionary,
   dictionaryCodes,
   TLocale,
 } from "@/app/[lang]/dictionaries";
+import { clerkMiddleware } from "@clerk/nextjs/server";
+import { match } from "@formatjs/intl-localematcher";
+import Negotiator from "negotiator";
+import { NextRequest, NextResponse } from "next/server";
 
 function getLocale(request: NextRequest): TLocale {
   // Check for locale cookie
@@ -56,7 +56,7 @@ export default clerkMiddleware(async (auth, req) => {
     const locale = getLocale(req);
     const newUrl = new URL(`/${locale}${pathname}`, req.url);
     newUrl.search = req.nextUrl.search;
-    return NextResponse.rewrite(newUrl);
+    return NextResponse.redirect(newUrl);
   }
 
   return NextResponse.next();
