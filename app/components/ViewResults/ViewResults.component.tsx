@@ -47,7 +47,7 @@ export const ViewResults = ({ participants, fixtures }: IViewResults) => {
                 border: "1px solid",
                 borderColor: "grey.800",
                 bgcolor: "grey.900",
-                padding: "8px 12px",
+                padding: "4px 12px",
               }}
             >
               {fixture.homeGoals}
@@ -67,7 +67,7 @@ export const ViewResults = ({ participants, fixtures }: IViewResults) => {
                 border: "1px solid",
                 borderColor: "grey.800",
                 bgcolor: "grey.900",
-                padding: "8px 12px",
+                padding: "4px 12px",
               }}
             >
               {fixture.awayGoals}

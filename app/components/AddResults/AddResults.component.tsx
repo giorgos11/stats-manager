@@ -2,6 +2,13 @@
 
 import { addResults } from "@/app/actions/fixtures";
 import {
+  addResultsInputBaseSx,
+  addResultsInputSx,
+} from "@/app/components/AddResults/AddResults.styles";
+import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
+import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import {
   Box,
   FormControl,
   TextField,
@@ -12,9 +19,6 @@ import { Fixtures, Participant } from "@prisma/client";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
 interface IAddResults {
   upcomingFixtures: Fixtures[];
@@ -79,16 +83,14 @@ export const AddResults = ({
       <input type="hidden" name="tableId" value={tableId} />
       <FormControl sx={{ display: "flex", gap: "16px" }}>
         {upcomingFixtures.map((fixture) => (
-          <Box
-            key={fixture.id}
-            sx={{ display: "flex", width: "340px", gap: "16px" }}
-          >
+          <Box key={fixture.id} sx={{ display: "flex", gap: "16px" }}>
             <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between ",
                 flex: 0.5,
+                gap: "16px",
               }}
             >
               <Tooltip title={participantsNameMap[fixture.homeTeamId]}>
@@ -97,7 +99,7 @@ export const AddResults = ({
                     textOverflow: "ellipsis",
                     overflow: "hidden",
                     whiteSpace: "nowrap",
-                    maxWidth: "110px",
+                    width: "110px",
                   }}
                 >
                   {participantsNameMap[fixture.homeTeamId]}
@@ -106,9 +108,13 @@ export const AddResults = ({
               <TextField
                 label=""
                 name={`homeGoals_${fixture.id}`}
-                sx={{
-                  width: "56px",
-                  height: "56px",
+                slotProps={{
+                  input: {
+                    sx: addResultsInputBaseSx,
+                  },
+                  htmlInput: {
+                    style: addResultsInputSx,
+                  },
                 }}
                 defaultValue=""
               ></TextField>
@@ -120,19 +126,32 @@ export const AddResults = ({
                 alignItems: "center",
                 justifyContent: "space-between ",
                 flex: 0.5,
+                gap: "16px",
               }}
             >
               <TextField
                 label=""
                 name={`awayGoals_${fixture.id}`}
-                sx={{
-                  width: "56px",
-                  height: "56px",
+                slotProps={{
+                  input: {
+                    sx: addResultsInputBaseSx,
+                  },
+                  htmlInput: {
+                    style: addResultsInputSx,
+                  },
                 }}
                 defaultValue=""
               ></TextField>
               <Tooltip title={participantsNameMap[fixture.awayTeamId]}>
-                <Typography>
+                <Typography
+                  sx={{
+                    textOverflow: "ellipsis",
+                    overflow: "hidden",
+                    whiteSpace: "nowrap",
+                    width: "110px",
+                    textAlign: "right",
+                  }}
+                >
                   {participantsNameMap[fixture.awayTeamId]}
                 </Typography>
               </Tooltip>
