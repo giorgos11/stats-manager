@@ -1,3 +1,9 @@
+import { Actions } from "@/app/components/Actions/Actions.component.client";
+import {
+  TLeagueTableColumn,
+  TLeagueTableRow,
+} from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
+import { PrefixedLeagueTableDataGrid } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.component.client";
 import {
   columnsPerType,
   nameColumnWidth,
@@ -10,10 +16,7 @@ import { getColumnValue } from "@/utils/columns";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
 import { Box, Tooltip, Typography } from "@mui/material";
-import { GridColDef } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
-import { Actions } from "@/app/components/Actions/Actions.component.client";
-import { PrefixedLeagueTableDataGrid } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.component.client";
 
 interface IPrefixedLeagueTable {
   table: Tables;
@@ -35,49 +38,46 @@ export const PrefixedLeagueTable = async ({
 
   const defaultSorting = typeColumns.includes("pts") ? "pts" : "w";
 
-  const tableColumns: GridColDef[] = typeColumns.map((column) => ({
-    field: column,
-    headerName:
+  const tableColumns: TLeagueTableColumn[] = typeColumns.map((column) => ({
+    accessorKey: column,
+    header:
       dict.tables.columns[table.type as keyof typeof dict.tables.columns][
         column as keyof (typeof dict.tables.columns)[TColumns]
       ],
-    width: statsColumnWidth,
-    editable: false,
+    size: statsColumnWidth,
   }));
 
-  const columns = [
+  const columns: TLeagueTableColumn[] = [
     {
-      field: "participant",
-      headerName: "",
-      width: nameColumnWidth,
-      editable: false,
+      accessorKey: "participant",
+      header: "",
+      size: nameColumnWidth,
     },
     ...tableColumns,
   ];
 
   const tableWidth = nameColumnWidth + statsColumnWidth * tableColumns.length;
 
-  const rows = participants.map((participant) => {
+  const rows: TLeagueTableRow[] = participants.map((participant) => {
     const participantStats = stats.find(
       (stat) => stat.participantId === participant.id,
     )?.stats as TStat[];
 
-    const values = typeColumns.reduce((acc, column) => {
-      const value = getColumnValue({ participantStats, column });
-      return {
-        ...acc,
-        [column]: value,
-        id: participant.id,
-      };
-    }, {});
+    const values = typeColumns.reduce<Record<string, string | number>>(
+      (acc, column) => {
+        acc[column] = getColumnValue({ participantStats, column });
+        return acc;
+      },
+      {},
+    );
 
-    return { participant: participant.name, ...values };
+    return { id: participant.id, participant: participant.name, ...values };
   });
 
   return (
     <Box
       sx={{
-        maxWidth: "90vw",
+        maxWidth: "99vw",
       }}
     >
       <Box

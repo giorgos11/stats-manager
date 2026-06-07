@@ -18,10 +18,7 @@ export const ViewResults = ({ participants, fixtures }: IViewResults) => {
   return (
     <>
       {fixtures.map((fixture) => (
-        <Box
-          key={fixture.id}
-          sx={{ display: "flex", width: "340px", gap: "16px" }}
-        >
+        <Box key={fixture.id} sx={{ display: "flex", gap: "16px" }}>
           <Box
             sx={{
               display: "flex",
@@ -36,7 +33,7 @@ export const ViewResults = ({ participants, fixtures }: IViewResults) => {
                   textOverflow: "ellipsis",
                   overflow: "hidden",
                   whiteSpace: "nowrap",
-                  maxWidth: "110px",
+                  width: { xs: "110px", md: "160px" },
                 }}
               >
                 {participantsNameMap[fixture.homeTeamId]}
@@ -47,7 +44,7 @@ export const ViewResults = ({ participants, fixtures }: IViewResults) => {
                 border: "1px solid",
                 borderColor: "grey.800",
                 bgcolor: "grey.900",
-                padding: "8px 12px",
+                padding: "4px 12px",
               }}
             >
               {fixture.homeGoals}
@@ -67,13 +64,23 @@ export const ViewResults = ({ participants, fixtures }: IViewResults) => {
                 border: "1px solid",
                 borderColor: "grey.800",
                 bgcolor: "grey.900",
-                padding: "8px 12px",
+                padding: "4px 12px",
               }}
             >
               {fixture.awayGoals}
             </Typography>
             <Tooltip title={participantsNameMap[fixture.awayTeamId]}>
-              <Typography>{participantsNameMap[fixture.awayTeamId]}</Typography>
+              <Typography
+                sx={{
+                  textOverflow: "ellipsis",
+                  overflow: "hidden",
+                  whiteSpace: "nowrap",
+                  width: { xs: "110px", md: "160px" },
+                  textAlign: "right",
+                }}
+              >
+                {participantsNameMap[fixture.awayTeamId]}
+              </Typography>
             </Tooltip>
           </Box>
         </Box>

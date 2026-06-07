@@ -1,7 +1,7 @@
-import { Box } from "@mui/material";
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { CreateNewOptions } from "@/app/components/CreateNewOptions/CreateNewOptions.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
+import { Box } from "@mui/material";
 
 interface IHome {
   params: Promise<{ lang: TLocale }>;
