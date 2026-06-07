@@ -99,7 +99,7 @@ export const AddResults = ({
                     textOverflow: "ellipsis",
                     overflow: "hidden",
                     whiteSpace: "nowrap",
-                    width: "110px",
+                    width: { xs: "110px", md: "160px" },
                   }}
                 >
                   {participantsNameMap[fixture.homeTeamId]}
@@ -148,7 +148,7 @@ export const AddResults = ({
                     textOverflow: "ellipsis",
                     overflow: "hidden",
                     whiteSpace: "nowrap",
-                    width: "110px",
+                    width: { xs: "110px", md: "160px" },
                     textAlign: "right",
                   }}
                 >
