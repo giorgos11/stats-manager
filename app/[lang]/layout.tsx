@@ -1,20 +1,18 @@
-import { elGR, enUS } from "@clerk/localizations";
-import { ClerkProvider } from "@clerk/nextjs";
-import { CssBaseline, ThemeProvider } from "@mui/material";
-import type { ReactNode } from "react";
-
-import "@/app/[lang]/globals.css";
-
 import {
   dictionaryCodes,
   getDictionary,
   TLocale,
 } from "@/app/[lang]/dictionaries";
+import "@/app/[lang]/globals.css";
 import { Header } from "@/app/components/Header/Header.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TranslationProvider } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import theme from "@/theme/theme.constants.client";
+import { elGR, enUS } from "@clerk/localizations";
+import { ClerkProvider } from "@clerk/nextjs";
+import { CssBaseline, ThemeProvider } from "@mui/material";
+import type { ReactNode } from "react";
 
 const clerkLocaleMap = {
   en: enUS,
@@ -41,9 +39,7 @@ export async function generateMetadata({ params }: IRootLayout) {
 }
 
 export async function generateStaticParams() {
-  return dictionaryCodes.map((lang) => ({
-    lang,
-  }));
+  return dictionaryCodes.map((lang) => ({ lang }));
 }
 
 const RootLayoutWrapper = async ({ children, params }: IRootLayout) => {
