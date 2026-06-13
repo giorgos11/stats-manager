@@ -17,13 +17,14 @@ import { ParticipantCardDeleteAction } from "@/app/components/ParticipantCard/Pa
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import {
-  addParticipantsAddButtonSx,
-  addParticipantsFormControlSx,
-  addParticipantsInputBaseSx,
-  addParticipantsInputPaperSx,
-  addParticipantsRosterHeaderStackSx,
-  addParticipantsRootSx,
-  getAddParticipantsRosterListStackSx,
+  addParticipantsAddButton,
+  addParticipantsFormControl,
+  addParticipantsInputBase,
+  addParticipantsInputPaper,
+  addParticipantsRosterCount,
+  addParticipantsRosterHeaderStack,
+  addParticipantsRosterTitle,
+  addParticipantsRoot,
 } from "@/app/components/AddParticipants/AddParticipants.styles";
 import { useAddParticipantsService } from "@/app/components/AddParticipants/AddParticipants.service";
 
@@ -47,7 +48,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
   } = useAddParticipantsService({ tableId, user });
 
   return (
-    <Box sx={addParticipantsRootSx}>
+    <Box sx={addParticipantsRoot}>
       <Form action={formAction}>
         <input type="hidden" name="tableId" value={tableId} />
         {participants.map((participant, index) => (
@@ -59,10 +60,10 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
           />
         ))}
 
-        <FormControl sx={addParticipantsFormControlSx}>
-          <Paper elevation={0} sx={addParticipantsInputPaperSx}>
+        <FormControl sx={addParticipantsFormControl}>
+          <Paper elevation={0} sx={addParticipantsInputPaper}>
             <InputBase
-              sx={addParticipantsInputBaseSx}
+              sx={addParticipantsInputBase}
               placeholder={dict.participants.placeholder}
               value={name}
               onChange={onChangeParticipantName}
@@ -75,33 +76,32 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
               disableElevation
               onClick={commitDraft}
               aria-label={dict.participants.add}
-              sx={addParticipantsAddButtonSx}
+              sx={addParticipantsAddButton}
             >
               <AddIcon />
             </Button>
           </Paper>
 
-          <Stack
-            direction="row"
-            sx={[{
-              alignItems: "baseline",
-              justifyContent: "space-between"
-            }, ...(Array.isArray(addParticipantsRosterHeaderStackSx) ? addParticipantsRosterHeaderStackSx : [addParticipantsRosterHeaderStackSx])]}>
-            <Typography component="span" variant="h6" sx={{
-              fontWeight: 600
-            }}>
+          <Stack direction="row" sx={addParticipantsRosterHeaderStack}>
+            <Typography
+              component="span"
+              variant="h6"
+              sx={addParticipantsRosterTitle}
+            >
               {dict.participants.yourRoster}
             </Typography>
-            <Typography variant="h6" color="primary" sx={{
-              fontWeight: 700
-            }}>
+            <Typography
+              variant="h6"
+              color="primary"
+              sx={addParticipantsRosterCount}
+            >
               {participants.length}
             </Typography>
           </Stack>
 
           <Stack
             spacing={1.25}
-            sx={getAddParticipantsRosterListStackSx(participants.length > 0)}
+            sx={{ minHeight: participants.length > 0 ? "auto" : 0 }}
           >
             {participants.map((name, index) => (
               <ParticipantCard

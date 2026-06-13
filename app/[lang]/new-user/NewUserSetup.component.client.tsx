@@ -1,5 +1,6 @@
 "use client";
 
+import { container } from "@/app/[lang]/new-user/NewUserSetup.styles";
 import { createNewUser } from "@/app/actions/addNewUser";
 import { Box, CircularProgress } from "@mui/material";
 import { useEffect, useRef } from "react";
@@ -14,14 +15,7 @@ export const NewUserSetup = () => {
   }, []);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        height: "100%",
-      }}
-    >
+    <Box sx={container}>
       <CircularProgress />
     </Box>
   );

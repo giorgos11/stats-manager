@@ -1,3 +1,8 @@
+import {
+  container,
+  header,
+  title,
+} from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.styles";
 import { Actions } from "@/app/components/Actions/Actions.component.client";
 import {
   TLeagueTableColumn,
@@ -75,26 +80,13 @@ export const PrefixedLeagueTable = async ({
   });
 
   return (
-    <Box
-      sx={{
-        maxWidth: "99vw",
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
+    <Box sx={container}>
+      <Box sx={header}>
         <Tooltip title={`${table.name} - ${table.season}`}>
           <Typography
             variant="body1"
             sx={{
-              fontWeight: "500",
-              textOverflow: "ellipsis",
-              overflow: "hidden",
-              whiteSpace: "nowrap",
+              ...title,
               maxWidth: `calc(${tableWidth}px - 40px)`,
             }}
           >

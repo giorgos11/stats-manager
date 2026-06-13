@@ -1,9 +1,12 @@
 "use client";
 
 import { addFixture } from "@/app/actions/fixtures";
+import {
+  formControl,
+  menuItem,
+} from "@/app/components/CreateFixturesManual/CreateFixturesManual.styles";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
-import { p14 } from "@/constants/css";
 import { IRootDictionary } from "@/types/dictionary";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Participant } from "@prisma/client";
@@ -58,14 +61,7 @@ export const CreateFixturesManual = ({
 
   return (
     <Form action={formAction}>
-      <FormControl
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "16px",
-          width: "300px",
-        }}
-      >
+      <FormControl sx={formControl}>
         <input type="hidden" name="tableId" value={tableId} />
         <FormControl>
           <InputLabel id="homeTeam">{`${dict.fixtures.homeTeam} *`}</InputLabel>
@@ -79,7 +75,7 @@ export const CreateFixturesManual = ({
             {participants.map((participant) => (
               <MenuItem
                 key={participant.id}
-                sx={{ fontSize: p14 }}
+                sx={menuItem}
                 value={participant.id}
               >
                 {participant.name}
@@ -99,7 +95,7 @@ export const CreateFixturesManual = ({
             {participants.map((participant) => (
               <MenuItem
                 key={participant.id}
-                sx={{ fontSize: p14 }}
+                sx={menuItem}
                 value={participant.id}
               >
                 {participant.name}

@@ -1,6 +1,14 @@
 "use client";
 
 import { addCustomStats } from "@/app/actions/addCustomStats";
+import {
+  deleteButton,
+  formControl,
+  fullWidthButton,
+  root,
+  statFormControl,
+  textField,
+} from "@/app/components/AddCustomStats/AddCustomStats.styles";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import {
@@ -11,7 +19,6 @@ import {
   IconButton,
   TextField,
 } from "@mui/material";
-import { red } from "@mui/material/colors";
 import { User } from "@prisma/client";
 
 import Form from "next/form";
@@ -76,38 +83,18 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
   ]);
 
   return (
-    <Box
-      sx={{
-        width: "300px",
-      }}
-    >
+    <Box sx={root}>
       <Form action={formAction}>
         <input type="hidden" name="tableId" value={tableId} />
 
-        <FormControl
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "16px",
-            width: "100%",
-          }}
-        >
+        <FormControl sx={formControl}>
           {stats.map((stat, index) => (
-            <FormControl
-              size="small"
-              key={index}
-              sx={{
-                position: "relative",
-                width: "100%",
-              }}
-            >
+            <FormControl size="small" key={index} sx={statFormControl}>
               <TextField
                 label={`${dict.stats.label} ${index + 1}`}
                 name={`stat_${index}`}
                 required
-                sx={{ width: "100%" }}
+                sx={textField}
               >
                 {stat}
               </TextField>
@@ -115,13 +102,7 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
                 <IconButton
                   onClick={() => deleteStat(index)}
                   aria-label="Add"
-                  sx={{
-                    position: "absolute",
-                    right: "0",
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    color: red[500],
-                  }}
+                  sx={deleteButton}
                 >
                   <DeleteOutlineIcon />
                 </IconButton>
@@ -129,18 +110,14 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
             </FormControl>
           ))}
 
-          <Button
-            onClick={addStat}
-            startIcon={<AddIcon />}
-            sx={{ width: "100%" }}
-          >
+          <Button onClick={addStat} startIcon={<AddIcon />} sx={fullWidthButton}>
             {dict.stats.add}
           </Button>
           <Button
             type="submit"
             disabled={isPending}
             variant="contained"
-            sx={{ width: "100%" }}
+            sx={fullWidthButton}
           >
             {isPending ? <CircularProgress size={24} /> : dict.submit}
           </Button>

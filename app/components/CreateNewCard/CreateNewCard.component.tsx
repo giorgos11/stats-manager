@@ -1,3 +1,10 @@
+import {
+  arrowBox,
+  arrowIcon,
+  card,
+  cardContent,
+  typeRow,
+} from "@/app/components/CreateNewCard/CreateNewCard.styles";
 import { TTableType } from "@/types/tableType";
 
 import { IRootDictionary } from "@/types/dictionary";
@@ -24,35 +31,17 @@ export const CreateNewCard = async ({ tableType, dict }: ICreateNewCard) => {
 
   return (
     <Link href={`/create?type=${tableType}`}>
-      <Card
-        sx={{
-          width: "360px",
-          padding: "8px",
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            justifyContent: "space-between",
-          }}
-        >
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-            }}
-          >
+      <Card sx={card}>
+        <Box sx={cardContent}>
+          <Box sx={typeRow}>
             <TableTypeIcon type={tableType} />
             <Typography>
               {dict.supportedTypes[tableType]}: {text}
             </Typography>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <TrendingFlatIcon sx={{ width: "16px", height: "16px" }} />
+          <Box sx={arrowBox}>
+            <TrendingFlatIcon sx={arrowIcon} />
           </Box>
         </Box>
       </Card>

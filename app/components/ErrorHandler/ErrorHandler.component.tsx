@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  container,
+  messageText,
+} from "@/app/components/ErrorHandler/ErrorHandler.styles";
 import { Box, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 
@@ -10,22 +14,8 @@ interface IErrorHandler {
 
 export const ErrorHandler = ({ message, children }: IErrorHandler) => {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        height: "calc(100% - 64px);",
-      }}
-    >
-      <Typography
-        variant="body1"
-        sx={{
-          maxWidth: 360,
-          textAlign: "center",
-          textWrap: "balance"
-        }}>
+    <Box sx={container}>
+      <Typography variant="body1" sx={messageText}>
         {message}
       </Typography>
       {children}

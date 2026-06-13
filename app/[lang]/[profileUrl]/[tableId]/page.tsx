@@ -1,3 +1,7 @@
+import {
+  container,
+  errorButton,
+} from "@/app/[lang]/[profileUrl]/[tableId]/table.page.styles";
 import { CustomTable } from "@/app/components/CustomTable/CustomTable.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
@@ -26,7 +30,7 @@ export default async function TableView({ params }: ITableView) {
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.noTable}>
           <Button
-            sx={{ marginTop: "8px" }}
+            sx={errorButton}
             href={`/${profileUrl}`}
             variant="contained"
           >
@@ -38,15 +42,7 @@ export default async function TableView({ params }: ITableView) {
   }
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "16px",
-        alignItems: "center",
-        paddingY: "16px",
-      }}
-    >
+    <Box sx={container}>
       {table.type !== "custom" ? (
         <SuspenseWithLoader>
           <PrefixedLeagueTable table={table} isAdmin={isAdmin} dict={dict} />

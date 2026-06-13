@@ -1,3 +1,9 @@
+import {
+  button,
+  container,
+  content,
+  titleText,
+} from "@/app/components/EmptyTable/EmptyTable.styles";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
 
@@ -15,32 +21,15 @@ export const EmptyTable = async ({
   message,
 }: IEmptyTable) => {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
+    <Box sx={container}>
       <Tooltip title={title}>
-        <Typography
-          variant="body1"
-          sx={{
-            fontWeight: "500",
-            textOverflow: "ellipsis",
-            overflow: "hidden",
-            whiteSpace: "nowrap",
-            maxWidth: "360px",
-            paddingBottom: "8px",
-          }}
-        >
+        <Typography variant="body1" sx={titleText}>
           {title}
         </Typography>
       </Tooltip>
-      <Box
-        sx={{ border: "1px solid", borderColor: "grey.800", padding: "16px" }}
-      >
+      <Box sx={content}>
         <ErrorHandler message={message}>
-          <Button sx={{ marginTop: "4px" }} href={url} variant="contained">
+          <Button sx={button} href={url} variant="contained">
             {buttonLabel}
           </Button>
         </ErrorHandler>

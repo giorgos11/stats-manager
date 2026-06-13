@@ -1,6 +1,11 @@
+import {
+  fieldWithTooltip,
+  formControl,
+  menuItem,
+  tooltip,
+} from "@/app/components/CreateNewForm/CreateNewForm.styles";
 import { createTable } from "@/app/actions/create";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
-import { p14 } from "@/constants/css";
 import { supportedTypes } from "@/constants/tableTypes";
 import { IRootDictionary } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";
@@ -32,16 +37,7 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
 
   return (
     <form action={createTable}>
-      <FormControl
-        size="small"
-        sx={{
-          marginY: "20px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "16px",
-          width: "300px",
-        }}
-      >
+      <FormControl size="small" sx={formControl}>
         {defaultType && <input type="hidden" name="type" value={defaultType} />}
         <FormControl>
           <InputLabel id="type">{`${dict.create.new.type} *`}</InputLabel>
@@ -54,7 +50,7 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
             required
           >
             {supportedTypes.map((type) => (
-              <MenuItem key={type} sx={{ fontSize: p14 }} value={type}>
+              <MenuItem key={type} sx={menuItem} value={type}>
                 {dict.supportedTypes[type].toLocaleLowerCase()}
               </MenuItem>
             ))}
@@ -68,25 +64,20 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
           variant="outlined"
         />
 
-        <FormControl sx={{ display: "flex", gap: "8px", position: "relative" }}>
+        <FormControl sx={fieldWithTooltip}>
           <TextField
             label={dict.create.new.season}
             name="season"
             required
             variant="outlined"
           />
-          <Tooltip
-            title={dict.create.new.seasonInfo}
-            sx={{ position: "absolute", right: "-32px", top: "16px" }}
-          >
+          <Tooltip title={dict.create.new.seasonInfo} sx={tooltip}>
             <InfoIcon />
           </Tooltip>
         </FormControl>
 
         {!!tables.length && (
-          <FormControl
-            sx={{ display: "flex", gap: "8px", position: "relative" }}
-          >
+          <FormControl sx={fieldWithTooltip}>
             <InputLabel id="grouped-with-label">
               {dict.create.new.groupTable}
             </InputLabel>
@@ -97,19 +88,12 @@ export const CreateNewForm = async ({ defaultType, dict }: ICreateNewForm) => {
               defaultValue=""
             >
               {tables.map((table) => (
-                <MenuItem
-                  key={table.id}
-                  sx={{ fontSize: p14 }}
-                  value={table.id}
-                >
+                <MenuItem key={table.id} sx={menuItem} value={table.id}>
                   {`${table.name}-${table.season}`}
                 </MenuItem>
               ))}
             </Select>
-            <Tooltip
-              title={dict.create.new.groupTableInfo}
-              sx={{ position: "absolute", right: "-32px", top: "16px" }}
-            >
+            <Tooltip title={dict.create.new.groupTableInfo} sx={tooltip}>
               <InfoIcon />
             </Tooltip>
           </FormControl>

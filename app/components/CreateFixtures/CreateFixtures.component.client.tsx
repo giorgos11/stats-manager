@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  modeSelector,
+  root,
+} from "@/app/components/CreateFixtures/CreateFixtures.styles";
 import { CreateFixturesAuto } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.component.client";
 import { CreateFixturesManual } from "@/app/components/CreateFixturesManual/CreateFixturesManual.component.client";
 import { IRootDictionary } from "@/types/dictionary";
@@ -34,25 +38,8 @@ export const CreateFixtures = ({
   }, [defaultMode]);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 2,
-        width: "100%",
-      }}
-    >
-      <Box
-        role="group"
-        aria-label={dict.fixtures.create}
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 1,
-          justifyContent: "center",
-        }}
-      >
+    <Box sx={root}>
+      <Box role="group" aria-label={dict.fixtures.create} sx={modeSelector}>
         <Chip
           label={dict.fixtures.generateFromFormat}
           onClick={() => setMode("auto")}

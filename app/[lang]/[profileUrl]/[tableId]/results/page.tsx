@@ -1,7 +1,12 @@
+import {
+  addTitle,
+  container,
+  errorButton,
+  viewTitle,
+} from "@/app/[lang]/[profileUrl]/[tableId]/results/results.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -34,70 +39,42 @@ export default async function Results({ params }: IResults) {
     (isAdmin && !upcomingFixtures.length && !pastFixtures.length)
   ) {
     return (
-      <SuspenseWithLoader>
-        <ErrorHandler message={dict.errorMessages.noResults}>
-          <Button
-            sx={{ marginTop: "8px" }}
-            href={`/${profileUrl}/${tableId}`}
-            variant="contained"
-          >
-            {dict.errorMessages.return}
-          </Button>
-        </ErrorHandler>
-      </SuspenseWithLoader>
+      <ErrorHandler message={dict.errorMessages.noResults}>
+        <Button
+          sx={errorButton}
+          href={`/${profileUrl}/${tableId}`}
+          variant="contained"
+        >
+          {dict.errorMessages.return}
+        </Button>
+      </ErrorHandler>
     );
   }
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "8px",
-        alignItems: "center",
-      }}
-    >
+    <Box sx={container}>
       {isAdmin && !!upcomingFixtures.length && (
         <>
-          <Typography
-            variant="body1"
-            sx={{
-              fontWeight: 500,
-              textAlign: "center",
-              padding: "16px",
-            }}
-          >
+          <Typography variant="body1" sx={addTitle}>
             {dict.results.add}
           </Typography>
-          <SuspenseWithLoader>
-            <AddResults
-              upcomingFixtures={upcomingFixtures as Fixtures[]}
-              participants={participants}
-              tableId={tableId}
-            />
-          </SuspenseWithLoader>
+          <AddResults
+            upcomingFixtures={upcomingFixtures as Fixtures[]}
+            participants={participants}
+            tableId={tableId}
+          />
         </>
       )}
       {!!pastFixtures.length && (
         <>
-          <Typography
-            variant="body1"
-            sx={{
-              fontWeight: 500,
-              textAlign: "center",
-              padding: "16px",
-              marginTop: "24px",
-            }}
-          >
+          <Typography variant="body1" sx={viewTitle}>
             {dict.results.view}
           </Typography>
 
-          <SuspenseWithLoader>
-            <ViewResults
-              participants={participants}
-              fixtures={pastFixtures as Fixtures[]}
-            />
-          </SuspenseWithLoader>
+          <ViewResults
+            participants={participants}
+            fixtures={pastFixtures as Fixtures[]}
+          />
         </>
       )}
     </Box>

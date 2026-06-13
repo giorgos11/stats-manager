@@ -1,3 +1,4 @@
+import { icon } from "@/app/components/TableTypeIcon/TableTypeIcon.styles";
 import { TTableType } from "@/types/tableType";
 import QueryStatsIcon from "@mui/icons-material/QueryStats";
 import SportsBasketballIcon from "@mui/icons-material/SportsBasketball";
@@ -10,11 +11,11 @@ interface ITableTypeIcon {
 }
 
 export const iconMap = {
-  football: <SportsSoccerIcon sx={{ width: "24px", height: "24px" }} />,
-  basketball: <SportsBasketballIcon sx={{ width: "24px", height: "24px" }} />,
-  volley: <SportsVolleyballIcon sx={{ width: "24px", height: "24px" }} />,
-  tennis: <SportsTennisIcon sx={{ width: "24px", height: "24px" }} />,
-  custom: <QueryStatsIcon sx={{ width: "24px", height: "24px" }} />,
+  football: <SportsSoccerIcon sx={icon} />,
+  basketball: <SportsBasketballIcon sx={icon} />,
+  volley: <SportsVolleyballIcon sx={icon} />,
+  tennis: <SportsTennisIcon sx={icon} />,
+  custom: <QueryStatsIcon sx={icon} />,
 };
 
 export const TableTypeIcon = ({ type }: ITableTypeIcon) => {
