@@ -1,3 +1,8 @@
+import {
+  container,
+  errorMessage,
+  title,
+} from "@/app/components/DefaultError/DefaultError.styles";
 import { mappedErrors } from "@/constants/errors";
 import { Box, Button, Typography } from "@mui/material";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
@@ -12,26 +17,12 @@ export const DefaultError = ({ onClick, message }: IDefaultError) => {
   const showMessage = mappedErrors.includes(message);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "8px",
-        height: "calc(100vh - 64px);",
-        padding: "16px",
-      }}
-    >
-      <Typography variant="body1" sx={{
-        textAlign: "center"
-      }}>
+    <Box sx={container}>
+      <Typography variant="body1" sx={title}>
         {dict.errorMessages.somethingWentWrong}
       </Typography>
       {showMessage && (
-        <Typography variant="body2" sx={{
-          textAlign: "center"
-        }}>
+        <Typography variant="body2" sx={errorMessage}>
           {dict[message as keyof typeof dict] as string}
         </Typography>
       )}

@@ -1,6 +1,16 @@
 "use client";
 
 import { addUsername } from "@/app/actions/username";
+import {
+  arrowIcon,
+  body,
+  formControl,
+  fullWidthButton,
+  root,
+  rules,
+  textField,
+  title,
+} from "@/app/components/Username/Username.styles";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import {
   Box,
@@ -58,56 +68,34 @@ export const Username = ({ existingUsername }: IUsername) => {
   }, [isPending, message, router, showSnackbar, username, dict]);
 
   return (
-    <Box
-      sx={{
-        width: "300px",
-      }}
-    >
-      <Typography
-        variant="body1"
-        sx={{ textAlign: "center", display: "block", mb: "24px" }}
-      >
+    <Box sx={root}>
+      <Typography variant="body1" sx={title}>
         {existingUsername
           ? dict.usernamePage.existing.title
           : dict.usernamePage.title}
       </Typography>
 
       {!existingUsername && (
-        <Typography
-          variant="caption"
-          sx={{ textAlign: "center", display: "block", mb: "16px" }}
-        >
+        <Typography variant="caption" sx={body}>
           {dict.usernamePage.body}
         </Typography>
       )}
 
-      <Typography
-        variant="caption"
-        sx={{ display: "block", textAlign: "center", mb: "16px" }}
-      >
+      <Typography variant="caption" sx={rules}>
         {existingUsername
           ? dict.usernamePage.existing.rules
           : dict.usernamePage.rules}
       </Typography>
 
       <Form action={formAction}>
-        <FormControl
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "16px",
-            width: "100%",
-          }}
-        >
+        <FormControl sx={formControl}>
           <TextField
             label={dict.username}
             name="username"
             value={username}
             onChange={onChange}
             required
-            sx={{ width: "100%" }}
+            sx={textField}
             disabled={!!existingUsername}
           >
             {username}
@@ -117,13 +105,13 @@ export const Username = ({ existingUsername }: IUsername) => {
             type="submit"
             disabled={isPending || !!existingUsername}
             variant="contained"
-            sx={{ width: "100%" }}
+            sx={fullWidthButton}
           >
             {isPending ? <CircularProgress size={24} /> : dict.submit}
           </Button>
-          <Button type="button" sx={{ width: "100%" }} href="/">
+          <Button type="button" sx={fullWidthButton} href="/">
             {dict.skip}{" "}
-            <ArrowForwardIcon sx={{ width: "16px", height: "16px" }} />
+            <ArrowForwardIcon sx={arrowIcon} />
           </Button>
         </FormControl>
       </Form>

@@ -1,3 +1,7 @@
+import {
+  actionsBox,
+  toolbar,
+} from "@/app/components/Header/Header.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
@@ -28,26 +32,12 @@ export const Header = async ({ lang }: IHeader) => {
 
   return (
     <AppBar component="nav" position="static">
-      <Toolbar
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          borderBottom: "1px solid",
-          borderColor: "grey.800",
-          bgcolor: "grey.900",
-        }}
-      >
+      <Toolbar sx={toolbar}>
         <Link href="/">
           <Image src={logo} alt="stats manager" width={24} height={24} />
         </Link>
 
-        <Box
-          sx={{
-            display: "flex",
-            gap: "8px",
-            alignItems: "center",
-          }}
-        >
+        <Box sx={actionsBox}>
           <SignedIn>
             <CustomUserButton user={user} lang={lang} />
           </SignedIn>

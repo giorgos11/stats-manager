@@ -1,6 +1,12 @@
 "use client";
 
 import { addFixturesAuto } from "@/app/actions/fixtures";
+import {
+  formControl,
+  previewList,
+  previewTitle,
+  root,
+} from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.styles";
 import { generateRoundRobinFixtures } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
@@ -89,15 +95,7 @@ export const CreateFixturesAuto = ({
   ]);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-        minWidth: "360px",
-        paddingBottom: "24px",
-      }}
-    >
+    <Box sx={root}>
       <TournamentFormatOptions
         selected={selected}
         onSelect={onSelect}
@@ -106,21 +104,11 @@ export const CreateFixturesAuto = ({
 
       {!!previewFixtures.length && (
         <>
-          <Typography
-            variant="body1"
-            sx={{ textAlign: "center", display: "block", my: "24px" }}
-          >
+          <Typography variant="body1" sx={previewTitle}>
             {dict.fixtures.previewFixtures}
           </Typography>
 
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 1,
-            }}
-          >
+          <Box sx={previewList}>
             {previewFixtures.map((fixture) => (
               <UpcomingFixture
                 key={fixture.id}
@@ -132,7 +120,7 @@ export const CreateFixturesAuto = ({
         </>
       )}
       <Form action={formAction}>
-        <FormControl sx={{ width: "100%" }}>
+        <FormControl sx={formControl}>
           <input type="hidden" name="tableId" value={tableId} />
           <input type="hidden" name="rounds" value={rounds} />
           <SubmitButton disabled={!previewFixtures.length} />

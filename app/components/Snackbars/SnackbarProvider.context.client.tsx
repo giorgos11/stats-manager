@@ -1,5 +1,6 @@
 "use client";
 
+import { alert } from "@/app/components/Snackbars/SnackbarProvider.styles";
 import { Alert, AlertProps, Snackbar } from "@mui/material";
 import {
   createContext,
@@ -66,11 +67,7 @@ export const SnackbarProvider: FC<ISnackbarProviderProps> = ({ children }) => {
           horizontal: "center",
         }}
       >
-        <Alert
-          onClose={onClose}
-          severity={severity}
-          sx={{ width: "100%", justifyContent: "center" }}
-        >
+        <Alert onClose={onClose} severity={severity} sx={alert}>
           {message}
         </Alert>
       </Snackbar>

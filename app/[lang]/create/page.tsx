@@ -1,3 +1,7 @@
+import {
+  container,
+  title,
+} from "@/app/[lang]/create/create.page.styles";
 import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TTableType } from "@/types/tableType";
@@ -18,20 +22,8 @@ export default async function CreateOptions({
   const dict = await getDictionary(lang);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "8px",
-        alignItems: "center",
-      }}
-    >
-      <Typography
-        variant="h1"
-        sx={{
-          marginTop: "16px",
-          textAlign: "center"
-        }}>
+    <Box sx={container}>
+      <Typography variant="h1" sx={title}>
         {dict.create.label}
       </Typography>
       <SuspenseWithLoader>

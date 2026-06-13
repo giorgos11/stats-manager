@@ -1,5 +1,12 @@
 "use client";
 
+import {
+  deleteButton,
+  deleteText,
+  modalActions,
+  modalBox,
+  modalTitle,
+} from "@/app/components/Actions/Actions.styles";
 import { deleteTable } from "@/app/actions/deleteTable";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -12,7 +19,6 @@ import {
   Modal,
   Typography,
 } from "@mui/material";
-import { red } from "@mui/material/colors";
 import { Tables } from "@prisma/client";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -98,7 +104,7 @@ export const Actions: FC<IActions> = ({ table, isAdmin }) => {
         )}
         {isAdmin && (
           <MenuItem onClick={onDelete}>
-            <Typography variant="body2" sx={{ color: red[500] }}>
+            <Typography variant="body2" sx={deleteText}>
               {dict.delete}
             </Typography>
           </MenuItem>
@@ -109,39 +115,15 @@ export const Actions: FC<IActions> = ({ table, isAdmin }) => {
           aria-labelledby="modal-modal-title"
           aria-describedby="modal-modal-description"
         >
-          <Box
-            sx={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              width: 375,
-              bgcolor: "background.paper",
-              boxShadow: 24,
-              borderRadius: 2,
-              p: 2,
-            }}
-          >
-            <Typography
-              variant="body1"
-              sx={{
-                fontWeight: "500",
-                textOverflow: "ellipsis",
-                overflow: "hidden",
-                whiteSpace: "nowrap",
-                maxWidth: "100%",
-                borderBottom: "2px solid",
-                borderColor: "grey.500",
-                mb: 2,
-              }}
-            >
+          <Box sx={modalBox}>
+            <Typography variant="body1" sx={modalTitle}>
               {table.name} - {table.season}
             </Typography>
 
             <Typography>{dict.actions.deleteTable}</Typography>
-            <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
+            <Box sx={modalActions}>
               <Button onClick={onCloseModal}>{dict.cancel}</Button>
-              <Button onClick={onConfirm} sx={{ color: `${red[500]}` }}>
+              <Button onClick={onConfirm} sx={deleteButton}>
                 {dict.delete}
               </Button>
             </Box>

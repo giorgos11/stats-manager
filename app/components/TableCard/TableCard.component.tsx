@@ -1,3 +1,10 @@
+import {
+  actionsBox,
+  card,
+  row,
+  typeName,
+  viewButton,
+} from "@/app/components/TableCard/TableCard.styles";
 import { Actions } from "@/app/components/Actions/Actions.component.client";
 import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
 import { IRootDictionary } from "@/types/dictionary";
@@ -19,41 +26,26 @@ export const TableCard = async ({ table, profileUrl, dict }: ITableCard) => {
   const isAdmin = await getIsAdmin(profileUrl);
 
   return (
-    <Card
-      sx={{
-        width: "360px",
-        padding: "8px",
-        position: "relative",
-        display: "flex",
-        flexDirection: "column",
-        gap: "8px",
-      }}
-    >
-      <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+    <Card sx={card}>
+      <Box sx={row}>
         <TableTypeIcon type={table.type as TTableType} />
-        <Typography
-          variant="body1"
-          sx={{
-            fontWeight: "500",
-            textDecoration: "underline",
-          }}
-        >
+        <Typography variant="body1" sx={typeName}>
           {dict.supportedTypes[table.type as TTableType]}
         </Typography>
-        <Box sx={{ marginLeft: "auto" }}>
+        <Box sx={actionsBox}>
           <Actions table={table} isAdmin={isAdmin} />
         </Box>
       </Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+      <Box sx={row}>
         <EmojiEventsIcon />
         <Typography variant="body2">{table.name}</Typography>
       </Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+      <Box sx={row}>
         <EventIcon />
         <Typography variant="body2">{table.season}</Typography>
       </Box>
       <Link href={`/${profileUrl}/${table.id}`}>
-        <Button sx={{ marginTop: "8px" }} variant="contained" fullWidth>
+        <Button sx={viewButton} variant="contained" fullWidth>
           {dict.viewDetails}
         </Button>
       </Link>

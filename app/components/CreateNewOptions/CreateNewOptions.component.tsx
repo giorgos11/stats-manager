@@ -1,3 +1,7 @@
+import {
+  customTablesInfoBox,
+  infoBox,
+} from "@/app/components/CreateNewOptions/CreateNewOptions.styles";
 import { prefixedOptions } from "@/constants/tableTypes";
 import { IRootDictionary } from "@/types/dictionary";
 import InfoIcon from "@mui/icons-material/Info";
@@ -12,13 +16,7 @@ interface ICreateNewOptions {
 export const CreateNewOptions = async ({ dict }: ICreateNewOptions) => {
   return (
     <>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-        }}
-      >
+      <Box sx={infoBox}>
         <Typography variant="body1">
           {dict.tablesInfo.infoTexts.fixedTables.label}
         </Typography>
@@ -34,14 +32,7 @@ export const CreateNewOptions = async ({ dict }: ICreateNewOptions) => {
         </Fragment>
       ))}
 
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          marginTop: "16px",
-        }}
-      >
+      <Box sx={customTablesInfoBox}>
         <Typography variant="body1">
           {dict.tablesInfo.infoTexts.customTables.label}
         </Typography>

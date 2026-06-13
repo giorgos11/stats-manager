@@ -1,8 +1,8 @@
 "use client";
 
+import { deleteButton } from "@/app/components/ParticipantCard/ParticipantCardDeleteAction.styles";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { IconButton } from "@mui/material";
-import { red } from "@mui/material/colors";
 
 interface IParticipantCardDeleteAction {
   ariaLabel: string;
@@ -18,7 +18,7 @@ export const ParticipantCardDeleteAction = ({
     size="small"
     onClick={onClick}
     aria-label={ariaLabel}
-    sx={{ color: red[400] }}
+    sx={deleteButton}
   >
     <DeleteOutlineIcon fontSize="small" />
   </IconButton>

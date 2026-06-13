@@ -1,9 +1,14 @@
+import {
+  athlopolisImage,
+  container,
+  tableWrapper,
+} from "@/app/components/ProfileTables/ProfileTables.styles";
 import { TableCard } from "@/app/components/TableCard/TableCard.component";
 import { IRootDictionary } from "@/types/dictionary";
 import { getProfileTables } from "@/utils/tables";
 import { Box } from "@mui/material";
 import Image from "next/image";
-import athlopolisImage from "./athlopolis.jpg";
+import athlopolisImageSrc from "./athlopolis.jpg";
 
 interface IProfileTables {
   profileUrl: string;
@@ -16,33 +21,21 @@ export const ProfileTables = async ({ profileUrl, dict }: IProfileTables) => {
   const isAthlopolis = profileUrl === "athlopolis";
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "16px",
-      }}
-    >
+    <Box sx={container}>
       {tables.map((table) => (
         <Box
           key={table.id}
           sx={{
-            position: "relative",
+            ...tableWrapper,
             height: isAthlopolis ? "480px" : "unset",
           }}
         >
           <TableCard table={table} profileUrl={profileUrl} dict={dict} />
           {isAthlopolis && (
             <Image
-              src={athlopolisImage}
+              src={athlopolisImageSrc}
               alt="athlopolis"
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                zIndex: -1,
-                borderRadius: "8px",
-              }}
+              style={athlopolisImage}
               width={360}
             />
           )}

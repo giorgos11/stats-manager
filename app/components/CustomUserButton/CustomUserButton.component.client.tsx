@@ -1,5 +1,6 @@
 "use client";
 
+import { icon } from "@/app/components/CustomUserButton/CustomUserButton.styles";
 import { TLocale } from "@/app/[lang]/dictionaries";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import { UserButton } from "@clerk/nextjs";
@@ -19,14 +20,14 @@ export const CustomUserButton = ({ user }: ICustomUserButton) => {
       <UserButton.MenuItems>
         <UserButton.Link
           label={dict.header.userButton.profile}
-          labelIcon={<Person2Icon sx={{ width: "16px", height: "16px" }} />}
+          labelIcon={<Person2Icon sx={icon} />}
           href={`/${user?.username ?? user?.url}`}
         />
         {!user?.username && (
           <UserButton.Link
             label={dict.username}
             labelIcon={
-              <FingerprintIcon sx={{ width: "16px", height: "16px" }} />
+              <FingerprintIcon sx={icon} />
             }
             href="/username"
           />

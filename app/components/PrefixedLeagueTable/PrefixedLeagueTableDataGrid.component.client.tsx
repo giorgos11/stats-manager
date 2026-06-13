@@ -1,11 +1,11 @@
 "use client";
 
+import { gridContainer } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.styles";
 import {
   TLeagueTableColumn,
   TLeagueTableRow,
 } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
 import { Box } from "@mui/material";
-import { grey } from "@mui/material/colors";
 import {
   MaterialReactTable,
   MRT_ColumnDef,
@@ -42,14 +42,7 @@ export const PrefixedLeagueTableDataGrid = ({
   });
 
   return (
-    <Box
-      sx={{
-        mt: 1,
-        border: "1px solid",
-        borderColor: grey[700],
-        borderRadius: 1,
-      }}
-    >
+    <Box sx={gridContainer}>
       <MaterialReactTable table={table} />
     </Box>
   );

@@ -1,3 +1,9 @@
+import {
+  addTitle,
+  container,
+  errorButton,
+  viewTitle,
+} from "@/app/[lang]/[profileUrl]/[tableId]/results/results.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
@@ -37,7 +43,7 @@ export default async function Results({ params }: IResults) {
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.noResults}>
           <Button
-            sx={{ marginTop: "8px" }}
+            sx={errorButton}
             href={`/${profileUrl}/${tableId}`}
             variant="contained"
           >
@@ -49,24 +55,10 @@ export default async function Results({ params }: IResults) {
   }
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "8px",
-        alignItems: "center",
-      }}
-    >
+    <Box sx={container}>
       {isAdmin && !!upcomingFixtures.length && (
         <>
-          <Typography
-            variant="body1"
-            sx={{
-              fontWeight: 500,
-              textAlign: "center",
-              padding: "16px",
-            }}
-          >
+          <Typography variant="body1" sx={addTitle}>
             {dict.results.add}
           </Typography>
           <SuspenseWithLoader>
@@ -80,15 +72,7 @@ export default async function Results({ params }: IResults) {
       )}
       {!!pastFixtures.length && (
         <>
-          <Typography
-            variant="body1"
-            sx={{
-              fontWeight: 500,
-              textAlign: "center",
-              padding: "16px",
-              marginTop: "24px",
-            }}
-          >
+          <Typography variant="body1" sx={viewTitle}>
             {dict.results.view}
           </Typography>
 

@@ -1,5 +1,15 @@
 "use client";
 
+import {
+  checkIcon,
+  container,
+  optionBox,
+  optionContent,
+  optionDescription,
+  optionIcon,
+  optionTitle,
+  selectedBadge,
+} from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.styles";
 import { getOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.service";
 import { IRootDictionary } from "@/types/dictionary";
 import CheckIcon from "@mui/icons-material/Check";
@@ -8,7 +18,6 @@ import FormatListNumberedIcon from "@mui/icons-material/FormatListNumbered";
 import LayersIcon from "@mui/icons-material/Layers";
 import LoopIcon from "@mui/icons-material/Loop";
 import { Box, Typography } from "@mui/material";
-import { grey } from "@mui/material/colors";
 
 type TTournamentFormat =
   | "roundRobin"
@@ -36,15 +45,7 @@ export const TournamentFormatOptions = ({
 }: ITournamentFormatOptionsProps) => {
   const options = getOptions(dict);
   return (
-    <Box
-      sx={{
-        width: "100%",
-        maxWidth: "360px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "12px",
-      }}
-    >
+    <Box sx={container}>
       {options.map((option) => {
         const isSelected = selected === option.id;
         const Icon = option.Icon;
@@ -56,65 +57,27 @@ export const TournamentFormatOptions = ({
             role="button"
             tabIndex={0}
             sx={{
-              position: "relative",
-              p: 2,
-              pr: 5,
-              borderRadius: 2,
-              cursor: "pointer",
-              userSelect: "none",
-              backgroundColor: grey[800],
-              border: "2px solid",
+              ...optionBox,
               borderColor: isSelected ? "primary.main" : "transparent",
-              transition: "border-color 160ms ease",
-              outline: "none",
-              "&:hover": {
-                backgroundColor: grey[700],
-              },
             }}
           >
             {isSelected && (
-              <Box
-                sx={{
-                  position: "absolute",
-                  top: 10,
-                  right: 10,
-                  width: 24,
-                  height: 24,
-                  borderRadius: "50%",
-                  bgcolor: "primary.main",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <CheckIcon sx={{ fontSize: 16, color: "common.white" }} />
+              <Box sx={selectedBadge}>
+                <CheckIcon sx={checkIcon} />
               </Box>
             )}
-            <Box sx={{ display: "flex", gap: 2, alignItems: "flex-start" }}>
+            <Box sx={optionContent}>
               <Icon
                 sx={{
-                  fontSize: 30,
-                  mt: 0.25,
+                  ...optionIcon,
                   color: isSelected ? "primary.main" : "text.secondary",
                 }}
               />
               <Box>
-                <Typography
-                  variant="body1"
-                  sx={{
-                    fontWeight: 700,
-                  }}
-                >
+                <Typography variant="body1" sx={optionTitle}>
                   {option.title}
                 </Typography>
-                <Typography
-                  variant="body2"
-                  sx={{
-                    color: "text.secondary",
-                    mt: 0.5,
-                    lineHeight: 1.4,
-                  }}
-                >
+                <Typography variant="body2" sx={optionDescription}>
                   {option.description}
                 </Typography>
               </Box>

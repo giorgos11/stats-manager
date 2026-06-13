@@ -1,20 +1,18 @@
-import type { SxProps, Theme } from "@mui/material/styles";
-
-export const addParticipantsRootSx: SxProps<Theme> = {
+export const addParticipantsRoot = {
   width: "100%",
   maxWidth: 520,
   mx: "auto",
   p: 2,
 };
 
-export const addParticipantsFormControlSx: SxProps<Theme> = {
+export const addParticipantsFormControl = {
   display: "flex",
   flexDirection: "column",
   gap: 2,
   width: "100%",
 };
 
-export const addParticipantsInputPaperSx: SxProps<Theme> = {
+export const addParticipantsInputPaper = {
   display: "flex",
   alignItems: "stretch",
   gap: 1,
@@ -25,7 +23,7 @@ export const addParticipantsInputPaperSx: SxProps<Theme> = {
   borderColor: "divider",
 };
 
-export const addParticipantsInputBaseSx: SxProps<Theme> = {
+export const addParticipantsInputBase = {
   flex: 1,
   px: 1.5,
   py: 1,
@@ -34,18 +32,22 @@ export const addParticipantsInputBaseSx: SxProps<Theme> = {
   },
 };
 
-export const addParticipantsAddButtonSx: SxProps<Theme> = {
+export const addParticipantsAddButton = {
   minWidth: 52,
   px: 0,
   borderRadius: 1.5,
 };
 
-export const addParticipantsRosterHeaderStackSx: SxProps<Theme> = {
+export const addParticipantsRosterHeaderStack = {
   mt: 1,
+  alignItems: "baseline",
+  justifyContent: "space-between",
 };
 
-export const getAddParticipantsRosterListStackSx = (
-  hasParticipants: boolean,
-): SxProps<Theme> => ({
-  minHeight: hasParticipants ? "auto" : 0,
-});
+export const addParticipantsRosterTitle = {
+  fontWeight: 600,
+};
+
+export const addParticipantsRosterCount = {
+  fontWeight: 700,
+};

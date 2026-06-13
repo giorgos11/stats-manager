@@ -2,8 +2,13 @@
 
 import { addResults } from "@/app/actions/fixtures";
 import {
-  addResultsInputBaseSx,
-  addResultsInputSx,
+  addResultsAwayTeamName,
+  addResultsFixtureRow,
+  addResultsFormControl,
+  addResultsInput,
+  addResultsInputBase,
+  addResultsTeamBox,
+  addResultsTeamName,
 } from "@/app/components/AddResults/AddResults.styles";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
@@ -81,27 +86,12 @@ export const AddResults = ({
   return (
     <Form action={formAction}>
       <input type="hidden" name="tableId" value={tableId} />
-      <FormControl sx={{ display: "flex", gap: "16px" }}>
+      <FormControl sx={addResultsFormControl}>
         {upcomingFixtures.map((fixture) => (
-          <Box key={fixture.id} sx={{ display: "flex", gap: "16px" }}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between ",
-                flex: 0.5,
-                gap: "16px",
-              }}
-            >
+          <Box key={fixture.id} sx={addResultsFixtureRow}>
+            <Box sx={addResultsTeamBox}>
               <Tooltip title={participantsNameMap[fixture.homeTeamId]}>
-                <Typography
-                  sx={{
-                    textOverflow: "ellipsis",
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    width: { xs: "110px", md: "160px" },
-                  }}
-                >
+                <Typography sx={addResultsTeamName}>
                   {participantsNameMap[fixture.homeTeamId]}
                 </Typography>
               </Tooltip>
@@ -110,48 +100,32 @@ export const AddResults = ({
                 name={`homeGoals_${fixture.id}`}
                 slotProps={{
                   input: {
-                    sx: addResultsInputBaseSx,
+                    sx: addResultsInputBase,
                   },
                   htmlInput: {
-                    style: addResultsInputSx,
+                    style: addResultsInput,
                   },
                 }}
                 defaultValue=""
               ></TextField>
             </Box>
 
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between ",
-                flex: 0.5,
-                gap: "16px",
-              }}
-            >
+            <Box sx={addResultsTeamBox}>
               <TextField
                 label=""
                 name={`awayGoals_${fixture.id}`}
                 slotProps={{
                   input: {
-                    sx: addResultsInputBaseSx,
+                    sx: addResultsInputBase,
                   },
                   htmlInput: {
-                    style: addResultsInputSx,
+                    style: addResultsInput,
                   },
                 }}
                 defaultValue=""
               ></TextField>
               <Tooltip title={participantsNameMap[fixture.awayTeamId]}>
-                <Typography
-                  sx={{
-                    textOverflow: "ellipsis",
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    width: { xs: "110px", md: "160px" },
-                    textAlign: "right",
-                  }}
-                >
+                <Typography sx={addResultsAwayTeamName}>
                   {participantsNameMap[fixture.awayTeamId]}
                 </Typography>
               </Tooltip>

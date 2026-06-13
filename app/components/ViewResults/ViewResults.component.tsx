@@ -1,3 +1,10 @@
+import {
+  awayTeamName,
+  fixtureRow,
+  score,
+  teamBox,
+  teamName,
+} from "@/app/components/ViewResults/ViewResults.styles";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { Fixtures, Participant } from "@prisma/client";
 
@@ -18,67 +25,20 @@ export const ViewResults = ({ participants, fixtures }: IViewResults) => {
   return (
     <>
       {fixtures.map((fixture) => (
-        <Box key={fixture.id} sx={{ display: "flex", gap: "16px" }}>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between ",
-              flex: 0.5,
-            }}
-          >
+        <Box key={fixture.id} sx={fixtureRow}>
+          <Box sx={teamBox}>
             <Tooltip title={participantsNameMap[fixture.homeTeamId]}>
-              <Typography
-                sx={{
-                  textOverflow: "ellipsis",
-                  overflow: "hidden",
-                  whiteSpace: "nowrap",
-                  width: { xs: "110px", md: "160px" },
-                }}
-              >
+              <Typography sx={teamName}>
                 {participantsNameMap[fixture.homeTeamId]}
               </Typography>
             </Tooltip>
-            <Typography
-              sx={{
-                border: "1px solid",
-                borderColor: "grey.800",
-                bgcolor: "grey.900",
-                padding: "4px 12px",
-              }}
-            >
-              {fixture.homeGoals}
-            </Typography>
+            <Typography sx={score}>{fixture.homeGoals}</Typography>
           </Box>
 
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between ",
-              flex: 0.5,
-            }}
-          >
-            <Typography
-              sx={{
-                border: "1px solid",
-                borderColor: "grey.800",
-                bgcolor: "grey.900",
-                padding: "4px 12px",
-              }}
-            >
-              {fixture.awayGoals}
-            </Typography>
+          <Box sx={teamBox}>
+            <Typography sx={score}>{fixture.awayGoals}</Typography>
             <Tooltip title={participantsNameMap[fixture.awayTeamId]}>
-              <Typography
-                sx={{
-                  textOverflow: "ellipsis",
-                  overflow: "hidden",
-                  whiteSpace: "nowrap",
-                  width: { xs: "110px", md: "160px" },
-                  textAlign: "right",
-                }}
-              >
+              <Typography sx={awayTeamName}>
                 {participantsNameMap[fixture.awayTeamId]}
               </Typography>
             </Tooltip>

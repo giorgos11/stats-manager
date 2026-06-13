@@ -1,3 +1,8 @@
+import {
+  container,
+  errorButton,
+  title,
+} from "@/app/[lang]/[profileUrl]/[tableId]/custom-stats/customStats.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component.client";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
@@ -21,7 +26,7 @@ export default async function CustomStats({ params }: ICustomStats) {
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.noTable}>
           <Button
-            sx={{ marginTop: "8px" }}
+            sx={errorButton}
             href={`/${profileUrl}`}
             variant="contained"
           >
@@ -36,7 +41,7 @@ export default async function CustomStats({ params }: ICustomStats) {
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.notCustom}>
           <Button
-            sx={{ marginTop: "8px" }}
+            sx={errorButton}
             href={`/${profileUrl}/${tableId}`}
             variant="contained"
           >
@@ -52,7 +57,7 @@ export default async function CustomStats({ params }: ICustomStats) {
     return (
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.noUser}>
-          <Button sx={{ marginTop: "8px" }} href="/sign-in" variant="contained">
+          <Button sx={errorButton} href="/sign-in" variant="contained">
             {dict.header.signIn}
           </Button>
         </ErrorHandler>
@@ -63,7 +68,7 @@ export default async function CustomStats({ params }: ICustomStats) {
     return (
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.notAdmin}>
-          <Button sx={{ marginTop: "8px" }} href="/" variant="contained">
+          <Button sx={errorButton} href="/" variant="contained">
             {dict.errorMessages.returnToHomepage}
           </Button>
         </ErrorHandler>
@@ -71,22 +76,8 @@ export default async function CustomStats({ params }: ICustomStats) {
     );
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "8px",
-        alignItems: "center",
-      }}
-    >
-      <Typography
-        variant="body1"
-        sx={{
-          fontWeight: 500,
-          textAlign: "center",
-          padding: "16px",
-        }}
-      >
+    <Box sx={container}>
+      <Typography variant="body1" sx={title}>
         {dict.stats.title}
       </Typography>
       <SuspenseWithLoader>

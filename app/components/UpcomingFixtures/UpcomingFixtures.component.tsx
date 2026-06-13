@@ -1,3 +1,4 @@
+import { title } from "@/app/components/UpcomingFixtures/UpcomingFixtures.styles";
 import { UpcomingFixture } from "@/app/components/UpcomingFixture/UpcomingFixture.component";
 import { IRootDictionary } from "@/types/dictionary";
 import { getFixturesByTableId } from "@/utils/fixtures";
@@ -27,14 +28,7 @@ export const UpcomingFixtures = async ({
 
   return (
     <>
-      <Typography
-        variant="body1"
-        sx={{
-          fontWeight: 500,
-          textAlign: "center",
-          padding: "24px 0 8px",
-        }}
-      >
+      <Typography variant="body1" sx={title}>
         {dict.fixtures.label}
       </Typography>
       {upcomingFixtures.map((fixture) => (

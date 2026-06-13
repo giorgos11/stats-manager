@@ -1,3 +1,8 @@
+import {
+  container,
+  header,
+  title,
+} from "@/app/components/CustomTable/CustomTable.styles";
 import { nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
 import { IRootDictionary } from "@/types/dictionary";
 import { TStat, TStats } from "@/types/stats";
@@ -99,26 +104,13 @@ export const CustomTable = async ({
   });
 
   return (
-    <Box
-      sx={{
-        maxWidth: "90vw",
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
+    <Box sx={container}>
+      <Box sx={header}>
         <Tooltip title={`${table.name} - ${table.season}`}>
           <Typography
             variant="body1"
             sx={{
-              fontWeight: "500",
-              textOverflow: "ellipsis",
-              overflow: "hidden",
-              whiteSpace: "nowrap",
+              ...title,
               maxWidth: `calc(${tableWidth}px - 40px)`,
             }}
           >

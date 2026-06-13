@@ -1,3 +1,11 @@
+import {
+  avatar,
+  cardBase,
+  cardEmphasized,
+  content,
+  nameText,
+  subtitleText,
+} from "@/app/components/ParticipantCard/ParticipantCard.styles";
 import { Avatar, Box, Paper, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 
@@ -20,42 +28,17 @@ export const ParticipantCard = ({
     <Paper
       elevation={0}
       sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: 1.5,
-        py: 1.5,
-        px: 2,
-        borderRadius: 2,
+        ...cardBase,
         bgcolor: emphasized ? "background.paper" : "action.hover",
-        border: 1,
-        borderColor: "divider",
-        ...(emphasized && {
-          borderLeftWidth: 4,
-          borderLeftColor: "primary.main",
-          pl: 1.75,
-        }),
+        ...(emphasized && cardEmphasized),
       }}
     >
-      <Avatar
-        sx={{
-          width: 44,
-          height: 44,
-          bgcolor: "primary.dark",
-          typography: "subtitle2",
-          fontWeight: 600,
-        }}
-      >
-        {name.trim().charAt(0).toUpperCase()}
-      </Avatar>
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="subtitle1" noWrap sx={{
-          fontWeight: 600
-        }}>
+      <Avatar sx={avatar}>{name.trim().charAt(0).toUpperCase()}</Avatar>
+      <Box sx={content}>
+        <Typography variant="subtitle1" noWrap sx={nameText}>
           {name}
         </Typography>
-        <Typography variant="caption" sx={{
-          color: "text.secondary"
-        }}>
+        <Typography variant="caption" sx={subtitleText}>
           {subtitle}
         </Typography>
       </Box>
