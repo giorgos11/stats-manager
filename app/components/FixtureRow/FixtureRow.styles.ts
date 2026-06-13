@@ -3,21 +3,22 @@ export const fixtureRow = {
   gap: "16px",
 };
 
-export const teamBox = {
+export const fixtureRowTeamBox = {
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between ",
   flex: 0.5,
+  gap: "16px",
 };
 
-export const teamName = {
+export const fixtureRowTeamName = {
   textOverflow: "ellipsis",
   overflow: "hidden",
   whiteSpace: "nowrap",
   width: { xs: "110px", md: "160px" },
 };
 
-export const awayTeamName = {
+export const fixtureRowAwayTeamName = {
   textOverflow: "ellipsis",
   overflow: "hidden",
   whiteSpace: "nowrap",
@@ -25,9 +26,14 @@ export const awayTeamName = {
   textAlign: "right",
 };
 
-export const score = {
-  border: "1px solid",
-  borderColor: "grey.800",
-  bgcolor: "grey.900",
-  padding: "4px 12px",
+export const fixtureRowInputBase = {
+  height: "36px",
+  width: "36px",
+  textAlign: "center",
+  padding: "4px",
+};
+
+export const fixtureRowInput = {
+  padding: "0",
+  textAlign: "center",
 };

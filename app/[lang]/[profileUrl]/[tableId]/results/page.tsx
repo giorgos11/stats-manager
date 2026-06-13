@@ -7,7 +7,6 @@ import {
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import { AddResults } from "@/app/components/AddResults/AddResults.component";
 import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
 import { getFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -40,17 +39,15 @@ export default async function Results({ params }: IResults) {
     (isAdmin && !upcomingFixtures.length && !pastFixtures.length)
   ) {
     return (
-      <SuspenseWithLoader>
-        <ErrorHandler message={dict.errorMessages.noResults}>
-          <Button
-            sx={errorButton}
-            href={`/${profileUrl}/${tableId}`}
-            variant="contained"
-          >
-            {dict.errorMessages.return}
-          </Button>
-        </ErrorHandler>
-      </SuspenseWithLoader>
+      <ErrorHandler message={dict.errorMessages.noResults}>
+        <Button
+          sx={errorButton}
+          href={`/${profileUrl}/${tableId}`}
+          variant="contained"
+        >
+          {dict.errorMessages.return}
+        </Button>
+      </ErrorHandler>
     );
   }
 
@@ -61,13 +58,11 @@ export default async function Results({ params }: IResults) {
           <Typography variant="body1" sx={addTitle}>
             {dict.results.add}
           </Typography>
-          <SuspenseWithLoader>
-            <AddResults
-              upcomingFixtures={upcomingFixtures as Fixtures[]}
-              participants={participants}
-              tableId={tableId}
-            />
-          </SuspenseWithLoader>
+          <AddResults
+            upcomingFixtures={upcomingFixtures as Fixtures[]}
+            participants={participants}
+            tableId={tableId}
+          />
         </>
       )}
       {!!pastFixtures.length && (
@@ -76,12 +71,10 @@ export default async function Results({ params }: IResults) {
             {dict.results.view}
           </Typography>
 
-          <SuspenseWithLoader>
-            <ViewResults
-              participants={participants}
-              fixtures={pastFixtures as Fixtures[]}
-            />
-          </SuspenseWithLoader>
+          <ViewResults
+            participants={participants}
+            fixtures={pastFixtures as Fixtures[]}
+          />
         </>
       )}
     </Box>
