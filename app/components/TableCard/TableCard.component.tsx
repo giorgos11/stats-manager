@@ -1,3 +1,5 @@
+import { Actions } from "@/app/components/Actions/Actions.component.client";
+import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
 import { IRootDictionary } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";
 import { getIsAdmin } from "@/utils/users";
@@ -5,8 +7,7 @@ import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import EventIcon from "@mui/icons-material/Event";
 import { Box, Button, Card, Typography } from "@mui/material";
 import { Tables } from "@prisma/client";
-import { Actions } from "@/app/components/Actions/Actions.component.client";
-import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
+import Link from "next/link";
 
 interface ITableCard {
   table: Tables;
@@ -34,8 +35,9 @@ export const TableCard = async ({ table, profileUrl, dict }: ITableCard) => {
           variant="body1"
           sx={{
             fontWeight: "500",
-            textDecoration: "underline"
-          }}>
+            textDecoration: "underline",
+          }}
+        >
           {dict.supportedTypes[table.type as TTableType]}
         </Typography>
         <Box sx={{ marginLeft: "auto" }}>
@@ -50,14 +52,11 @@ export const TableCard = async ({ table, profileUrl, dict }: ITableCard) => {
         <EventIcon />
         <Typography variant="body2">{table.season}</Typography>
       </Box>
-      <Button
-        sx={{ marginTop: "8px" }}
-        href={`/${profileUrl}/${table.id}`}
-        variant="contained"
-        fullWidth
-      >
-        {dict.viewDetails}
-      </Button>
+      <Link href={`/${profileUrl}/${table.id}`}>
+        <Button sx={{ marginTop: "8px" }} variant="contained" fullWidth>
+          {dict.viewDetails}
+        </Button>
+      </Link>
     </Card>
   );
 };
