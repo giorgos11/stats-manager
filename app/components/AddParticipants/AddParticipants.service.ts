@@ -1,28 +1,16 @@
 import { addParticipants } from "@/app/actions/participants";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
-import { User } from "@prisma/client";
-import { useRouter } from "next/navigation";
 import {
   useActionState,
   useCallback,
   useEffect,
-  useRef,
   useState,
   type ChangeEvent,
   type KeyboardEvent,
 } from "react";
 
-interface IAddParticipantsService {
-  tableId: string;
-  user: User;
-}
-
-export const useAddParticipantsService = ({
-  tableId,
-  user,
-}: IAddParticipantsService) => {
-  const router = useRouter();
+export const useAddParticipantsService = () => {
   const dict = useTranslation();
   const [name, setName] = useState("");
   const [participants, setParticipants] = useState<string[]>([]);
@@ -33,7 +21,6 @@ export const useAddParticipantsService = ({
     addParticipants,
     null,
   );
-  const wasPendingRef = useRef(false);
 
   const commitDraft = useCallback(() => {
     if (!name.trim()) return;
@@ -63,22 +50,6 @@ export const useAddParticipantsService = ({
   );
 
   useEffect(() => {
-    if (isPending) {
-      wasPendingRef.current = true;
-      return;
-    }
-
-    if (!wasPendingRef.current) {
-      return;
-    }
-
-    wasPendingRef.current = false;
-
-    if (message === "success") {
-      router.push(`/${user?.username ?? user?.url}/${tableId}`);
-      return;
-    }
-
     if (message === "error") {
       showSnackbar(
         `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
@@ -89,11 +60,7 @@ export const useAddParticipantsService = ({
   }, [
     isPending,
     message,
-    router,
     showSnackbar,
-    tableId,
-    user?.username,
-    user?.url,
     dict.errorMessages.somethingWentWrong,
     dict.errorMessages.tryAgain,
   ]);

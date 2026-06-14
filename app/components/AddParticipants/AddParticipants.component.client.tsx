@@ -1,5 +1,20 @@
 "use client";
 
+import { useAddParticipantsService } from "@/app/components/AddParticipants/AddParticipants.service";
+import {
+  addParticipantsAddButton,
+  addParticipantsFormControl,
+  addParticipantsInputBase,
+  addParticipantsInputPaper,
+  addParticipantsRoot,
+  addParticipantsRosterCount,
+  addParticipantsRosterHeaderStack,
+  addParticipantsRosterTitle,
+} from "@/app/components/AddParticipants/AddParticipants.styles";
+import { ParticipantCard } from "@/app/components/ParticipantCard/ParticipantCard.component";
+import { ParticipantCardDeleteAction } from "@/app/components/ParticipantCard/ParticipantCardDeleteAction.component.client";
+import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import AddIcon from "@mui/icons-material/Add";
 import {
   Box,
@@ -10,30 +25,13 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { User } from "@prisma/client";
 import Form from "next/form";
-import { ParticipantCard } from "@/app/components/ParticipantCard/ParticipantCard.component";
-import { ParticipantCardDeleteAction } from "@/app/components/ParticipantCard/ParticipantCardDeleteAction.component.client";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
-import {
-  addParticipantsAddButton,
-  addParticipantsFormControl,
-  addParticipantsInputBase,
-  addParticipantsInputPaper,
-  addParticipantsRosterCount,
-  addParticipantsRosterHeaderStack,
-  addParticipantsRosterTitle,
-  addParticipantsRoot,
-} from "@/app/components/AddParticipants/AddParticipants.styles";
-import { useAddParticipantsService } from "@/app/components/AddParticipants/AddParticipants.service";
 
 interface IAddParticipants {
   tableId: string;
-  user: User;
 }
 
-export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
+export const AddParticipants = ({ tableId }: IAddParticipants) => {
   const dict = useTranslation();
 
   const {
@@ -45,7 +43,7 @@ export const AddParticipants = ({ tableId, user }: IAddParticipants) => {
     commitDraft,
     deleteParticipant,
     handleKeyDownParticipantName,
-  } = useAddParticipantsService({ tableId, user });
+  } = useAddParticipantsService();
 
   return (
     <Box sx={addParticipantsRoot}>

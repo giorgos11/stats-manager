@@ -3,6 +3,7 @@ export const container = {
   flexDirection: "column",
   gap: "8px",
   alignItems: "center",
+  pb: "16px",
 };
 
 export const errorButton = {

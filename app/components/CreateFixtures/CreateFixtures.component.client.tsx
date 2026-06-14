@@ -9,7 +9,7 @@ import { CreateFixturesManual } from "@/app/components/CreateFixturesManual/Crea
 import { IRootDictionary } from "@/types/dictionary";
 import { TFixture } from "@/types/fixtues";
 import { Box, Chip } from "@mui/material";
-import { Participant, User } from "@prisma/client";
+import { Participant } from "@prisma/client";
 import { useEffect, useState } from "react";
 
 type TFixtureMode = "auto" | "manual";
@@ -19,7 +19,6 @@ interface ICreateFixtures {
   participants: Participant[];
   tableId: string;
   dict: IRootDictionary;
-  user: User;
 }
 
 export const CreateFixtures = ({
@@ -27,7 +26,6 @@ export const CreateFixtures = ({
   participants,
   tableId,
   dict,
-  user,
 }: ICreateFixtures) => {
   const isFixturesGenerated = fixtures.length > 0;
   const defaultMode = isFixturesGenerated ? "manual" : "auto";
@@ -61,7 +59,6 @@ export const CreateFixtures = ({
           participants={participants}
           tableId={tableId}
           dict={dict}
-          user={user}
         />
       ) : (
         <CreateFixturesManual

@@ -27,11 +27,7 @@ export default async function Fixtures({ params }: IFixtures) {
     return (
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.noTable}>
-          <Button
-            sx={errorButton}
-            href={`/${profileUrl}`}
-            variant="contained"
-          >
+          <Button sx={errorButton} href={`/${profileUrl}`} variant="contained">
             {dict.errorMessages.return}
           </Button>
         </ErrorHandler>
@@ -77,7 +73,6 @@ export default async function Fixtures({ params }: IFixtures) {
           participants={participants}
           tableId={tableId}
           dict={dict}
-          user={user}
         />
       </SuspenseWithLoader>
       <SuspenseWithLoader>

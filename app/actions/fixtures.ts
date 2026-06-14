@@ -17,6 +17,7 @@ import {
 } from "@/utils/stats";
 import { getTableById, getUserTables } from "@/utils/tables";
 import { Fixtures, Tables } from "@prisma/client";
+import { redirect } from "next/navigation";
 
 export async function addFixture(
   _currentState: string | null,
@@ -114,11 +115,11 @@ export async function addFixturesAuto(
     });
 
     await revalidateFixturesByTableId({ tableId });
-    return "success";
   } catch (error) {
     console.error("Error creating fixtures:", error);
     return "error";
   }
+  redirect(`/${user?.username ?? user?.url}/${tableId}`);
 }
 
 export async function addResults(

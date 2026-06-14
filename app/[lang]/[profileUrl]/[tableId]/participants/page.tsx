@@ -39,11 +39,7 @@ export default async function Participants({ params }: IParticipants) {
     return (
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.noTable}>
-          <Button
-            sx={errorButton}
-            href={`/${profileUrl}`}
-            variant="contained"
-          >
+          <Button sx={errorButton} href={`/${profileUrl}`} variant="contained">
             {dict.errorMessages.return}
           </Button>
         </ErrorHandler>
@@ -68,7 +64,7 @@ export default async function Participants({ params }: IParticipants) {
         {dict.participants.title}
       </Typography>
       <SuspenseWithLoader>
-        <AddParticipants tableId={tableId} user={user} />
+        <AddParticipants tableId={tableId} />
       </SuspenseWithLoader>
     </Box>
   );
