@@ -28,7 +28,7 @@ export const AddResults = ({
   const [message, formAction, isPending] = useActionState(addResults, null);
 
   useEffect(() => {
-    if (message === "success") {
+    if (message === "success" && !isPending) {
       showSnackbar(
         dict.results.addedSuccessfully || "Results added successfully",
         true,
@@ -37,7 +37,7 @@ export const AddResults = ({
       return;
     }
 
-    if (message === "error") {
+    if (message === "error" && !isPending) {
       showSnackbar(
         `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         true,
