@@ -9,7 +9,6 @@ import { useTranslation } from "@/app/components/TranslationProvider/Translation
 import { FormControl } from "@mui/material";
 import { Fixtures, Participant } from "@prisma/client";
 import Form from "next/form";
-import { useRouter } from "next/navigation";
 import { Fragment, useActionState, useEffect } from "react";
 
 interface IAddResults {
@@ -23,24 +22,22 @@ export const AddResults = ({
   participants,
   tableId,
 }: IAddResults) => {
-  const router = useRouter();
   const { showSnackbar } = useSnackbar();
   const dict = useTranslation();
 
   const [message, formAction, isPending] = useActionState(addResults, null);
 
   useEffect(() => {
-    if (message === "success" && !isPending) {
-      router.refresh();
+    if (message === "success") {
       showSnackbar(
         dict.results.addedSuccessfully || "Results added successfully",
-        false,
+        true,
         "success",
       );
       return;
     }
 
-    if (message === "error" && !isPending) {
+    if (message === "error") {
       showSnackbar(
         `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
         true,
@@ -51,7 +48,6 @@ export const AddResults = ({
   }, [
     isPending,
     message,
-    router,
     showSnackbar,
     dict.errorMessages.somethingWentWrong,
     dict.errorMessages.tryAgain,

@@ -3,6 +3,7 @@
 import { defaultStatsPerType } from "@/constants/stats";
 import { TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
+import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import {
   getParticipantsByTableId,
@@ -12,6 +13,7 @@ import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
 import { getUserTables } from "@/utils/tables";
 
 import { Participant } from "@prisma/client";
+import { redirect } from "next/navigation";
 
 type TParticipantsWithoutId = Omit<Participant, "id">;
 
@@ -19,8 +21,14 @@ export async function addParticipants(
   _currentState: string | null,
   formData: FormData,
 ) {
+  const user = await getUserByClerkID();
+  const tableId = formData.get("tableId") as string;
+
+  if (!user) {
+    throw new Error("User don't found");
+  }
+
   try {
-    const tableId = formData.get("tableId") as string;
     const currentParticipants = await getParticipantsByTableId({ tableId });
     const currentStats = (await getStatsByTableId({ tableId })) as TStats[];
 
@@ -29,7 +37,6 @@ export async function addParticipants(
     );
 
     const tables = await getUserTables();
-
     const table = tables.find((table) => table.id === tableId);
 
     if (!table) {
@@ -87,9 +94,9 @@ export async function addParticipants(
 
     await revalidateParticipantsByTableId({ tableId });
     await revalidateStatsByTableId({ tableId });
-    return "success";
   } catch (error) {
     console.error("Error creating table:", error);
     return "error";
   }
+  redirect(`/${user?.username ?? user?.url}/${tableId}`);
 }
