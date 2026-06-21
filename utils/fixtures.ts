@@ -12,7 +12,7 @@ const fixturesByTableIdCacheKey = (tableId: string) =>
 
 export const getFixturesByTableId = async ({ tableId }: TFixturesByTableId) => {
   "use cache";
-  cacheTag(fixturesByTableIdCacheKey(tableId), "max"); // cache per table id
+  cacheTag(fixturesByTableIdCacheKey(tableId)); // cache per table id
   try {
     const fixtures = await prisma.fixtures.findMany({
       where: {
