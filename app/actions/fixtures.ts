@@ -4,11 +4,11 @@ import {
   generateRoundRobinFixtures,
   TRoundRobinRounds,
 } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
-import { TStats } from "@/types/stats";
+import { TStat, TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
-import { getFixtureById, revalidateFixturesByTableId } from "@/utils/fixtures";
+import { revalidateFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
 import {
   getStatsByTableId,
@@ -16,7 +16,7 @@ import {
   revalidateStatsByTableId,
 } from "@/utils/stats";
 import { getTableById, getUserTables } from "@/utils/tables";
-import { Fixtures, Tables } from "@prisma/client";
+import { Tables } from "@prisma/client";
 import { redirect } from "next/navigation";
 
 export async function addFixture(
@@ -128,96 +128,104 @@ export async function addResults(
 ) {
   const tableId = formData.get("tableId") as string;
 
-  const homeGoals: string[] = [];
-  const awayGoals: string[] = [];
-  const fixturesIds: string[] = [];
+  const resultsByFixtureId: Record<
+    string,
+    { homeGoals: string; awayGoals: string }
+  > = {};
 
   for (const [key, value] of formData.entries()) {
     if (key.startsWith("homeGoals_")) {
       const fixtureId = key.replace("homeGoals_", "");
-
-      fixturesIds.push(fixtureId);
-      homeGoals.push(value as string);
+      const current = resultsByFixtureId[fixtureId] ?? {
+        homeGoals: "",
+        awayGoals: "",
+      };
+      resultsByFixtureId[fixtureId] = {
+        ...current,
+        homeGoals: value as string,
+      };
     }
     if (key.startsWith("awayGoals_")) {
-      awayGoals.push(value as string);
+      const fixtureId = key.replace("awayGoals_", "");
+      const current = resultsByFixtureId[fixtureId] ?? {
+        homeGoals: "",
+        awayGoals: "",
+      };
+      resultsByFixtureId[fixtureId] = {
+        ...current,
+        awayGoals: value as string,
+      };
     }
   }
 
   try {
-    let data: { [key: string]: { homeGoals: string; awayGoals: string } } = {};
-
-    const fixturesUpdates = fixturesIds
-      .map((fixtureId, index) => {
-        if (homeGoals[index] === "" || awayGoals[index] === "") {
+    const validResults = Object.entries(resultsByFixtureId).filter(
+      ([, { homeGoals, awayGoals }]) => {
+        if (homeGoals === "" || awayGoals === "") {
           return false;
         }
-        if (
-          isNaN(Number(homeGoals[index])) ||
-          isNaN(Number(awayGoals[index]))
-        ) {
+        if (isNaN(Number(homeGoals)) || isNaN(Number(awayGoals))) {
           return false;
         }
+        return true;
+      },
+    );
 
-        data = {
-          ...data,
-          [fixtureId]: {
-            homeGoals: homeGoals[index],
-            awayGoals: awayGoals[index],
-          },
-        };
-
-        return prisma.fixtures.update({
-          where: { id: fixtureId },
-          data: { homeGoals: homeGoals[index], awayGoals: awayGoals[index] },
-        });
-      })
-      .filter(Boolean);
+    if (validResults.length === 0) {
+      return "success";
+    }
 
     const table = (await getTableById({ tableId })) as Tables;
     const stats = (await getStatsByTableId({ tableId })) as TStats[];
 
-    const participantsUpdatedStats = await Promise.all(
-      Object.keys(data).map(async (id) => {
-        const fixture = (await getFixtureById({ id })) as Fixtures;
-        const homeParticipantStats = stats.find(
-          (stat) => stat.participantId === fixture.homeTeamId,
-        )?.stats;
-        const awayParticipantStats = stats.find(
-          (stat) => stat.participantId === fixture.awayTeamId,
-        )?.stats;
+    const fixtureIds = validResults.map(([id]) => id);
+    const fixtures = await prisma.fixtures.findMany({
+      where: { id: { in: fixtureIds }, tableId },
+    });
+    const fixturesById = new Map(
+      fixtures.map((fixture) => [fixture.id, fixture]),
+    );
 
-        const updatedStats = getUpdatedStats({
-          type: table.type as TTableType,
-          homeParticipantStats,
-          awayParticipantStats,
-          homeGoals: data[id].homeGoals,
-          awayGoals: data[id].awayGoals,
-        });
+    const runningStats = new Map<string, TStat[]>(
+      stats.map((stat) => [stat.participantId, stat.stats as TStat[]]),
+    );
+    const updatedParticipantIds = new Set<string>();
 
-        return {
-          ...updatedStats,
-          homeTeamId: fixture.homeTeamId,
-          awayTeamId: fixture.awayTeamId,
-        };
+    for (const [fixtureId, goals] of validResults) {
+      const fixture = fixturesById.get(fixtureId);
+      if (!fixture) {
+        continue;
+      }
+
+      const updatedStats = getUpdatedStats({
+        type: table.type as TTableType,
+        homeParticipantStats: runningStats.get(fixture.homeTeamId),
+        awayParticipantStats: runningStats.get(fixture.awayTeamId),
+        homeGoals: goals.homeGoals,
+        awayGoals: goals.awayGoals,
+      });
+
+      runningStats.set(fixture.homeTeamId, updatedStats.home);
+      runningStats.set(fixture.awayTeamId, updatedStats.away);
+      updatedParticipantIds.add(fixture.homeTeamId);
+      updatedParticipantIds.add(fixture.awayTeamId);
+    }
+
+    const fixturesUpdates = validResults.map(([fixtureId, goals]) =>
+      prisma.fixtures.update({
+        where: { id: fixtureId },
+        data: { homeGoals: goals.homeGoals, awayGoals: goals.awayGoals },
       }),
     );
 
-    participantsUpdatedStats.forEach(async (participantStats) => {
-      const { home, away, homeTeamId, awayTeamId } = participantStats;
+    const statsUpdates = [...updatedParticipantIds].map((participantId) =>
+      prisma.stats.update({
+        where: { tableId, participantId },
+        data: { stats: runningStats.get(participantId) },
+      }),
+    );
 
-      await prisma.stats.update({
-        where: { tableId, participantId: homeTeamId },
-        data: { stats: home },
-      });
-
-      await prisma.stats.update({
-        where: { tableId, participantId: awayTeamId },
-        data: { stats: away },
-      });
-    });
-
-    await Promise.all(fixturesUpdates);
+    await Promise.all([...fixturesUpdates, ...statsUpdates]);
 
     await revalidateFixturesByTableId({ tableId });
     await revalidateStatsByTableId({ tableId });
