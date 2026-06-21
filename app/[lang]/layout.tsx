@@ -12,6 +12,7 @@ import theme from "@/theme/theme.constants.client";
 import { elGR, enUS } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CssBaseline, ThemeProvider } from "@mui/material";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import type { ReactNode } from "react";
 
 const clerkLocaleMap = {
@@ -61,6 +62,9 @@ const RootLayoutWrapper = async ({ children, params }: IRootLayout) => {
               <SnackbarProvider>{children}</SnackbarProvider>
             </ThemeProvider>
           </body>
+          <GoogleAnalytics
+            gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
+          />
         </html>
       </ClerkProvider>
     </TranslationProvider>
