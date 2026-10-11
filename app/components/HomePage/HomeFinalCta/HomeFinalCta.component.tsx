@@ -1,19 +1,22 @@
 import {
-  finalCtaInner,
-  finalCtaSection,
-  perkRow,
-} from "@/app/components/HomePage/HomeFinalCta/HomeFinalCta.styles";
-import {
   ctaRow,
   primaryCta,
   secondaryCta,
 } from "@/app/components/HomePage/home.shared.styles";
+import {
+  finalCtaInner,
+  finalCtaSection,
+  perkRow,
+} from "@/app/components/HomePage/HomeFinalCta/HomeFinalCta.styles";
 import { sectionTitle } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
+import { SignInWrapper } from "@/app/components/SignInWrapper/SignInWrapper.component";
 import { IHome } from "@/types/dictionary";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import MilitaryTechOutlinedIcon from "@mui/icons-material/MilitaryTechOutlined";
 import { Box, Button, Chip, Typography } from "@mui/material";
+import Link from "next/link";
+import { Suspense } from "react";
 
 interface IHomeFinalCta {
   home: IHome;
@@ -49,32 +52,42 @@ export const HomeFinalCta = ({ home }: IHomeFinalCta) => {
           {finalCta.subtitle}
         </Typography>
         <Box sx={ctaRow}>
-          <Button
-            href="/create"
-            variant="contained"
-            color="primary"
-            startIcon={<AddCircleOutlinedIcon />}
-            sx={primaryCta}
-          >
-            {finalCta.ctaCreate}
-          </Button>
-          <Button
-            href="/sign-in"
-            variant="outlined"
-            sx={{
-              ...secondaryCta,
-              bgcolor: "transparent",
-              borderColor: "grey.700",
-              color: "common.white",
-              "&:hover": { bgcolor: "grey.800", borderColor: "grey.600" },
-            }}
-          >
-            {finalCta.ctaSignIn}
-          </Button>
+          <Link href="/create" style={{ textDecoration: "none" }}>
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<AddCircleOutlinedIcon />}
+              sx={primaryCta}
+            >
+              {finalCta.ctaCreate}
+            </Button>
+          </Link>
+
+          <Suspense>
+            <SignInWrapper>
+              <Link href="/sign-in" style={{ textDecoration: "none" }}>
+                <Button
+                  variant="outlined"
+                  sx={{
+                    ...secondaryCta,
+                    bgcolor: "transparent",
+                    borderColor: "grey.700",
+                    color: "common.white",
+                    "&:hover": { bgcolor: "grey.800", borderColor: "grey.600" },
+                  }}
+                >
+                  {finalCta.ctaSignIn}
+                </Button>
+              </Link>
+            </SignInWrapper>
+          </Suspense>
         </Box>
         <Box sx={perkRow}>
           {perks.map((perk) => (
-            <Box key={perk} sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+            <Box
+              key={perk}
+              sx={{ display: "flex", alignItems: "center", gap: 0.75 }}
+            >
               <CheckCircleOutlinedIcon color="success" sx={{ fontSize: 16 }} />
               <span>{perk}</span>
             </Box>

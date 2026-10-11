@@ -87,22 +87,23 @@ export const Header = async ({ lang }: IHeader) => {
               <Typography sx={navLink}>{dict.header.signIn}</Typography>
             </Link>
           </SignedOut>
-          <Button
-            href="/create"
-            variant="contained"
-            color="primary"
-            size="small"
-            startIcon={<AddCircleOutlinedIcon />}
-            sx={createButton}
-            aria-label={dict.home.ctaCreateShort}
-          >
-            <Box
-              component="span"
-              sx={{ display: { xs: "none", sm: "inline" } }}
+          <Link href="/create" style={{ textDecoration: "none" }}>
+            <Button
+              variant="contained"
+              color="primary"
+              size="small"
+              startIcon={<AddCircleOutlinedIcon />}
+              sx={createButton}
+              aria-label={dict.home.ctaCreateShort}
             >
-              {dict.home.ctaCreateShort}
-            </Box>
-          </Button>
+              <Box
+                component="span"
+                sx={{ display: { xs: "none", sm: "inline" } }}
+              >
+                {dict.home.ctaCreateShort}
+              </Box>
+            </Button>
+          </Link>
           <LanguageSwitcher lang={lang} />
         </Box>
       </Toolbar>

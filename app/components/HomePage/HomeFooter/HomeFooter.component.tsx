@@ -6,10 +6,12 @@ import {
   footerHeading,
   footerLink,
 } from "@/app/components/HomePage/HomeFooter/HomeFooter.styles";
+import { SignInWrapper } from "@/app/components/SignInWrapper/SignInWrapper.component";
 import { IRootDictionary } from "@/types/dictionary";
 import QueryStatsIcon from "@mui/icons-material/QueryStats";
 import { Box, Typography } from "@mui/material";
 import Link from "next/link";
+import { Suspense } from "react";
 
 interface IHomeFooter {
   dict: IRootDictionary;
@@ -22,7 +24,9 @@ export const HomeFooter = ({ dict }: IHomeFooter) => {
     <Box component="footer" sx={footer}>
       <Box sx={footerGrid}>
         <Box sx={footerBrand}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, mb: 1.5 }}>
+          <Box
+            sx={{ display: "flex", alignItems: "center", gap: 1.25, mb: 1.5 }}
+          >
             <Box
               sx={{
                 width: 28,
@@ -37,7 +41,10 @@ export const HomeFooter = ({ dict }: IHomeFooter) => {
             >
               <QueryStatsIcon sx={{ fontSize: 18 }} />
             </Box>
-            <Typography color="text.primary" sx={{ fontWeight: 800, fontSize: "1rem" }}>
+            <Typography
+              color="text.primary"
+              sx={{ fontWeight: 800, fontSize: "1rem" }}
+            >
               {dict.siteName}
             </Typography>
           </Box>
@@ -48,7 +55,11 @@ export const HomeFooter = ({ dict }: IHomeFooter) => {
           >
             {home.footer.blurb}
           </Typography>
-          <Typography variant="caption" color="text.disabled" sx={{ fontFamily: "monospace" }}>
+          <Typography
+            variant="caption"
+            color="text.disabled"
+            sx={{ fontFamily: "monospace" }}
+          >
             © 2026 {home.footer.rights}
           </Typography>
         </Box>
@@ -93,19 +104,18 @@ export const HomeFooter = ({ dict }: IHomeFooter) => {
 
         <Box>
           <Typography sx={footerHeading}>{home.footer.account}</Typography>
-          <Link href="/sign-in" style={{ textDecoration: "none" }}>
-            <Typography component="span" sx={footerLink} variant="caption">
-              {dict.header.signIn}
-            </Typography>
-          </Link>
+          <Suspense>
+            <SignInWrapper>
+              <Link href="/sign-in" style={{ textDecoration: "none" }}>
+                <Typography component="span" sx={footerLink} variant="caption">
+                  {dict.header.signIn}
+                </Typography>
+              </Link>
+            </SignInWrapper>
+          </Suspense>
           <Link href="/create" style={{ textDecoration: "none" }}>
             <Typography component="span" sx={footerLink} variant="caption">
               {home.ctaCreateShort}
-            </Typography>
-          </Link>
-          <Link href="/sign-up" style={{ textDecoration: "none" }}>
-            <Typography component="span" sx={footerLink} variant="caption">
-              {home.finalCta.ctaCreate}
             </Typography>
           </Link>
         </Box>

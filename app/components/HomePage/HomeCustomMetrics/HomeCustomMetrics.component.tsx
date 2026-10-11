@@ -13,6 +13,7 @@ import CalculateOutlinedIcon from "@mui/icons-material/CalculateOutlined";
 import SportsEsportsOutlinedIcon from "@mui/icons-material/SportsEsportsOutlined";
 import TuneIcon from "@mui/icons-material/Tune";
 import { Box, Button, Chip, Typography } from "@mui/material";
+import Link from "next/link";
 
 interface IHomeCustomMetrics {
   home: IHome;
@@ -90,20 +91,21 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
             </Box>
 
             <Box sx={{ pt: 1 }}>
-              <Button
-                href="/create?type=custom"
-                variant="contained"
-                color="inherit"
-                endIcon={<TuneIcon />}
-                sx={{
-                  ...primaryCta,
-                  bgcolor: "grey.100",
-                  color: "grey.900",
-                  "&:hover": { bgcolor: "common.white" },
-                }}
-              >
-                {customMetrics.cta}
-              </Button>
+              <Link href="/create?type=custom" style={{ textDecoration: "none" }}>
+                <Button
+                  variant="contained"
+                  color="inherit"
+                  endIcon={<TuneIcon />}
+                  sx={{
+                    ...primaryCta,
+                    bgcolor: "grey.100",
+                    color: "grey.900",
+                    "&:hover": { bgcolor: "common.white" },
+                  }}
+                >
+                  {customMetrics.cta}
+                </Button>
+              </Link>
             </Box>
           </Box>
 
