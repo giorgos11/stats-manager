@@ -1,9 +1,12 @@
-import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
+import {
+  section,
+  sectionInner,
+} from "@/app/components/HomePage/home.shared.styles";
 import {
   audienceCard,
   audienceGrid,
 } from "@/app/components/HomePage/HomeAudience/HomeAudience.styles";
-import { section, sectionInner } from "@/app/components/HomePage/home.shared.styles";
+import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
 import { sportIconBox } from "@/app/components/HomePage/HomeSportCard/HomeSportCard.styles";
 import { IHome } from "@/types/dictionary";
 import CheckIcon from "@mui/icons-material/Check";
@@ -17,11 +20,12 @@ interface IHomeAudience {
   home: IHome;
 }
 
-const cards: { key: "friends" | "organizers" | "coaches"; icon: ReactNode }[] = [
-  { key: "friends", icon: <Diversity3Icon color="primary" /> },
-  { key: "organizers", icon: <SportsIcon color="primary" /> },
-  { key: "coaches", icon: <CoPresentOutlinedIcon color="primary" /> },
-];
+const cards: { key: "friends" | "organizers" | "coaches"; icon: ReactNode }[] =
+  [
+    { key: "friends", icon: <Diversity3Icon color="primary" /> },
+    { key: "organizers", icon: <SportsIcon color="primary" /> },
+    { key: "coaches", icon: <CoPresentOutlinedIcon color="primary" /> },
+  ];
 
 export const HomeAudience = ({ home }: IHomeAudience) => {
   return (
@@ -40,11 +44,13 @@ export const HomeAudience = ({ home }: IHomeAudience) => {
               <Box key={key} sx={audienceCard}>
                 <Box>
                   <Box sx={{ ...sportIconBox, mb: 2 }}>{icon}</Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: "1.1rem" }}>{card.title}</Typography>
+                  <Typography sx={{ fontWeight: 700, fontSize: "1.1rem" }}>
+                    {card.title}
+                  </Typography>
                   <Typography
                     variant="caption"
                     color="text.secondary"
-                    sx={{ mt: 1, display: "block", lineHeight: 1.6 }}
+                    sx={{ mt: 1, display: "block", lineHeight: 1.6, mb: 1 }}
                   >
                     {card.body}
                   </Typography>
@@ -61,7 +67,11 @@ export const HomeAudience = ({ home }: IHomeAudience) => {
                   }}
                 >
                   <CheckIcon color="success" sx={{ fontSize: 16 }} />
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 500 }}>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ fontWeight: 500 }}
+                  >
                     {card.note}
                   </Typography>
                 </Box>
