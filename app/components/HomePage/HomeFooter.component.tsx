@@ -1,0 +1,127 @@
+import {
+  footer,
+  footerBottom,
+  footerBrand,
+  footerGrid,
+  footerLink,
+} from "@/app/components/HomePage/HomePage.styles";
+import { IRootDictionary } from "@/types/dictionary";
+import QueryStatsIcon from "@mui/icons-material/QueryStats";
+import { Box, Typography } from "@mui/material";
+import Link from "next/link";
+
+interface IHomeFooter {
+  dict: IRootDictionary;
+}
+
+const footerHeading = {
+  fontWeight: 700,
+  mb: 1.5,
+  fontSize: "0.7rem",
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  color: "text.primary",
+};
+
+export const HomeFooter = ({ dict }: IHomeFooter) => {
+  const { home } = dict;
+
+  return (
+    <Box component="footer" sx={footer}>
+      <Box sx={footerGrid}>
+        <Box sx={footerBrand}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, mb: 1.5 }}>
+            <Box
+              sx={{
+                width: 28,
+                height: 28,
+                borderRadius: 1.5,
+                bgcolor: "primary.main",
+                color: "primary.contrastText",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <QueryStatsIcon sx={{ fontSize: 18 }} />
+            </Box>
+            <Typography color="text.primary" sx={{ fontWeight: 800, fontSize: "1rem" }}>
+              {dict.siteName}
+            </Typography>
+          </Box>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ display: "block", maxWidth: 360, mb: 2, lineHeight: 1.6 }}
+          >
+            {home.footer.blurb}
+          </Typography>
+          <Typography variant="caption" color="text.disabled" sx={{ fontFamily: "monospace" }}>
+            © 2026 {home.footer.rights}
+          </Typography>
+        </Box>
+
+        <Box>
+          <Typography sx={footerHeading}>{home.footer.product}</Typography>
+          <Link href="#sports" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {dict.supportedTypes.football}
+            </Typography>
+          </Link>
+          <Link href="#sports" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {dict.supportedTypes.basketball}
+            </Typography>
+          </Link>
+          <Link href="#custom-metrics" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {home.nav.customMetrics}
+            </Typography>
+          </Link>
+        </Box>
+
+        <Box>
+          <Typography sx={footerHeading}>{home.footer.features}</Typography>
+          <Link href="#how-it-works" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {home.nav.howItWorks}
+            </Typography>
+          </Link>
+          <Link href="#product-preview" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {home.preview.standings}
+            </Typography>
+          </Link>
+          <Link href="#custom-metrics" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {dict.actions.customStats}
+            </Typography>
+          </Link>
+        </Box>
+
+        <Box>
+          <Typography sx={footerHeading}>{home.footer.account}</Typography>
+          <Link href="/sign-in" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {dict.header.signIn}
+            </Typography>
+          </Link>
+          <Link href="/create" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {home.ctaCreateShort}
+            </Typography>
+          </Link>
+          <Link href="/sign-up" style={{ textDecoration: "none" }}>
+            <Typography component="span" sx={footerLink} variant="caption">
+              {home.finalCta.ctaCreate}
+            </Typography>
+          </Link>
+        </Box>
+      </Box>
+
+      <Box sx={footerBottom}>
+        <Typography variant="caption">{home.footer.tagline}</Typography>
+      </Box>
+    </Box>
+  );
+};

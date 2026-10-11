@@ -173,5 +173,162 @@
   },
   "profile": {
     "noTables": "No tables found. Please create a new table!"
+  },
+  "home": {
+    "badge": "No pre-packaged data · 100% user-defined competitions",
+    "headline": "Your Sport. Your League.",
+    "headlineAccent": "Your Statistics.",
+    "subtitle": "Create your own sports competitions, manage teams and players, track match results, and define custom statistics that standard platforms ignore.",
+    "ctaCreate": "Create Your Competition",
+    "ctaHowItWorks": "See How It Works",
+    "ctaCreateShort": "Create a Competition",
+    "trust": "Free for amateur clubs, weekend tourneys & custom games · No credit card required",
+    "nav": {
+      "sports": "Sports",
+      "howItWorks": "How It Works",
+      "customMetrics": "Custom Metrics",
+      "customMetricsNew": "New"
+    },
+    "preview": {
+      "sampleLeague": "Sample League",
+      "leagueName": "Thursday Night 5v5 Invitational",
+      "sport": "Football",
+      "activeSeason": "Active Season",
+      "editConfig": "Edit Config",
+      "teams": "Participating Teams",
+      "teamsValue": "8 Teams",
+      "rosterVerified": "Roster verified",
+      "matches": "Matches Completed",
+      "matchesValue": "14 / 28",
+      "matchesStage": "Round Robin Stage 1",
+      "cleanSheets": "Custom Metric: Clean Sheets",
+      "cleanSheetsValue": "5 Matches",
+      "cleanSheetsLeader": "Leader: North Stars GK",
+      "mvpStars": "Custom Metric: MVP Stars",
+      "mvpStarsValue": "22 Awarded",
+      "mvpStarsNote": "User-rated post match",
+      "standings": "League Standings",
+      "updatedAgo": "Updated 10m ago",
+      "fixtures": "Round 4 Fixtures",
+      "liveScoring": "Live Scoring",
+      "final": "Final",
+      "readyForResults": "Ready For Results"
+    },
+    "sports": {
+      "eyebrow": "Multi-Sport Architecture",
+      "title": "Choose Your Sport. Or Invent Your Own.",
+      "subtitle": "Start from tailored sports rule templates or spin up an entirely bespoke competition format in seconds.",
+      "descriptions": {
+        "football": "5v5, 7v7 or 11-a-side. Track goals, assists, clean sheets, cards, and goal difference standings.",
+        "basketball": "Full court or 3x3 streetball. Record points, 3-pointers, rebounds, blocks, and overtime splits.",
+        "tennis": "Singles ladders & doubles brackets. Set-by-set scores, tie-breaks, aces, and ladder rankings.",
+        "volley": "Indoor & beach volleyball tourneys. Sets won, spike kills, service aces, and defensive digs.",
+        "custom": "Not limited to standard metrics. Track board games, eSports, office ping pong, or invent unique player badges."
+      },
+      "cta": {
+        "football": "Create Football League",
+        "basketball": "Create Basketball League",
+        "tennis": "Create Tennis Ladder",
+        "volley": "Create Volleyball League",
+        "custom": "Explore Custom Builder"
+      },
+      "customBadge": "Core Differentiator"
+    },
+    "howItWorks": {
+      "eyebrow": "Straightforward Workflow",
+      "title": "How Stats Manager Works",
+      "subtitle": "From zero to an active, shareable league dashboard in under 3 minutes.",
+      "steps": {
+        "create": {
+          "title": "Create & Configure",
+          "body": "Name your competition, choose your sport or custom format, and specify league rules (Round Robin, Single Elimination, or Custom Ladder).",
+          "note": "Takes under 60 seconds"
+        },
+        "participants": {
+          "title": "Add Teams & Players",
+          "body": "Add your participants rapidly through individual quick-entry, or let players join as you build your roster.",
+          "note": "Quick roster entry"
+        },
+        "track": {
+          "title": "Record & Track Live",
+          "body": "Input match scores on game day, update table standings automatically, and track the custom statistics that make your league special.",
+          "note": "Real-time standings & stats"
+        }
+      }
+    },
+    "customMetrics": {
+      "badge": "Custom Metric Architecture",
+      "title": "Not Restricted by Fixed Stats Models. Define What Matters.",
+      "body": "Most sports tools force you into pre-packaged professional metrics. Stats Manager lets competition creators define any custom statistic, give it a name, set calculation rules, and award it to players or teams.",
+      "features": {
+        "bespoke": {
+          "title": "Create Bespoke Metrics on the Fly",
+          "body": "Track anything: Hat Tricks, Fouls Drawn, Nutmegs, 3-Point Percentage, or Clutch Free Throws."
+        },
+        "aggregations": {
+          "title": "Automated Aggregations & Awards",
+          "body": "Values accumulate automatically into player leaderboards, tournament MVP rankings, and team badges."
+        },
+        "anyActivity": {
+          "title": "Works for Any Competitive Activity",
+          "body": "From amateur Sunday soccer to company Mario Kart championships and local pickleball ladders."
+        }
+      },
+      "cta": "Try The Metric Builder",
+      "studioTitle": "Metric Definition Studio",
+      "studioSubtitle": "Configure parameters for your league",
+      "activeTemplate": "Active Template",
+      "statName": "Statistic Name",
+      "statNameValue": "Defensive Interceptions",
+      "appliesTo": "Applies To",
+      "appliesToValue": "Individual Player",
+      "metricType": "Metric Type",
+      "metricTypeValue": "Counter (Cumulative)",
+      "leaderboardTitle": "Live Leaderboard for this Custom Metric",
+      "player": "Player",
+      "interceptions": "Interceptions"
+    },
+    "audience": {
+      "eyebrow": "Built for Real Organizers",
+      "title": "Who Uses Stats Manager?",
+      "subtitle": "Whether you run a 4-team casual league or a 32-player regional bracket.",
+      "cards": {
+        "friends": {
+          "title": "Friends & Weekend Groups",
+          "body": "Ditch the messy WhatsApp polls and Excel sheets. Share a live URL where everyone checks fixtures, standings, and who scored the last goal.",
+          "note": "Mobile-first match day check-ins"
+        },
+        "organizers": {
+          "title": "Amateur League Organizers",
+          "body": "Manage multi-division seasons, automated round-robin fixtures, tie-breaker criteria, and disciplinary card tracking with administrative ease.",
+          "note": "Automated tie-breaker calculations"
+        },
+        "coaches": {
+          "title": "Coaches & Custom Tourneys",
+          "body": "Track tactical player training metrics, practice scrimmages, youth academy performance, or corporate rec-league competitions.",
+          "note": "Custom player evaluation stats"
+        }
+      }
+    },
+    "finalCta": {
+      "badge": "Get Started in Minutes",
+      "title": "Your Competition Starts Here.",
+      "subtitle": "Create your league, track your results, and build the statistics that matter to you.",
+      "ctaCreate": "Create Your Competition",
+      "ctaSignIn": "Sign In",
+      "perks": {
+        "noInstall": "No app install needed",
+        "shareLink": "Instant mobile share link",
+        "freeMetrics": "Free custom metrics"
+      }
+    },
+    "footer": {
+      "blurb": "The flexible platform for amateur competitions, custom sports tournaments, and user-defined statistical metrics.",
+      "rights": "Stats Manager. All rights reserved.",
+      "product": "Product",
+      "features": "Features",
+      "account": "Account",
+      "tagline": "Built for organizers, friends, and coaches who want total control over their sports data."
+    }
   }
 }

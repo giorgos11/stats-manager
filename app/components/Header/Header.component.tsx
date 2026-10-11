@@ -1,12 +1,18 @@
 import {
   actionsBox,
+  brandLink,
+  brandText,
+  createButton,
+  navLink,
+  navLinks,
   toolbar,
 } from "@/app/components/Header/Header.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
-import { AppBar, Box, Toolbar, Typography } from "@mui/material";
+import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
+import { AppBar, Box, Button, Chip, Toolbar, Typography } from "@mui/material";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,21 +37,59 @@ export const Header = async ({ lang }: IHeader) => {
   const dict = await getDictionary(lang);
 
   return (
-    <AppBar component="nav" position="static">
+    <AppBar component="nav" position="sticky" elevation={0}>
       <Toolbar sx={toolbar}>
-        <Link href="/">
-          <Image src={logo} alt="stats manager" width={24} height={24} />
-        </Link>
+        <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 2, md: 4 } }}>
+          <Link href="/" style={{ textDecoration: "none" }}>
+            <Box sx={brandLink}>
+              <Image src={logo} alt="stats manager" width={28} height={28} />
+              <Typography sx={brandText}>{dict.siteName}</Typography>
+            </Box>
+          </Link>
+
+          <Box sx={navLinks} component="nav">
+            <Link href={`/${lang}/#sports`} style={{ textDecoration: "none" }}>
+              <Typography sx={navLink}>{dict.home.nav.sports}</Typography>
+            </Link>
+            <Link href={`/${lang}/#how-it-works`} style={{ textDecoration: "none" }}>
+              <Typography sx={navLink}>{dict.home.nav.howItWorks}</Typography>
+            </Link>
+            <Link href={`/${lang}/#custom-metrics`} style={{ textDecoration: "none" }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+                <Typography sx={navLink}>{dict.home.nav.customMetrics}</Typography>
+                <Chip
+                  size="small"
+                  label={dict.home.nav.customMetricsNew}
+                  color="primary"
+                  sx={{ height: 18, fontSize: "0.6rem", fontWeight: 700 }}
+                />
+              </Box>
+            </Link>
+          </Box>
+        </Box>
 
         <Box sx={actionsBox}>
           <SignedIn>
             <CustomUserButton user={user} lang={lang} />
           </SignedIn>
           <SignedOut>
-            <Link href="/sign-in">
-              <Typography>{dict.header.signIn}</Typography>
+            <Link href="/sign-in" style={{ textDecoration: "none" }}>
+              <Typography sx={navLink}>{dict.header.signIn}</Typography>
             </Link>
           </SignedOut>
+          <Button
+            href="/create"
+            variant="contained"
+            color="primary"
+            size="small"
+            startIcon={<AddCircleOutlinedIcon />}
+            sx={createButton}
+            aria-label={dict.home.ctaCreateShort}
+          >
+            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+              {dict.home.ctaCreateShort}
+            </Box>
+          </Button>
           <LanguageSwitcher lang={lang} />
         </Box>
       </Toolbar>
