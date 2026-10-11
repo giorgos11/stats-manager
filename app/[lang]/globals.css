@@ -1,6 +1,10 @@
 html,
 body {
-  height: calc(100vh - 64px);
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 .cl-button__manageAccount {

@@ -1,0 +1,42 @@
+import {
+  stepBody,
+  stepCard,
+  stepFooter,
+  stepNumber,
+} from "@/app/components/HomePage/HowItWorksStepCard/HowItWorksStepCard.styles";
+import { Box, Typography } from "@mui/material";
+import { ReactNode } from "react";
+
+interface IHowItWorksStepCard {
+  number: string;
+  title: string;
+  body: string;
+  note: string;
+  icon: ReactNode;
+}
+
+export const HowItWorksStepCard = ({
+  number,
+  title,
+  body,
+  note,
+  icon,
+}: IHowItWorksStepCard) => {
+  return (
+    <Box sx={stepCard}>
+      <Box sx={stepNumber}>{number}</Box>
+      <Box sx={stepBody}>
+        <Typography sx={{ fontWeight: 700, fontSize: "1.25rem" }}>{title}</Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.25, lineHeight: 1.7 }}>
+          {body}
+        </Typography>
+      </Box>
+      <Box sx={stepFooter}>
+        {icon}
+        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+          {note}
+        </Typography>
+      </Box>
+    </Box>
+  );
+};

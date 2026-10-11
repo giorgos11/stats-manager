@@ -21,6 +21,154 @@ export interface IRootDictionary {
   results: IResults;
   actions: IActions;
   usernamePage: IUsernamePage;
+  profile: IProfile;
+  home: IHome;
+}
+
+export interface IProfile {
+  noTables: string;
+}
+
+export interface ILabeledText {
+  title: string;
+  body: string;
+}
+
+export interface IStepText extends ILabeledText {
+  note: string;
+}
+
+export interface IAudienceCard extends ILabeledText {
+  note: string;
+}
+
+export interface IHome {
+  badge: string;
+  headline: string;
+  headlineAccent: string;
+  subtitle: string;
+  ctaCreate: string;
+  ctaHowItWorks: string;
+  ctaCreateShort: string;
+  trust: string;
+  nav: IHomeNav;
+  preview: IHomePreview;
+  sports: IHomeSports;
+  howItWorks: IHomeHowItWorks;
+  customMetrics: IHomeCustomMetrics;
+  audience: IHomeAudience;
+  finalCta: IHomeFinalCta;
+  footer: IHomeFooter;
+}
+
+export interface IHomeNav {
+  sports: string;
+  howItWorks: string;
+  customMetrics: string;
+  customMetricsNew: string;
+}
+
+export interface IHomePreview {
+  sampleLeague: string;
+  leagueName: string;
+  sport: string;
+  activeSeason: string;
+  editConfig: string;
+  teams: string;
+  teamsValue: string;
+  rosterVerified: string;
+  matches: string;
+  matchesValue: string;
+  matchesStage: string;
+  cleanSheets: string;
+  cleanSheetsValue: string;
+  cleanSheetsLeader: string;
+  mvpStars: string;
+  mvpStarsValue: string;
+  mvpStarsNote: string;
+  standings: string;
+  updatedAgo: string;
+  fixtures: string;
+  liveScoring: string;
+  final: string;
+  readyForResults: string;
+}
+
+export interface IHomeSports {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  descriptions: ISupportedTypes;
+  cta: ISupportedTypes;
+  customBadge: string;
+}
+
+export interface IHomeHowItWorks {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  steps: {
+    create: IStepText;
+    participants: IStepText;
+    track: IStepText;
+  };
+}
+
+export interface IHomeCustomMetrics {
+  badge: string;
+  title: string;
+  body: string;
+  features: {
+    bespoke: ILabeledText;
+    aggregations: ILabeledText;
+    anyActivity: ILabeledText;
+  };
+  cta: string;
+  studioTitle: string;
+  studioSubtitle: string;
+  activeTemplate: string;
+  statName: string;
+  statNameValue: string;
+  appliesTo: string;
+  appliesToValue: string;
+  metricType: string;
+  metricTypeValue: string;
+  leaderboardTitle: string;
+  player: string;
+  interceptions: string;
+}
+
+export interface IHomeAudience {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  cards: {
+    friends: IAudienceCard;
+    organizers: IAudienceCard;
+    coaches: IAudienceCard;
+  };
+}
+
+export interface IHomeFinalCta {
+  badge: string;
+  title: string;
+  subtitle: string;
+  ctaCreate: string;
+  ctaSignIn: string;
+  perks: {
+    noInstall: string;
+    shareLink: string;
+    freeMetrics: string;
+  };
+}
+
+export interface IHomeFooter {
+  blurb: string;
+  rights: string;
+  product: string;
+  features: string;
+  account: string;
+  tagline: string;
 }
 
 export interface ISupportedTypes {

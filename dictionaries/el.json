@@ -176,5 +176,162 @@
   },
   "profile": {
     "noTables": "Δεν βρέθηκαν πίνακες. Παρακαλούμε δημιούργησε έναν νέο πίνακα!"
+  },
+  "home": {
+    "badge": "Χωρίς έτοιμα δεδομένα · 100% δικοί σου αγώνες",
+    "headline": "Το Άθλημά σου. Το Πρωτάθλημά σου.",
+    "headlineAccent": "Τα Στατιστικά σου.",
+    "subtitle": "Δημιούργησε τους δικούς σου αγώνες, διαχειρίσου ομάδες και παίκτες, καταχώρησε αποτελέσματα και όρισε custom στατιστικά που οι τυπικές πλατφόρμες αγνοούν.",
+    "ctaCreate": "Δημιούργησε Πρωτάθλημα",
+    "ctaHowItWorks": "Δες πώς δουλεύει",
+    "ctaCreateShort": "Νέο Πρωτάθλημα",
+    "trust": "Δωρεάν για ερασιτεχνικά clubs, τουρνουά & custom παιχνίδια · Χωρίς κάρτα",
+    "nav": {
+      "sports": "Αθλήματα",
+      "howItWorks": "Πώς δουλεύει",
+      "customMetrics": "Custom Metrics",
+      "customMetricsNew": "Νέο"
+    },
+    "preview": {
+      "sampleLeague": "Δείγμα",
+      "leagueName": "Πέμπτη Βράδυ 5v5",
+      "sport": "Ποδόσφαιρο",
+      "activeSeason": "Ενεργή Σεζόν",
+      "editConfig": "Επεξεργασία",
+      "teams": "Ομάδες",
+      "teamsValue": "8 Ομάδες",
+      "rosterVerified": "Ρόστερ επιβεβαιωμένο",
+      "matches": "Ολοκληρωμένοι Αγώνες",
+      "matchesValue": "14 / 28",
+      "matchesStage": "Round Robin Στάδιο 1",
+      "cleanSheets": "Custom: Καθαρά Δίχτυα",
+      "cleanSheetsValue": "5 Αγώνες",
+      "cleanSheetsLeader": "1ος: North Stars GK",
+      "mvpStars": "Custom: MVP Stars",
+      "mvpStarsValue": "22 Βραβεία",
+      "mvpStarsNote": "Αξιολόγηση μετά τον αγώνα",
+      "standings": "Βαθμολογία",
+      "updatedAgo": "Πριν από 10λ",
+      "fixtures": "Αγωνιστική 4",
+      "liveScoring": "Ζωντανή καταγραφή",
+      "final": "Τελικό",
+      "readyForResults": "Έτοιμο για αποτέλεσμα"
+    },
+    "sports": {
+      "eyebrow": "Multi-Sport Αρχιτεκτονική",
+      "title": "Διάλεξε Άθλημα. Ή Εφηύρε το Δικό σου.",
+      "subtitle": "Ξεκίνα από έτοιμα πρότυπα κανόνων ή δημιούργησε εντελώς custom μορφή αγώνα σε δευτερόλεπτα.",
+      "descriptions": {
+        "football": "5v5, 7v7 ή 11άδες. Γκολ, ασίστ, καθαρά δίχτυα, κάρτες και βαθμολογία με διαφορά τερμάτων.",
+        "basketball": "Κανονικό ή 3x3. Πόντοι, τρίποντα, ριμπάουντ, κοψίματα και παράταση.",
+        "tennis": "Singles ladders & doubles. Σετ, tie-breaks, άσοι και κατάταξη ladder.",
+        "volley": "Κλειστό & beach. Σετ, kills, άσοι σερβίς και digs.",
+        "custom": "Χωρίς περιορισμό σε τυπικά metrics. Board games, eSports, ping pong ή μοναδικά badges παικτών."
+      },
+      "cta": {
+        "football": "Δημιούργησε Πρωτάθλημα",
+        "basketball": "Δημιούργησε Μπάσκετ",
+        "tennis": "Δημιούργησε Ladder",
+        "volley": "Δημιούργησε Βόλεϊ",
+        "custom": "Custom Builder"
+      },
+      "customBadge": "Βασικό Πλεονέκτημα"
+    },
+    "howItWorks": {
+      "eyebrow": "Απλή Ροή Εργασίας",
+      "title": "Πώς δουλεύει το Stats Manager",
+      "subtitle": "Από το μηδέν σε ενεργό dashboard πρωταθλήματος σε λιγότερο από 3 λεπτά.",
+      "steps": {
+        "create": {
+          "title": "Δημιούργησε & Ρύθμισε",
+          "body": "Όνομα πρωταθλήματος, άθλημα ή custom μορφή, και κανόνες (Round Robin, Single Elimination ή Custom Ladder).",
+          "note": "Κάτω από 60 δευτερόλεπτα"
+        },
+        "participants": {
+          "title": "Πρόσθεσε Ομάδες & Παίκτες",
+          "body": "Πρόσθεσε συμμετέχοντες γρήγορα με ατομική καταχώρηση καθώς χτίζεις το ρόστερ σου.",
+          "note": "Γρήγορη καταχώρηση ρόστερ"
+        },
+        "track": {
+          "title": "Καταγραφή & Παρακολούθηση",
+          "body": "Καταχώρησε σκορ την ημέρα του αγώνα, ενημέρωσε αυτόματα τη βαθμολογία και παρακολούθησε τα custom στατιστικά σου.",
+          "note": "Ζωντανή βαθμολογία & stats"
+        }
+      }
+    },
+    "customMetrics": {
+      "badge": "Custom Metric Architecture",
+      "title": "Χωρίς σταθερά μοντέλα στατιστικών. Όρισε τι μετράει.",
+      "body": "Τα περισσότερα εργαλεία σε περιορίζουν σε έτοιμα επαγγελματικά metrics. Το Stats Manager σου επιτρέπει να ορίσεις οποιοδήποτε custom στατιστικό, να του δώσεις όνομα και κανόνες, και να το αποδώσεις σε παίκτες ή ομάδες.",
+      "features": {
+        "bespoke": {
+          "title": "Δημιούργησε Metrics on the Fly",
+          "body": "Κατέγραψε οτιδήποτε: Hat Tricks, Φάουλ, Nutmegs, Ποσοστό Τριπόντων ή Clutch Free Throws."
+        },
+        "aggregations": {
+          "title": "Αυτόματες συγκεντρώσεις & βραβεία",
+          "body": "Οι τιμές αθροίζονται αυτόματα σε leaderboards παικτών, MVP και badges ομάδων."
+        },
+        "anyActivity": {
+          "title": "Για κάθε ανταγωνιστική δραστηριότητα",
+          "body": "Από ερασιτεχνικό ποδόσφαιρο Κυριακής μέχρι Mario Kart στο γραφείο και pickleball ladders."
+        }
+      },
+      "cta": "Δοκίμασε τον Metric Builder",
+      "studioTitle": "Metric Definition Studio",
+      "studioSubtitle": "Ρύθμισε παραμέτρους για το πρωτάθλημά σου",
+      "activeTemplate": "Ενεργό Πρότυπο",
+      "statName": "Όνομα Στατιστικού",
+      "statNameValue": "Αμυντικές Επεμβάσεις",
+      "appliesTo": "Ισχύει για",
+      "appliesToValue": "Μεμονωμένο Παίκτη",
+      "metricType": "Τύπος Metric",
+      "metricTypeValue": "Μετρητής (Αθροιστικό)",
+      "leaderboardTitle": "Ζωντανό Leaderboard για αυτό το Metric",
+      "player": "Παίκτης",
+      "interceptions": "Επεμβάσεις"
+    },
+    "audience": {
+      "eyebrow": "Φτιαγμένο για οργανωτές",
+      "title": "Ποιος χρησιμοποιεί το Stats Manager;",
+      "subtitle": "Από casual πρωτάθλημα 4 ομάδων μέχρι regional bracket 32 παικτών.",
+      "cards": {
+        "friends": {
+          "title": "Φίλοι & Weekend Groups",
+          "body": "Άσε πίσω τα χαοτικά polls στο WhatsApp και τα Excel. Μοιράσου ένα live URL με αγώνες, βαθμολογία και σκόρερ.",
+          "note": "Mobile-first την ημέρα του αγώνα"
+        },
+        "organizers": {
+          "title": "Οργανωτές ερασιτεχνικών πρωταθλημάτων",
+          "body": "Διαχειρίσου σεζόν, αυτόματα fixtures round-robin, κριτήρια ισοβαθμίας και κάρτες με ευκολία.",
+          "note": "Αυτόματοι υπολογισμοί ισοβαθμίας"
+        },
+        "coaches": {
+          "title": "Προπονητές & Custom Tourneys",
+          "body": "Παρακολούθησε προπονητικά metrics, scrimmages, youth academy ή εταιρικά πρωταθλήματα.",
+          "note": "Custom αξιολόγηση παικτών"
+        }
+      }
+    },
+    "finalCta": {
+      "badge": "Ξεκίνα σε λίγα λεπτά",
+      "title": "Το Πρωτάθλημά σου ξεκινά εδώ.",
+      "subtitle": "Δημιούργησε το πρωτάθλημα, καταχώρησε αποτελέσματα και χτίσε τα στατιστικά που μετράνε για σένα.",
+      "ctaCreate": "Δημιούργησε Πρωτάθλημα",
+      "ctaSignIn": "Σύνδεση",
+      "perks": {
+        "noInstall": "Χωρίς εγκατάσταση app",
+        "shareLink": "Άμεσο mobile share link",
+        "freeMetrics": "Δωρεάν custom metrics"
+      }
+    },
+    "footer": {
+      "blurb": "Η ευέλικτη πλατφόρμα για ερασιτεχνικούς αγώνες, custom τουρνουά και user-defined στατιστικά.",
+      "rights": "Stats Manager. Με επιφύλαξη παντός δικαιώματος.",
+      "product": "Προϊόν",
+      "features": "Χαρακτηριστικά",
+      "account": "Λογαριασμός",
+      "tagline": "Φτιαγμένο για οργανωτές, φίλους και προπονητές που θέλουν πλήρη έλεγχο των δεδομένων τους."
+    }
   }
 }
