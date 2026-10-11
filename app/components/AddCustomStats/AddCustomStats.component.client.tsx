@@ -110,7 +110,11 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
             </FormControl>
           ))}
 
-          <Button onClick={addStat} startIcon={<AddIcon />} sx={fullWidthButton}>
+          <Button
+            onClick={addStat}
+            startIcon={<AddIcon />}
+            sx={fullWidthButton}
+          >
             {dict.stats.add}
           </Button>
           <Button

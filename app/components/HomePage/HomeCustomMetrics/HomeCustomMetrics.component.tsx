@@ -5,7 +5,11 @@ import {
   featureRow,
   studioCard,
 } from "@/app/components/HomePage/HomeCustomMetrics/HomeCustomMetrics.styles";
-import { primaryCta, section, sectionInner } from "@/app/components/HomePage/home.shared.styles";
+import {
+  primaryCta,
+  section,
+  sectionInner,
+} from "@/app/components/HomePage/home.shared.styles";
 import { sectionTitle } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
 import { IHome } from "@/types/dictionary";
 import AddBoxOutlinedIcon from "@mui/icons-material/AddBoxOutlined";
@@ -58,9 +62,16 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
               label={customMetrics.badge}
               color="primary"
               variant="outlined"
-              sx={{ alignSelf: "flex-start", fontSize: "0.7rem", fontWeight: 700 }}
+              sx={{
+                alignSelf: "flex-start",
+                fontSize: "0.7rem",
+                fontWeight: 700,
+              }}
             />
-            <Typography component="h2" sx={{ ...sectionTitle, textAlign: "left" }}>
+            <Typography
+              component="h2"
+              sx={{ ...sectionTitle, textAlign: "left" }}
+            >
               {customMetrics.title}
             </Typography>
             <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
@@ -72,7 +83,9 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                 const feature = customMetrics.features[key];
                 return (
                   <Box key={key} sx={featureRow}>
-                    <Box sx={{ ...featureIcon, bgcolor: bg, color }}>{icon}</Box>
+                    <Box sx={{ ...featureIcon, bgcolor: bg, color }}>
+                      {icon}
+                    </Box>
                     <Box>
                       <Typography sx={{ fontWeight: 700, fontSize: "0.9rem" }}>
                         {feature.title}
@@ -91,7 +104,10 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
             </Box>
 
             <Box sx={{ pt: 1 }}>
-              <Link href="/create?type=custom" style={{ textDecoration: "none" }}>
+              <Link
+                href="/create?type=custom"
+                style={{ textDecoration: "none" }}
+              >
                 <Button
                   variant="contained"
                   color="inherit"
@@ -179,13 +195,23 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                   <Typography variant="caption" sx={{ fontWeight: 500 }}>
                     {customMetrics.statNameValue}
                   </Typography>
-                  <Typography variant="caption" color="text.disabled" sx={{ fontFamily: "monospace" }}>
+                  <Typography
+                    variant="caption"
+                    color="text.disabled"
+                    sx={{ fontFamily: "monospace" }}
+                  >
                     Custom
                   </Typography>
                 </Box>
               </Box>
 
-              <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.5 }}>
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 1.5,
+                }}
+              >
                 <Box>
                   <Typography
                     variant="caption"
@@ -204,7 +230,9 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                       bgcolor: "action.hover",
                     }}
                   >
-                    <Typography variant="caption">{customMetrics.appliesToValue}</Typography>
+                    <Typography variant="caption">
+                      {customMetrics.appliesToValue}
+                    </Typography>
                   </Box>
                 </Box>
                 <Box>
@@ -225,13 +253,18 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                       bgcolor: "action.hover",
                     }}
                   >
-                    <Typography variant="caption">{customMetrics.metricTypeValue}</Typography>
+                    <Typography variant="caption">
+                      {customMetrics.metricTypeValue}
+                    </Typography>
                   </Box>
                 </Box>
               </Box>
 
               <Box sx={{ pt: 2, borderTop: 1, borderColor: "divider" }}>
-                <Typography variant="caption" sx={{ fontWeight: 600, mb: 1.25, display: "block" }}>
+                <Typography
+                  variant="caption"
+                  sx={{ fontWeight: 600, mb: 1.25, display: "block" }}
+                >
                   {customMetrics.leaderboardTitle}
                 </Typography>
                 <Box
@@ -293,8 +326,12 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                           fontWeight: 700,
                           fontSize: "0.75rem",
                           flexShrink: 0,
-                          bgcolor: row.highlight ? "primary.dark" : "action.selected",
-                          color: row.highlight ? "primary.light" : "text.primary",
+                          bgcolor: row.highlight
+                            ? "primary.dark"
+                            : "action.selected",
+                          color: row.highlight
+                            ? "primary.light"
+                            : "text.primary",
                         }}
                       >
                         {row.value}

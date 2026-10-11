@@ -1,7 +1,4 @@
-import {
-  container,
-  title,
-} from "@/app/[lang]/create/create.page.styles";
+import { container, title } from "@/app/[lang]/create/create.page.styles";
 import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TTableType } from "@/types/tableType";

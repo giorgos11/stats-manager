@@ -35,7 +35,12 @@ export const HomeSportCard = ({
   return (
     <Link
       href={`/create?type=${type}`}
-      style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}
+      style={{
+        textDecoration: "none",
+        color: "inherit",
+        display: "block",
+        height: "100%",
+      }}
     >
       <Box sx={isCustom ? sportCardCustom : sportCard}>
         <Box>
@@ -44,7 +49,12 @@ export const HomeSportCard = ({
               size="small"
               label={customBadge}
               color="primary"
-              sx={{ mb: 2, fontSize: "0.6rem", fontWeight: 700, letterSpacing: "0.08em" }}
+              sx={{
+                mb: 2,
+                fontSize: "0.6rem",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+              }}
             />
           )}
           <Box
@@ -57,7 +67,9 @@ export const HomeSportCard = ({
           >
             {isCustom ? <TuneIcon /> : <TableTypeIcon type={type} />}
           </Box>
-          <Typography sx={{ fontWeight: 700, fontSize: "1.1rem" }}>{title}</Typography>
+          <Typography sx={{ fontWeight: 700, fontSize: "1.1rem" }}>
+            {title}
+          </Typography>
           <Typography
             variant="caption"
             color="text.secondary"
@@ -82,7 +94,9 @@ export const HomeSportCard = ({
             ))}
           </Box>
         </Box>
-        <Typography sx={{ ...sportCta, ...(isCustom ? { color: "primary.light" } : {}) }}>
+        <Typography
+          sx={{ ...sportCta, ...(isCustom ? { color: "primary.light" } : {}) }}
+        >
           {cta}
           <ArrowForwardIcon sx={{ fontSize: 16 }} />
         </Typography>

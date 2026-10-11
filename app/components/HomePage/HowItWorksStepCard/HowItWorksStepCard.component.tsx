@@ -26,14 +26,24 @@ export const HowItWorksStepCard = ({
     <Box sx={stepCard}>
       <Box sx={stepNumber}>{number}</Box>
       <Box sx={stepBody}>
-        <Typography sx={{ fontWeight: 700, fontSize: "1.25rem" }}>{title}</Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.25, lineHeight: 1.7 }}>
+        <Typography sx={{ fontWeight: 700, fontSize: "1.25rem" }}>
+          {title}
+        </Typography>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ mt: 1.25, lineHeight: 1.7 }}
+        >
           {body}
         </Typography>
       </Box>
       <Box sx={stepFooter}>
         {icon}
-        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ fontWeight: 600 }}
+        >
           {note}
         </Typography>
       </Box>

@@ -19,7 +19,9 @@ export const HomePreviewFixtures = ({ preview }: IHomePreviewFixtures) => {
   return (
     <Box sx={fixturesPanel}>
       <Box sx={panelHeader}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
+        <Box
+          sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}
+        >
           <SportsScoreIcon color="primary" fontSize="small" />
           <Typography variant="body2" sx={{ fontWeight: 700 }}>
             {preview.fixtures}
@@ -34,7 +36,9 @@ export const HomePreviewFixtures = ({ preview }: IHomePreviewFixtures) => {
         />
       </Box>
 
-      <Box sx={{ ...fixtureCard, bgcolor: "action.hover", borderStyle: "solid" }}>
+      <Box
+        sx={{ ...fixtureCard, bgcolor: "action.hover", borderStyle: "solid" }}
+      >
         <Box sx={fixtureMetaRow}>
           <Typography
             variant="caption"
@@ -95,7 +99,10 @@ export const HomePreviewFixtures = ({ preview }: IHomePreviewFixtures) => {
             gap: { xs: 0.75, sm: 1.5 },
           }}
         >
-          <Typography variant="caption" sx={{ ...fixtureTeamName, width: "auto", flex: 1 }}>
+          <Typography
+            variant="caption"
+            sx={{ ...fixtureTeamName, width: "auto", flex: 1 }}
+          >
             Vanguard United
           </Typography>
           <Typography

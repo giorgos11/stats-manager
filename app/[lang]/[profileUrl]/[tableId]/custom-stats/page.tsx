@@ -25,11 +25,7 @@ export default async function CustomStats({ params }: ICustomStats) {
     return (
       <SuspenseWithLoader>
         <ErrorHandler message={dict.errorMessages.noTable}>
-          <Button
-            sx={errorButton}
-            href={`/${profileUrl}`}
-            variant="contained"
-          >
+          <Button sx={errorButton} href={`/${profileUrl}`} variant="contained">
             {dict.errorMessages.return}
           </Button>
         </ErrorHandler>

@@ -1,7 +1,10 @@
 import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
 import { HowItWorksStepCard } from "@/app/components/HomePage/HowItWorksStepCard/HowItWorksStepCard.component";
 import { stepsGrid } from "@/app/components/HomePage/HomeHowItWorks/HomeHowItWorks.styles";
-import { section, sectionInner } from "@/app/components/HomePage/home.shared.styles";
+import {
+  section,
+  sectionInner,
+} from "@/app/components/HomePage/home.shared.styles";
 import { IHome } from "@/types/dictionary";
 import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
@@ -32,7 +35,11 @@ const steps = [
 
 export const HomeHowItWorks = ({ home }: IHomeHowItWorks) => {
   return (
-    <Box component="section" id="how-it-works" sx={{ ...section, bgcolor: "action.hover" }}>
+    <Box
+      component="section"
+      id="how-it-works"
+      sx={{ ...section, bgcolor: "action.hover" }}
+    >
       <Box sx={sectionInner}>
         <HomeSectionHeader
           eyebrowText={home.howItWorks.eyebrow}

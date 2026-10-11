@@ -26,9 +26,7 @@ export const CustomUserButton = ({ user }: ICustomUserButton) => {
         {!user?.username && (
           <UserButton.Link
             label={dict.username}
-            labelIcon={
-              <FingerprintIcon sx={icon} />
-            }
+            labelIcon={<FingerprintIcon sx={icon} />}
             href="/username"
           />
         )}

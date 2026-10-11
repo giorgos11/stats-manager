@@ -29,7 +29,14 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
   return (
     <Box id="product-preview" sx={previewShell}>
       <Box sx={previewChrome}>
-        <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 1.5 }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 1.5,
+          }}
+        >
           <Box sx={previewDots}>
             <Box sx={previewDot("error.main")} />
             <Box sx={previewDot("warning.main")} />
@@ -53,7 +60,14 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
             · {preview.sport}
           </Typography>
         </Box>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            flexWrap: "wrap",
+          }}
+        >
           <Chip
             size="small"
             icon={<Box sx={{ ...pulseDot, width: 6, height: 6, ml: 1 }} />}
@@ -78,7 +92,13 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
             <Typography
               variant="caption"
               color="success.main"
-              sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.5, fontWeight: 600 }}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 0.5,
+                mt: 0.5,
+                fontWeight: 600,
+              }}
             >
               <CheckCircleOutlinedIcon sx={{ fontSize: 14 }} />
               {preview.rosterVerified}
@@ -87,7 +107,11 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
           <Box sx={metricCard}>
             <Typography sx={metricLabel}>{preview.matches}</Typography>
             <Typography sx={metricValue}>{preview.matchesValue}</Typography>
-            <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: "block" }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ mt: 0.5, display: "block" }}
+            >
               {preview.matchesStage}
             </Typography>
           </Box>

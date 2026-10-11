@@ -2,7 +2,11 @@ import {
   TLeagueTableColumn,
   TLeagueTableRow,
 } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
-import { footballColumns, nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
+import {
+  footballColumns,
+  nameColumnWidth,
+  statsColumnWidth,
+} from "@/constants/tableColumns";
 
 export const mockStandingsRows: TLeagueTableRow[] = [
   {

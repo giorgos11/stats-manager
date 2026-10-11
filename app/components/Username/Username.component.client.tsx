@@ -110,8 +110,7 @@ export const Username = ({ existingUsername }: IUsername) => {
             {isPending ? <CircularProgress size={24} /> : dict.submit}
           </Button>
           <Button type="button" sx={fullWidthButton} href="/">
-            {dict.skip}{" "}
-            <ArrowForwardIcon sx={arrowIcon} />
+            {dict.skip} <ArrowForwardIcon sx={arrowIcon} />
           </Button>
         </FormControl>
       </Form>
