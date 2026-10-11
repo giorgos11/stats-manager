@@ -3,12 +3,10 @@ import {
   featureIcon,
   featureList,
   featureRow,
-  primaryCta,
-  section,
-  sectionInner,
-  sectionTitle,
   studioCard,
-} from "@/app/components/HomePage/HomePage.styles";
+} from "@/app/components/HomePage/HomeCustomMetrics/HomeCustomMetrics.styles";
+import { primaryCta, section, sectionInner } from "@/app/components/HomePage/home.shared.styles";
+import { sectionTitle } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
 import { IHome } from "@/types/dictionary";
 import AddBoxOutlinedIcon from "@mui/icons-material/AddBoxOutlined";
 import CalculateOutlinedIcon from "@mui/icons-material/CalculateOutlined";

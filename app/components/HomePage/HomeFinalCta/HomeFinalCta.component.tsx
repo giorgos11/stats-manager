@@ -1,12 +1,14 @@
 import {
-  ctaRow,
   finalCtaInner,
   finalCtaSection,
   perkRow,
+} from "@/app/components/HomePage/HomeFinalCta/HomeFinalCta.styles";
+import {
+  ctaRow,
   primaryCta,
   secondaryCta,
-  sectionTitle,
-} from "@/app/components/HomePage/HomePage.styles";
+} from "@/app/components/HomePage/home.shared.styles";
+import { sectionTitle } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
 import { IHome } from "@/types/dictionary";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";

@@ -4,8 +4,9 @@ import {
   fixtureScore,
   fixtureTeamName,
   fixtureTeamsRow,
-  panelHeader,
-} from "@/app/components/HomePage/HomePage.styles";
+  fixturesPanel,
+} from "@/app/components/HomePage/HomePreviewFixtures/HomePreviewFixtures.styles";
+import { panelHeader } from "@/app/components/HomePage/home.shared.styles";
 import { IHomePreview } from "@/types/dictionary";
 import SportsScoreIcon from "@mui/icons-material/SportsScore";
 import { Box, Chip, Typography } from "@mui/material";
@@ -16,19 +17,7 @@ interface IHomePreviewFixtures {
 
 export const HomePreviewFixtures = ({ preview }: IHomePreviewFixtures) => {
   return (
-    <Box
-      sx={{
-        bgcolor: "background.paper",
-        borderRadius: 2,
-        border: 1,
-        borderColor: "divider",
-        p: 2.5,
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-        minWidth: 0,
-      }}
-    >
+    <Box sx={fixturesPanel}>
       <Box sx={panelHeader}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
           <SportsScoreIcon color="primary" fontSize="small" />

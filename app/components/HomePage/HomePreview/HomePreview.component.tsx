@@ -9,10 +9,10 @@ import {
   previewDots,
   previewShell,
   previewSplit,
-  pulseDot,
-} from "@/app/components/HomePage/HomePage.styles";
-import { HomePreviewFixtures } from "@/app/components/HomePage/HomePreviewFixtures.component";
-import { HomePreviewStandings } from "@/app/components/HomePage/HomePreviewStandings.component";
+} from "@/app/components/HomePage/HomePreview/HomePreview.styles";
+import { pulseDot } from "@/app/components/HomePage/home.shared.styles";
+import { HomePreviewFixtures } from "@/app/components/HomePage/HomePreviewFixtures/HomePreviewFixtures.component";
+import { HomePreviewStandings } from "@/app/components/HomePage/HomePreviewStandings/HomePreviewStandings.component";
 import { IHome, IRootDictionary } from "@/types/dictionary";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";

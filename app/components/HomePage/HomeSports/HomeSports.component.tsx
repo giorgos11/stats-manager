@@ -1,6 +1,7 @@
-import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader.component";
-import { HomeSportCard } from "@/app/components/HomePage/HomeSportCard.component";
-import { section, sectionInner, sportsGrid } from "@/app/components/HomePage/HomePage.styles";
+import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
+import { HomeSportCard } from "@/app/components/HomePage/HomeSportCard/HomeSportCard.component";
+import { sportsGrid } from "@/app/components/HomePage/HomeSports/HomeSports.styles";
+import { section, sectionInner } from "@/app/components/HomePage/home.shared.styles";
 import { prefixedOptions } from "@/constants/tableTypes";
 import { IHome, ISupportedTypes } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";

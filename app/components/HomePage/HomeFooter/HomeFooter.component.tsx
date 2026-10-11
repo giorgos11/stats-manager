@@ -3,8 +3,9 @@ import {
   footerBottom,
   footerBrand,
   footerGrid,
+  footerHeading,
   footerLink,
-} from "@/app/components/HomePage/HomePage.styles";
+} from "@/app/components/HomePage/HomeFooter/HomeFooter.styles";
 import { IRootDictionary } from "@/types/dictionary";
 import QueryStatsIcon from "@mui/icons-material/QueryStats";
 import { Box, Typography } from "@mui/material";
@@ -13,15 +14,6 @@ import Link from "next/link";
 interface IHomeFooter {
   dict: IRootDictionary;
 }
-
-const footerHeading = {
-  fontWeight: 700,
-  mb: 1.5,
-  fontSize: "0.7rem",
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
-  color: "text.primary",
-};
 
 export const HomeFooter = ({ dict }: IHomeFooter) => {
   const { home } = dict;

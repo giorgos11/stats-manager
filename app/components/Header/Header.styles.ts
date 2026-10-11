@@ -51,4 +51,8 @@ export const createButton = {
   borderRadius: 2,
   px: { xs: 1.5, sm: 2 },
   whiteSpace: "nowrap",
+
+  "& .MuiButton-startIcon": {
+    margin: { xs: 0, md: 1 },
+  },
 };

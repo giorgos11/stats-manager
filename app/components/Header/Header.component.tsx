@@ -1,3 +1,4 @@
+import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import {
   actionsBox,
   brandLink,
@@ -7,7 +8,6 @@ import {
   navLinks,
   toolbar,
 } from "@/app/components/Header/Header.styles";
-import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
 import logo from "@/app/favicon.ico";
 import { getUserByClerkID } from "@/utils/auth";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
@@ -39,7 +39,9 @@ export const Header = async ({ lang }: IHeader) => {
   return (
     <AppBar component="nav" position="sticky" elevation={0}>
       <Toolbar sx={toolbar}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 2, md: 4 } }}>
+        <Box
+          sx={{ display: "flex", alignItems: "center", gap: { xs: 2, md: 4 } }}
+        >
           <Link href="/" style={{ textDecoration: "none" }}>
             <Box sx={brandLink}>
               <Image src={logo} alt="stats manager" width={28} height={28} />
@@ -51,12 +53,20 @@ export const Header = async ({ lang }: IHeader) => {
             <Link href={`/${lang}/#sports`} style={{ textDecoration: "none" }}>
               <Typography sx={navLink}>{dict.home.nav.sports}</Typography>
             </Link>
-            <Link href={`/${lang}/#how-it-works`} style={{ textDecoration: "none" }}>
+            <Link
+              href={`/${lang}/#how-it-works`}
+              style={{ textDecoration: "none" }}
+            >
               <Typography sx={navLink}>{dict.home.nav.howItWorks}</Typography>
             </Link>
-            <Link href={`/${lang}/#custom-metrics`} style={{ textDecoration: "none" }}>
+            <Link
+              href={`/${lang}/#custom-metrics`}
+              style={{ textDecoration: "none" }}
+            >
               <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
-                <Typography sx={navLink}>{dict.home.nav.customMetrics}</Typography>
+                <Typography sx={navLink}>
+                  {dict.home.nav.customMetrics}
+                </Typography>
                 <Chip
                   size="small"
                   label={dict.home.nav.customMetricsNew}
@@ -86,7 +96,10 @@ export const Header = async ({ lang }: IHeader) => {
             sx={createButton}
             aria-label={dict.home.ctaCreateShort}
           >
-            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+            <Box
+              component="span"
+              sx={{ display: { xs: "none", sm: "inline" } }}
+            >
               {dict.home.ctaCreateShort}
             </Box>
           </Button>

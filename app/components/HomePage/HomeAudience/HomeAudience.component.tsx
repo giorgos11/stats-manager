@@ -1,11 +1,10 @@
-import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader.component";
+import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
 import {
   audienceCard,
   audienceGrid,
-  section,
-  sectionInner,
-  sportIconBox,
-} from "@/app/components/HomePage/HomePage.styles";
+} from "@/app/components/HomePage/HomeAudience/HomeAudience.styles";
+import { section, sectionInner } from "@/app/components/HomePage/home.shared.styles";
+import { sportIconBox } from "@/app/components/HomePage/HomeSportCard/HomeSportCard.styles";
 import { IHome } from "@/types/dictionary";
 import CheckIcon from "@mui/icons-material/Check";
 import CoPresentOutlinedIcon from "@mui/icons-material/CoPresentOutlined";

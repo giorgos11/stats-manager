@@ -1,18 +1,20 @@
 import {
   badge,
-  ctaRow,
   heroAccent,
   heroContent,
   heroSection,
   heroSubtitle,
   heroTitle,
+  trustText,
+} from "@/app/components/HomePage/HomeHero/HomeHero.styles";
+import {
+  ctaRow,
   primaryCta,
   pulseDot,
   secondaryCta,
   sectionInner,
-  trustText,
-} from "@/app/components/HomePage/HomePage.styles";
-import { HomePreview } from "@/app/components/HomePage/HomePreview.component";
+} from "@/app/components/HomePage/home.shared.styles";
+import { HomePreview } from "@/app/components/HomePage/HomePreview/HomePreview.component";
 import { IHome, IRootDictionary } from "@/types/dictionary";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import PlayCircleOutlinedIcon from "@mui/icons-material/PlayCircleOutlined";

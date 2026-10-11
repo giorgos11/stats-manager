@@ -5,7 +5,7 @@ import {
   sportIconBox,
   sportTag,
   sportTags,
-} from "@/app/components/HomePage/HomePage.styles";
+} from "@/app/components/HomePage/HomeSportCard/HomeSportCard.styles";
 import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
 import { TTableType } from "@/types/tableType";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";

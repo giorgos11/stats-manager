@@ -3,7 +3,7 @@ import {
   stepCard,
   stepFooter,
   stepNumber,
-} from "@/app/components/HomePage/HomePage.styles";
+} from "@/app/components/HomePage/HowItWorksStepCard/HowItWorksStepCard.styles";
 import { Box, Typography } from "@mui/material";
 import { ReactNode } from "react";
 

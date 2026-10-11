@@ -1,6 +1,7 @@
-import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader.component";
-import { HowItWorksStepCard } from "@/app/components/HomePage/HowItWorksStepCard.component";
-import { section, sectionInner, stepsGrid } from "@/app/components/HomePage/HomePage.styles";
+import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
+import { HowItWorksStepCard } from "@/app/components/HomePage/HowItWorksStepCard/HowItWorksStepCard.component";
+import { stepsGrid } from "@/app/components/HomePage/HomeHowItWorks/HomeHowItWorks.styles";
+import { section, sectionInner } from "@/app/components/HomePage/home.shared.styles";
 import { IHome } from "@/types/dictionary";
 import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
