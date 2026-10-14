@@ -46,6 +46,10 @@ function getLocale(request: NextRequest): TLocale {
 export default clerkMiddleware(async (auth, req) => {
   const pathname = req.nextUrl.pathname;
 
+  if (pathname === "/robots.txt" || pathname === "/sitemap.xml") {
+    return NextResponse.next();
+  }
+
   // Check if the pathname is missing a locale
   const pathnameHasLocale = dictionaryCodes.some(
     (locale: string) =>
