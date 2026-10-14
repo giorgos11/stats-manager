@@ -39,7 +39,7 @@ export const fixtureTeamsRow = {
 };
 
 export const fixtureTeamName = {
-  fontWeight: 600,
+  fontWeight: 500,
   minWidth: 0,
   overflow: "hidden",
   textOverflow: "ellipsis",

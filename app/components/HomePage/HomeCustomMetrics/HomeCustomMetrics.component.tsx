@@ -175,7 +175,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                 <Typography
                   variant="caption"
                   color="text.secondary"
-                  sx={{ fontWeight: 600, mb: 0.75, display: "block" }}
+                  sx={{ fontWeight: 500, mb: 0.75, display: "block" }}
                 >
                   {customMetrics.statName}
                 </Typography>
@@ -216,7 +216,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                   <Typography
                     variant="caption"
                     color="text.secondary"
-                    sx={{ fontWeight: 600, mb: 0.75, display: "block" }}
+                    sx={{ fontWeight: 500, mb: 0.75, display: "block" }}
                   >
                     {customMetrics.appliesTo}
                   </Typography>
@@ -239,7 +239,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                   <Typography
                     variant="caption"
                     color="text.secondary"
-                    sx={{ fontWeight: 600, mb: 0.75, display: "block" }}
+                    sx={{ fontWeight: 500, mb: 0.75, display: "block" }}
                   >
                     {customMetrics.metricType}
                   </Typography>
@@ -263,7 +263,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
               <Box sx={{ pt: 2, borderTop: 1, borderColor: "divider" }}>
                 <Typography
                   variant="caption"
-                  sx={{ fontWeight: 600, mb: 1.25, display: "block" }}
+                  sx={{ fontWeight: 500, mb: 1.25, display: "block" }}
                 >
                   {customMetrics.leaderboardTitle}
                 </Typography>
@@ -308,7 +308,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                       <Typography
                         variant="caption"
                         sx={{
-                          fontWeight: 600,
+                          fontWeight: 500,
                           minWidth: 0,
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -329,7 +329,9 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                           bgcolor: row.highlight
                             ? "primary.dark"
                             : "action.selected",
-                          color: row.highlight ? "white" : "text.primary",
+                          color: row.highlight
+                            ? "primary.contrastText"
+                            : "text.primary",
                         }}
                       >
                         {row.value}

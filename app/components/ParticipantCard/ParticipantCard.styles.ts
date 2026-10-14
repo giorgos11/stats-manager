@@ -20,7 +20,7 @@ export const avatar = {
   height: 44,
   bgcolor: "primary.dark",
   typography: "subtitle2",
-  fontWeight: 600,
+  fontWeight: 500,
 };
 
 export const content = {
@@ -29,7 +29,7 @@ export const content = {
 };
 
 export const nameText = {
-  fontWeight: 600,
+  fontWeight: 500,
 };
 
 export const subtitleText = {

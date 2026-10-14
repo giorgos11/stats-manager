@@ -85,7 +85,7 @@ export const HomeSportCard = ({
                 sx={{
                   ...sportTag,
                   ...(isCustom
-                    ? { bgcolor: "primary.dark", color: "white" }
+                    ? { bgcolor: "primary.dark", color: "primary.contrastText" }
                     : {}),
                 }}
               >

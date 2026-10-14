@@ -45,7 +45,7 @@ export const addParticipantsRosterHeaderStack = {
 };
 
 export const addParticipantsRosterTitle = {
-  fontWeight: 600,
+  fontWeight: 500,
 };
 
 export const addParticipantsRosterCount = {

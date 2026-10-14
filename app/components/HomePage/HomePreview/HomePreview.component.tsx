@@ -1,3 +1,4 @@
+import { pulseDot } from "@/app/components/HomePage/home.shared.styles";
 import {
   metricCard,
   metricLabel,
@@ -10,7 +11,6 @@ import {
   previewShell,
   previewSplit,
 } from "@/app/components/HomePage/HomePreview/HomePreview.styles";
-import { pulseDot } from "@/app/components/HomePage/home.shared.styles";
 import { HomePreviewFixtures } from "@/app/components/HomePage/HomePreviewFixtures/HomePreviewFixtures.component";
 import { HomePreviewStandings } from "@/app/components/HomePage/HomePreviewStandings/HomePreviewStandings.component";
 import { IHome, IRootDictionary } from "@/types/dictionary";
@@ -97,7 +97,7 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
                 alignItems: "center",
                 gap: 0.5,
                 mt: 0.5,
-                fontWeight: 600,
+                fontWeight: 500,
               }}
             >
               <CheckCircleOutlinedIcon sx={{ fontSize: 14 }} />
@@ -123,7 +123,7 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
             <Typography
               variant="caption"
               color="primary.light"
-              sx={{ mt: 0.5, display: "block", fontWeight: 600 }}
+              sx={{ mt: 0.5, display: "block", fontWeight: 500 }}
             >
               {preview.cleanSheetsLeader}
             </Typography>
@@ -136,7 +136,7 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
             <Typography
               variant="caption"
               color="warning.light"
-              sx={{ mt: 0.5, display: "block", fontWeight: 600 }}
+              sx={{ mt: 0.5, display: "block", fontWeight: 500 }}
             >
               {preview.mvpStarsNote}
             </Typography>

@@ -43,7 +43,7 @@ export const HomeFooter = ({ dict }: IHomeFooter) => {
             </Box>
             <Typography
               color="text.primary"
-              sx={{ fontWeight: 800, fontSize: "1rem" }}
+              sx={{ fontWeight: 700, fontSize: "1rem" }}
             >
               {dict.siteName}
             </Typography>

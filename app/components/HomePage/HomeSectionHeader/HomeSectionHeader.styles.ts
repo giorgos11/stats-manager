@@ -18,7 +18,7 @@ export const eyebrow = {
 
 export const sectionTitle = {
   fontSize: { xs: "1.75rem", sm: "2.25rem" },
-  fontWeight: 800,
+  fontWeight: 700,
   letterSpacing: "-0.02em",
   lineHeight: 1.2,
 };

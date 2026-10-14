@@ -33,13 +33,13 @@ export const badge = {
   border: 1,
   borderColor: "divider",
   fontSize: "0.75rem",
-  fontWeight: 600,
+  fontWeight: 500,
   color: "text.secondary",
 };
 
 export const heroTitle = {
   fontSize: { xs: "2rem", sm: "2.75rem", lg: "3.5rem" },
-  fontWeight: 800,
+  fontWeight: 700,
   letterSpacing: "-0.03em",
   lineHeight: 1.1,
 };

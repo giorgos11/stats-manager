@@ -16,7 +16,7 @@ export const brandLink = {
 };
 
 export const brandText = {
-  fontWeight: 800,
+  fontWeight: 700,
   fontSize: { xs: "0.95rem", sm: "1.1rem" },
   letterSpacing: "-0.02em",
   color: "text.primary",
@@ -47,7 +47,7 @@ export const actionsBox = {
 
 export const createButton = {
   textTransform: "none",
-  fontWeight: 600,
+  fontWeight: 500,
   borderRadius: 2,
   px: { xs: 1.5, sm: 2 },
   whiteSpace: "nowrap",

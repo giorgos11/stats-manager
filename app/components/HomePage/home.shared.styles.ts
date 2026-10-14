@@ -26,7 +26,7 @@ export const primaryCta = {
   px: 3.5,
   py: 1.5,
   borderRadius: 2,
-  fontWeight: 600,
+  fontWeight: 500,
   textTransform: "none",
   fontSize: "1rem",
 };
@@ -36,7 +36,7 @@ export const secondaryCta = {
   px: 3,
   py: 1.5,
   borderRadius: 2,
-  fontWeight: 600,
+  fontWeight: 500,
   textTransform: "none",
   fontSize: "1rem",
   bgcolor: "background.paper",

@@ -71,7 +71,7 @@ export const metricLabel = {
 export const metricValue = {
   mt: 0.5,
   fontSize: "1.35rem",
-  fontWeight: 800,
+  fontWeight: 700,
 };
 
 export const previewSplit = {

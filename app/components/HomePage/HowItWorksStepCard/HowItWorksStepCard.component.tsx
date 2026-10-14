@@ -42,7 +42,7 @@ export const HowItWorksStepCard = ({
         <Typography
           variant="caption"
           color="text.secondary"
-          sx={{ fontWeight: 600 }}
+          sx={{ fontWeight: 500 }}
         >
           {note}
         </Typography>

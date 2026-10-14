@@ -57,7 +57,7 @@ export const sportTag = {
 export const sportCta = {
   mt: 3,
   fontSize: "0.75rem",
-  fontWeight: 600,
+  fontWeight: 500,
   color: "primary.main",
   display: "inline-flex",
   alignItems: "center",

@@ -8,10 +8,12 @@ import { Header } from "@/app/components/Header/Header.component";
 import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
 import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TranslationProvider } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import { roboto } from "@/theme/theme.constants";
 import theme from "@/theme/theme.constants.client";
 import { elGR, enUS } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CssBaseline, ThemeProvider } from "@mui/material";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { ReactNode } from "react";
 
@@ -43,24 +45,26 @@ export async function generateStaticParams() {
   return dictionaryCodes.map((lang) => ({ lang }));
 }
 
-const RootLayoutWrapper = async ({ children, params }: IRootLayout) => {
+export default async function RootLayout({ children, params }: IRootLayout) {
   const { lang } = await params;
   const langTyped = lang as TLocale;
   const dict = await getDictionary(langTyped);
   return (
     <TranslationProvider dict={dict}>
       <ClerkProvider localization={clerkLocaleMap[langTyped]}>
-        <html lang={lang}>
+        <html lang={lang} className={roboto.className}>
           <body>
-            <ThemeProvider theme={theme}>
-              <CssBaseline />
-              <header>
-                <SuspenseWithLoader>
-                  <Header lang={langTyped} />
-                </SuspenseWithLoader>
-              </header>
-              <SnackbarProvider>{children}</SnackbarProvider>
-            </ThemeProvider>
+            <AppRouterCacheProvider>
+              <ThemeProvider theme={theme}>
+                <CssBaseline />
+                <header>
+                  <SuspenseWithLoader>
+                    <Header lang={langTyped} />
+                  </SuspenseWithLoader>
+                </header>
+                <SnackbarProvider>{children}</SnackbarProvider>
+              </ThemeProvider>
+            </AppRouterCacheProvider>
           </body>
           <GoogleAnalytics
             gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
@@ -68,13 +72,5 @@ const RootLayoutWrapper = async ({ children, params }: IRootLayout) => {
         </html>
       </ClerkProvider>
     </TranslationProvider>
-  );
-};
-
-export default async function RootLayout({ children, params }: IRootLayout) {
-  return (
-    <SuspenseWithLoader>
-      <RootLayoutWrapper params={params}>{children}</RootLayoutWrapper>
-    </SuspenseWithLoader>
   );
 }

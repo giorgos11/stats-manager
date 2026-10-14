@@ -1,13 +1,7 @@
 "use client";
 
+import { roboto } from "@/theme/theme.constants";
 import { createTheme } from "@mui/material/styles";
-import { Roboto } from "next/font/google";
-
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700"],
-  subsets: ["latin", "greek"],
-  display: "swap",
-});
 
 const theme = createTheme({
   palette: {
@@ -15,6 +9,10 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: roboto.style.fontFamily,
+    fontWeightLight: 300,
+    fontWeightRegular: 400,
+    fontWeightMedium: 500,
+    fontWeightBold: 700,
     h1: {
       fontSize: "20px",
     },

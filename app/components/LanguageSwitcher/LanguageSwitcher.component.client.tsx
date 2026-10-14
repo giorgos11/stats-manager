@@ -38,13 +38,18 @@ export const LanguageSwitcher = ({ lang }: ILanguageSwitcher) => {
   return (
     <Box sx={container}>
       <FormControl size="small">
-        <Select sx={select} value={lang} onChange={handleChange}>
+        <Select
+          sx={select}
+          value={lang}
+          onChange={handleChange}
+          inputProps={{ "aria-label": "Language switcher" }}
+        >
           {Object.keys(dictionaries).map((locale: string) => (
             <MenuItem
               sx={menuItem}
               key={locale}
               value={locale}
-              aria-label={locale}
+              aria-label={`Switch to ${locale.toUpperCase()} language`}
             >
               {locale.toUpperCase()}
             </MenuItem>

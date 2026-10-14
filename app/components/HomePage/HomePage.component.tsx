@@ -1,10 +1,10 @@
-import { page } from "@/app/components/HomePage/HomePage.styles";
 import { HomeAudience } from "@/app/components/HomePage/HomeAudience/HomeAudience.component";
 import { HomeCustomMetrics } from "@/app/components/HomePage/HomeCustomMetrics/HomeCustomMetrics.component";
 import { HomeFinalCta } from "@/app/components/HomePage/HomeFinalCta/HomeFinalCta.component";
 import { HomeFooter } from "@/app/components/HomePage/HomeFooter/HomeFooter.component";
 import { HomeHero } from "@/app/components/HomePage/HomeHero/HomeHero.component";
 import { HomeHowItWorks } from "@/app/components/HomePage/HomeHowItWorks/HomeHowItWorks.component";
+import { page } from "@/app/components/HomePage/HomePage.styles";
 import { HomeSports } from "@/app/components/HomePage/HomeSports/HomeSports.component";
 import { IRootDictionary } from "@/types/dictionary";
 import { Box } from "@mui/material";
