@@ -26,7 +26,7 @@ export const HowItWorksStepCard = ({
     <Box sx={stepCard}>
       <Box sx={stepNumber}>{number}</Box>
       <Box sx={stepBody}>
-        <Typography sx={{ fontWeight: 700, fontSize: "1.25rem" }}>
+        <Typography sx={{ fontWeight: 700, fontSize: "20px" }}>
           {title}
         </Typography>
         <Typography

@@ -4,7 +4,7 @@ export const footer = {
   borderColor: "divider",
   py: 6,
   px: { xs: 2, sm: 3, md: 4 },
-  fontSize: "0.75rem",
+  fontSize: "12px",
   color: "text.secondary",
 };
 
@@ -48,7 +48,7 @@ export const footerBottom = {
 export const footerHeading = {
   fontWeight: 700,
   mb: 1.5,
-  fontSize: "0.7rem",
+  fontSize: "11px",
   letterSpacing: "0.08em",
   textTransform: "uppercase",
   color: "text.primary",

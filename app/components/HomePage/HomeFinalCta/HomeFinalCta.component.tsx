@@ -41,13 +41,13 @@ export const HomeFinalCta = ({ home }: IHomeFinalCta) => {
         />
         <Typography
           component="h2"
-          sx={{ ...sectionTitle, fontSize: { xs: "1.75rem", sm: "2.75rem" } }}
+          sx={{ ...sectionTitle, fontSize: { xs: "28px", sm: "44px" } }}
         >
           {finalCta.title}
         </Typography>
         <Typography
           color="text.secondary"
-          sx={{ fontSize: { xs: "1rem", sm: "1.15rem" }, maxWidth: 560 }}
+          sx={{ fontSize: { xs: "16px", sm: "18px" }, maxWidth: 560 }}
         >
           {finalCta.subtitle}
         </Typography>

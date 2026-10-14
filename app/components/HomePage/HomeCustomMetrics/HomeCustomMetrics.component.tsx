@@ -58,13 +58,12 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
         <Box sx={customMetricsGrid}>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
             <Chip
-              icon={<TuneIcon sx={{ fontSize: 16 }} />}
               label={customMetrics.badge}
               color="primary"
               variant="outlined"
               sx={{
                 alignSelf: "flex-start",
-                fontSize: "0.7rem",
+                fontSize: "11px",
                 fontWeight: 700,
               }}
             />
@@ -87,7 +86,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                       {icon}
                     </Box>
                     <Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: "0.9rem" }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: "14px" }}>
                         {feature.title}
                       </Typography>
                       <Typography
@@ -154,7 +153,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                   <TuneIcon sx={{ fontSize: 18 }} />
                 </Box>
                 <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: "0.9rem" }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: "14px" }}>
                     {customMetrics.studioTitle}
                   </Typography>
                   <Typography variant="caption" color="text.disabled">
@@ -166,7 +165,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                 size="small"
                 label={customMetrics.activeTemplate}
                 color="success"
-                sx={{ fontSize: "0.6rem", fontWeight: 700 }}
+                sx={{ fontSize: "10px", fontWeight: 700 }}
               />
             </Box>
 
@@ -324,7 +323,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                           borderRadius: 1,
                           fontFamily: "monospace",
                           fontWeight: 700,
-                          fontSize: "0.75rem",
+                          fontSize: "12px",
                           flexShrink: 0,
                           bgcolor: row.highlight
                             ? "primary.dark"

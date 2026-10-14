@@ -17,7 +17,7 @@ export const brandLink = {
 
 export const brandText = {
   fontWeight: 700,
-  fontSize: { xs: "0.95rem", sm: "1.1rem" },
+  fontSize: { xs: "15px", sm: "18px" },
   letterSpacing: "-0.02em",
   color: "text.primary",
   display: { xs: "none", sm: "block" },
@@ -30,7 +30,7 @@ export const navLinks = {
 };
 
 export const navLink = {
-  fontSize: "0.875rem",
+  fontSize: "14px",
   fontWeight: 500,
   color: "text.secondary",
   transition: "color 0.15s",

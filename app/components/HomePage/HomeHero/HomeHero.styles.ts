@@ -32,13 +32,13 @@ export const badge = {
   bgcolor: "background.paper",
   border: 1,
   borderColor: "divider",
-  fontSize: "0.75rem",
+  fontSize: "12px",
   fontWeight: 500,
   color: "text.secondary",
 };
 
 export const heroTitle = {
-  fontSize: { xs: "2rem", sm: "2.75rem", lg: "3.5rem" },
+  fontSize: { xs: "32px", sm: "44px", lg: "56px" },
   fontWeight: 700,
   letterSpacing: "-0.03em",
   lineHeight: 1.1,
@@ -50,13 +50,13 @@ export const heroAccent = {
 
 export const heroSubtitle = {
   color: "text.secondary",
-  fontSize: { xs: "1rem", sm: "1.15rem" },
+  fontSize: { xs: "16px", sm: "18px" },
   lineHeight: 1.7,
   maxWidth: 560,
 };
 
 export const trustText = {
-  fontSize: "0.75rem",
+  fontSize: "12px",
   color: "text.disabled",
   fontWeight: 500,
 };

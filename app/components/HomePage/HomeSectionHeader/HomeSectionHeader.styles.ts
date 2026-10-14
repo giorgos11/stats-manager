@@ -9,7 +9,7 @@ export const sectionHeader = {
 };
 
 export const eyebrow = {
-  fontSize: "0.75rem",
+  fontSize: "12px",
   fontWeight: 700,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
@@ -17,7 +17,7 @@ export const eyebrow = {
 };
 
 export const sectionTitle = {
-  fontSize: { xs: "1.75rem", sm: "2.25rem" },
+  fontSize: { xs: "28px", sm: "36px" },
   fontWeight: 700,
   letterSpacing: "-0.02em",
   lineHeight: 1.2,
@@ -25,6 +25,6 @@ export const sectionTitle = {
 
 export const sectionSubtitle = {
   color: "text.secondary",
-  fontSize: { xs: "0.95rem", sm: "1rem" },
+  fontSize: { xs: "15px", sm: "16px" },
   lineHeight: 1.6,
 };

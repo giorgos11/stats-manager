@@ -15,8 +15,42 @@ import { HomePreviewFixtures } from "@/app/components/HomePage/HomePreviewFixtur
 import { HomePreviewStandings } from "@/app/components/HomePage/HomePreviewStandings/HomePreviewStandings.component";
 import { IHome, IRootDictionary } from "@/types/dictionary";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { Box, Chip, Typography } from "@mui/material";
+
+const chipBase = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 0.75,
+  height: 24,
+  pl: 0.75,
+  pr: 1.25,
+  borderRadius: "16px",
+  fontSize: "10px",
+  fontWeight: 500,
+  lineHeight: 1,
+};
+
+const seasonChip = {
+  ...chipBase,
+  bgcolor: "grey.800",
+};
+
+const editChip = {
+  ...chipBase,
+  bgcolor: "primary.main",
+  color: "primary.contrastText",
+};
+
+const EditIcon = () => (
+  <Box
+    component="svg"
+    viewBox="0 0 24 24"
+    aria-hidden
+    sx={{ width: 14, height: 14, fill: "currentColor", flexShrink: 0 }}
+  >
+    <path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z" />
+  </Box>
+);
 
 interface IHomePreviewSection {
   home: IHome;
@@ -47,7 +81,7 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
             label={preview.sampleLeague}
             color="primary"
             variant="outlined"
-            sx={{ fontSize: "0.65rem", height: 22 }}
+            sx={{ fontSize: "10px", height: 22 }}
           />
           <Typography variant="body2" sx={{ fontWeight: 700 }}>
             {preview.leagueName}
@@ -68,19 +102,14 @@ export const HomePreview = ({ home, dict }: IHomePreviewSection) => {
             flexWrap: "wrap",
           }}
         >
-          <Chip
-            size="small"
-            icon={<Box sx={{ ...pulseDot, width: 6, height: 6, ml: 1 }} />}
-            label={`${preview.activeSeason} 2`}
-            sx={{ fontSize: "0.65rem", height: 24, bgcolor: "grey.800" }}
-          />
-          <Chip
-            size="small"
-            icon={<EditOutlinedIcon sx={{ fontSize: 14 }} />}
-            label={preview.editConfig}
-            color="primary"
-            sx={{ fontSize: "0.65rem", height: 24 }}
-          />
+          <Box sx={seasonChip}>
+            <Box sx={{ ...pulseDot, width: 6, height: 6 }} />
+            {`${preview.activeSeason} 2`}
+          </Box>
+          <Box sx={editChip}>
+            <EditIcon />
+            {preview.editConfig}
+          </Box>
         </Box>
       </Box>
 

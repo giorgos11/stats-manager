@@ -61,7 +61,7 @@ export const metricCard = {
 };
 
 export const metricLabel = {
-  fontSize: "0.7rem",
+  fontSize: "11px",
   fontWeight: 500,
   color: "text.secondary",
   textTransform: "uppercase",
@@ -70,7 +70,7 @@ export const metricLabel = {
 
 export const metricValue = {
   mt: 0.5,
-  fontSize: "1.35rem",
+  fontSize: "22px",
   fontWeight: 700,
 };
 

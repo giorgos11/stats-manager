@@ -45,7 +45,7 @@ export const sportTags = {
 };
 
 export const sportTag = {
-  fontSize: "0.65rem",
+  fontSize: "10px",
   px: 1,
   py: 0.25,
   borderRadius: 1,
@@ -56,7 +56,7 @@ export const sportTag = {
 
 export const sportCta = {
   mt: 3,
-  fontSize: "0.75rem",
+  fontSize: "12px",
   fontWeight: 500,
   color: "primary.main",
   display: "inline-flex",

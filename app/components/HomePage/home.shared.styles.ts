@@ -28,7 +28,7 @@ export const primaryCta = {
   borderRadius: 2,
   fontWeight: 500,
   textTransform: "none",
-  fontSize: "1rem",
+  fontSize: "16px",
 };
 
 export const secondaryCta = {
@@ -38,7 +38,7 @@ export const secondaryCta = {
   borderRadius: 2,
   fontWeight: 500,
   textTransform: "none",
-  fontSize: "1rem",
+  fontSize: "16px",
   bgcolor: "background.paper",
   borderColor: "divider",
   color: "text.primary",

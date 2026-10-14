@@ -53,6 +53,6 @@ export const fixtureScore = {
   border: 1,
   borderColor: "divider",
   fontFamily: "monospace",
-  fontSize: "0.85rem",
+  fontSize: "14px",
   flexShrink: 0,
 };

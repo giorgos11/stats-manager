@@ -16,7 +16,7 @@ export const stepNumber = {
   bgcolor: "action.hover",
   color: "primary.main",
   fontWeight: 700,
-  fontSize: "1.25rem",
+  fontSize: "20px",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",

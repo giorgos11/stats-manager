@@ -76,7 +76,7 @@ export const Header = async ({ lang }: IHeader) => {
                   size="small"
                   label={dict.home.nav.customMetricsNew}
                   color="primary"
-                  sx={{ height: 18, fontSize: "0.6rem", fontWeight: 700 }}
+                  sx={{ height: 18, fontSize: "10px", fontWeight: 700 }}
                 />
               </Box>
             </Link>

@@ -32,7 +32,7 @@ export const HomePreviewFixtures = ({ preview }: IHomePreviewFixtures) => {
           label={preview.liveScoring}
           color="success"
           variant="outlined"
-          sx={{ fontSize: "0.65rem", height: 22, flexShrink: 0 }}
+          sx={{ fontSize: "10px", height: 22, flexShrink: 0 }}
         />
       </Box>
 

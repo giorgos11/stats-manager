@@ -44,7 +44,7 @@ export const HomeAudience = ({ home }: IHomeAudience) => {
               <Box key={key} sx={audienceCard}>
                 <Box>
                   <Box sx={{ ...sportIconBox, mb: 2 }}>{icon}</Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: "1.1rem" }}>
+                  <Typography sx={{ fontWeight: 700, fontSize: "18px" }}>
                     {card.title}
                   </Typography>
                   <Typography

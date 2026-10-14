@@ -51,7 +51,7 @@ export const HomeSportCard = ({
               color="primary"
               sx={{
                 mb: 2,
-                fontSize: "0.6rem",
+                fontSize: "10px",
                 fontWeight: 700,
                 letterSpacing: "0.08em",
               }}
@@ -67,7 +67,7 @@ export const HomeSportCard = ({
           >
             {isCustom ? <TuneIcon /> : <TableTypeIcon type={type} />}
           </Box>
-          <Typography sx={{ fontWeight: 700, fontSize: "1.1rem" }}>
+          <Typography sx={{ fontWeight: 700, fontSize: "18px" }}>
             {title}
           </Typography>
           <Typography

@@ -24,7 +24,7 @@ export const perkRow = {
   justifyContent: "center",
   gap: 3,
   pt: 2,
-  fontSize: "0.75rem",
+  fontSize: "12px",
   color: "text.secondary",
   fontWeight: 500,
 };
