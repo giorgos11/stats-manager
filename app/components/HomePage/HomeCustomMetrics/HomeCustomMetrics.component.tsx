@@ -1,15 +1,15 @@
 import {
+  primaryCta,
+  section,
+  sectionInner,
+} from "@/app/components/HomePage/home.shared.styles";
+import {
   customMetricsGrid,
   featureIcon,
   featureList,
   featureRow,
   studioCard,
 } from "@/app/components/HomePage/HomeCustomMetrics/HomeCustomMetrics.styles";
-import {
-  primaryCta,
-  section,
-  sectionInner,
-} from "@/app/components/HomePage/home.shared.styles";
 import { sectionTitle } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
 import { IHome } from "@/types/dictionary";
 import AddBoxOutlinedIcon from "@mui/icons-material/AddBoxOutlined";
@@ -329,9 +329,7 @@ export const HomeCustomMetrics = ({ home }: IHomeCustomMetrics) => {
                           bgcolor: row.highlight
                             ? "primary.dark"
                             : "action.selected",
-                          color: row.highlight
-                            ? "primary.light"
-                            : "text.primary",
+                          color: row.highlight ? "white" : "text.primary",
                         }}
                       >
                         {row.value}

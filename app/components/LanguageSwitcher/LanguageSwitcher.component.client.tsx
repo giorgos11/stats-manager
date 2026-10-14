@@ -1,12 +1,12 @@
 "use client";
 
+import { dictionaries, TLocale } from "@/app/[lang]/dictionaries";
 import {
   container,
   icon,
   menuItem,
   select,
 } from "@/app/components/LanguageSwitcher/LanguageSwitcher.styles";
-import { dictionaries, TLocale } from "@/app/[lang]/dictionaries";
 import LanguageIcon from "@mui/icons-material/Language";
 import {
   Box,
@@ -40,7 +40,12 @@ export const LanguageSwitcher = ({ lang }: ILanguageSwitcher) => {
       <FormControl size="small">
         <Select sx={select} value={lang} onChange={handleChange}>
           {Object.keys(dictionaries).map((locale: string) => (
-            <MenuItem sx={menuItem} key={locale} value={locale}>
+            <MenuItem
+              sx={menuItem}
+              key={locale}
+              value={locale}
+              aria-label={locale}
+            >
               {locale.toUpperCase()}
             </MenuItem>
           ))}

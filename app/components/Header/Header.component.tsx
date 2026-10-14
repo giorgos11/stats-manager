@@ -44,7 +44,12 @@ export const Header = async ({ lang }: IHeader) => {
         >
           <Link href="/" style={{ textDecoration: "none" }}>
             <Box sx={brandLink}>
-              <Image src={logo} alt="stats manager" width={28} height={28} />
+              <Image
+                src={logo}
+                alt="stats manager logo"
+                width={28}
+                height={28}
+              />
               <Typography sx={brandText}>{dict.siteName}</Typography>
             </Box>
           </Link>
