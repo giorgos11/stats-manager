@@ -44,6 +44,13 @@ export async function deleteTable(tableId: string) {
     });
     await revalidateParticipantsByTableId({ tableId });
 
+    // Children store the parent's id in groupedWith. Clear that before delete
+    // so they are not left pointing at a missing table.
+    await prisma.tables.updateMany({
+      where: { groupedWith: tableId },
+      data: { groupedWith: null },
+    });
+
     await prisma.tables.delete({
       where: {
         id: tableId,
