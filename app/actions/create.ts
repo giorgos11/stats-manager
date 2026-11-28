@@ -65,7 +65,7 @@ export async function createTable(formData: FormData) {
     throw new Error("Failed to create the table. Please try again.");
   }
   redirect(
-    `${user.username ?? user.url}/${table.id}/participants`,
+    `/${user.username ?? user.url}/${table.id}/participants`,
     RedirectType.push,
   );
 }

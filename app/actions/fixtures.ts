@@ -4,6 +4,7 @@ import {
   generateRoundRobinFixtures,
   TRoundRobinRounds,
 } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
+import { isValidScore } from "@/domain/fixtures/isValidScore";
 import { TStat, TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { assertTableOwner } from "@/utils/authz";
@@ -137,15 +138,8 @@ export async function addResults(
 
   try {
     const validResults = Object.entries(resultsByFixtureId).filter(
-      ([, { homeGoals, awayGoals }]) => {
-        if (homeGoals === "" || awayGoals === "") {
-          return false;
-        }
-        if (isNaN(Number(homeGoals)) || isNaN(Number(awayGoals))) {
-          return false;
-        }
-        return true;
-      },
+      ([, { homeGoals, awayGoals }]) =>
+        isValidScore(homeGoals) && isValidScore(awayGoals),
     );
 
     if (validResults.length === 0) {
