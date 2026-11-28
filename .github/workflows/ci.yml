@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Format-valid Clerk placeholders (not real credentials) so `next build` can prerender
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_c3RhdHMtbWFuYWdlci1jaS5jbGVyay5hY2NvdW50cy5kZXYk
+      CLERK_SECRET_KEY: sk_test_c3RhdHMtbWFuYWdlci1jaS5jbGVyay5hY2NvdW50cy5kZXYk
+      DATABASE_URL: postgresql://user:pass@localhost:5432/stats_manager_ci?schema=public
+      DIRECT_URL: postgresql://user:pass@localhost:5432/stats_manager_ci?schema=public
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: G-CIPLACEHOLDER
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Format
+        run: bun run format:check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Test
+        run: bun run test
+
+      - name: Build
+        run: bun run build

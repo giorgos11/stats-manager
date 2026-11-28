@@ -1,74 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stats Manager
 
-## Getting Started
+Create and manage league / tournament tables — participants, fixtures, results, and
+standings — with sport presets (football, basketball, volleyball, tennis) or custom
+metrics. English and Greek UI. Auth via Clerk; data via Postgres + Prisma.
 
-### Prerequisites
+**Live:** https://stats-manager.com
 
-- Node.js 18+ installed
-- A package manager: npm, yarn, pnpm, or bun
+## How to run
 
-### Installation
-
-**Important for Windows users:** If you encounter build errors or "page not found" issues:
-
-1. **Delete existing node_modules and lock files (keep bun.lock if using bun):**
-   ```bash
-   # On Windows (PowerShell or CMD)
-   rmdir /s /q node_modules
-   # Only delete bun.lock if NOT using bun
-   del package-lock.json
-   del yarn.lock
-   ```
-
-2. **Install dependencies (choose one):**
-
-   **Option A: Using Bun (recommended - project has bun.lock):**
-   ```bash
-   bun install
-   ```
-   This will use the existing `bun.lock` file and install all dependencies including `@mui/icons-material`.
-
-   **Option B: Using npm:**
-   ```bash
-   npm install
-   ```
-   This will install all dependencies and generate a `package-lock.json` file.
-
-   **Option C: Using yarn:**
-   ```bash
-   yarn install
-   ```
-   This will install all dependencies and generate a `yarn.lock` file.
-
-### Running the Development Server
+Prerequisites: [Bun](https://bun.sh) (lockfile is `bun.lock`) and Node from [`.nvmrc`](.nvmrc).
+You also need a Postgres database and a [Clerk](https://clerk.com) application.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+cp .env.example .env.local   # fill in Clerk + DATABASE_URL / DIRECT_URL
+bun run push:dev             # prisma db push against .env.local
+bun run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Never commit real `.env` / `.env.local` values. `.env*` is gitignored; only
+[`.env.example`](.env.example) is tracked.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script                 | Description                           |
+| ---------------------- | ------------------------------------- |
+| `bun run dev`          | Next.js dev server                    |
+| `bun run build`        | Production build                      |
+| `bun run start`        | Serve the production build            |
+| `bun run lint`         | ESLint                                |
+| `bun run format`       | Format with Prettier                  |
+| `bun run format:check` | Check formatting (used in CI)         |
+| `bun run test`         | Unit tests (Vitest)                   |
+| `bun run test:watch`   | Re-run tests on change                |
+| `bun run push:dev`     | Prisma db push using `.env.local`     |
+| `bun run push:prod`    | Prisma db push using `.env` (careful) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+CI (GitHub Actions) runs `format:check`, lint, test, and build on `main` and pull requests.
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+Next.js App Router is the composition edge: routes under `app/[lang]/`, Server Actions
+under `app/actions/`, UI under `app/components/`, Prisma access under `utils/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Pure domain logic (no React / Prisma) lives under `domain/` so it can be unit-tested:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+domain/standings/   getUpdatedStats, getColumnValue
+domain/fixtures/    generateRoundRobinFixtures
+```
 
-## Deploy on Vercel
+Existing call sites still import through thin re-exports (`utils/stats`,
+`utils/columns`, `CreateFixturesAuto.service`) to keep churn low.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+Browser → App Router pages → Server Actions → Prisma / Clerk
+                              ↘ domain (standings, fixtures)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Key design decisions
+
+**Side project, real production user.** Built to learn backend, auth, and deployment as a
+front-end engineer — not as a venture product. Quality bar (docs, CI, a few domain tests)
+matters more than a full clean-architecture rewrite.
+
+**Next as the composition root.** Unlike a Vite SPA with an explicit composition root and
+ports, this app wires Clerk, Prisma, and caching at the Next edge (layouts, middleware,
+Server Actions). Forcing `domain / application / infrastructure / presentation` folders
+onto every screen would be cargo-cult for mostly-CRUD flows.
+
+**Extract domain where rules are non-trivial.** Standings math after a result and
+round-robin fixture generation are pure and tested. Thin CRUD around participants /
+tables stays next to Prisma.
+
+**i18n at the route.** Locale is the first path segment (`en` / `el`); dictionaries live
+under `dictionaries/`.
+
+**Sport column presets.** Football includes draws and points; other presets use a shared
+GP/W/L/GF/GA/GD set; custom tables use user-defined metrics.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
