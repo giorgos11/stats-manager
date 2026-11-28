@@ -15,7 +15,8 @@ import {
 
 export async function deleteTable(tableId: string) {
   try {
-    const { user } = await assertTableOwner(tableId);
+    const { user, table } = await assertTableOwner(tableId);
+    const groupRootId = table.groupedWith || tableId;
 
     await prisma.stats.deleteMany({
       where: {
@@ -48,7 +49,11 @@ export async function deleteTable(tableId: string) {
 
     await revalidateTableById({ tableId });
     await revalidateGroupedTablesById({ tableId });
+    await revalidateGroupedTablesById({ tableId: groupRootId });
     await revalidateTableAndGroupedTablesById({ tableId });
+    if (groupRootId !== tableId) {
+      await revalidateTableAndGroupedTablesById({ tableId: groupRootId });
+    }
   } catch (error) {
     console.error("Error deleting table:", error);
     throw new Error("Error deleting table");
