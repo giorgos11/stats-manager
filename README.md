@@ -71,6 +71,12 @@ onto every screen would be cargo-cult for mostly-CRUD flows.
 round-robin fixture generation are pure and tested. Thin CRUD around participants /
 tables stays next to Prisma.
 
+**Mutations require ownership.** Clerk authenticates the session; Server Actions that
+change tables, fixtures, results, participants, or stats call `assertTableOwner`, which
+loads the table from the database and checks `table.userId` against the signed-in user.
+Client-supplied owner fields are not trusted. Profile pages stay publicly readable by
+design.
+
 **i18n at the route.** Locale is the first path segment (`en` / `el`); dictionaries live
 under `dictionaries/`.
 

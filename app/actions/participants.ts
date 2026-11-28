@@ -3,14 +3,13 @@
 import { defaultStatsPerType } from "@/constants/stats";
 import { TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { getUserByClerkID } from "@/utils/auth";
+import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import {
   getParticipantsByTableId,
   revalidateParticipantsByTableId,
 } from "@/utils/participants";
 import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
-import { getUserTables } from "@/utils/tables";
 
 import { Participant } from "@prisma/client";
 import { redirect } from "next/navigation";
@@ -21,12 +20,9 @@ export async function addParticipants(
   _currentState: string | null,
   formData: FormData,
 ) {
-  const user = await getUserByClerkID();
   const tableId = formData.get("tableId") as string;
 
-  if (!user) {
-    throw new Error("User don't found");
-  }
+  const { user, table } = await assertTableOwner(tableId);
 
   try {
     const currentParticipants = await getParticipantsByTableId({ tableId });
@@ -35,14 +31,6 @@ export async function addParticipants(
     const currentParticipantsNames = currentParticipants.map((participant) =>
       participant.name.toLocaleLowerCase(),
     );
-
-    const tables = await getUserTables();
-    const table = tables.find((table) => table.id === tableId);
-
-    if (!table) {
-      console.error("Not table owner");
-      throw new Error("Not table owner");
-    }
 
     const participants: string[] = [];
     for (const [key, value] of formData.entries()) {
@@ -98,5 +86,5 @@ export async function addParticipants(
     console.error("Error creating table:", error);
     return "error";
   }
-  redirect(`/${user?.username ?? user?.url}/${tableId}`);
+  redirect(`/${user.username ?? user.url}/${tableId}`);
 }

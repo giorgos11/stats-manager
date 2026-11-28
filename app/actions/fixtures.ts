@@ -4,9 +4,10 @@ import {
   generateRoundRobinFixtures,
   TRoundRobinRounds,
 } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
+import { isValidScore } from "@/domain/fixtures/isValidScore";
 import { TStat, TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { getUserByClerkID } from "@/utils/auth";
+import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { revalidateFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -15,8 +16,6 @@ import {
   getUpdatedStats,
   revalidateStatsByTableId,
 } from "@/utils/stats";
-import { getTableById, getUserTables } from "@/utils/tables";
-import { Tables } from "@prisma/client";
 import { redirect } from "next/navigation";
 
 export async function addFixture(
@@ -27,21 +26,20 @@ export async function addFixture(
   const homeTeamId = formData.get("homeTeam") as string;
   const awayTeamId = formData.get("awayTeam") as string;
 
-  const user = await getUserByClerkID();
-  if (!user) {
-    throw new Error("User don't found");
+  await assertTableOwner(tableId);
+
+  if (!homeTeamId || !awayTeamId || homeTeamId === awayTeamId) {
+    throw new Error("errorMessages.wrongFixture");
   }
 
-  const tables = await getUserTables();
+  const teamsOnTable = await prisma.participant.count({
+    where: {
+      tableId,
+      id: { in: [homeTeamId, awayTeamId] },
+    },
+  });
 
-  const isTableOwner = !!tables.find((table) => table.id === tableId);
-
-  if (!isTableOwner) {
-    console.error("Not table owner");
-    throw new Error("Not table owner");
-  }
-
-  if (homeTeamId === awayTeamId) {
+  if (teamsOnTable !== 2) {
     throw new Error("errorMessages.wrongFixture");
   }
 
@@ -68,18 +66,7 @@ export async function addFixturesAuto(
   const tableId = formData.get("tableId") as string;
   const rounds = Number(formData.get("rounds")) as TRoundRobinRounds;
 
-  const user = await getUserByClerkID();
-  if (!user) {
-    throw new Error("User don't found");
-  }
-
-  const tables = await getUserTables();
-  const isTableOwner = !!tables.find((table) => table.id === tableId);
-
-  if (!isTableOwner) {
-    console.error("Not table owner");
-    throw new Error("Not table owner");
-  }
+  const { user } = await assertTableOwner(tableId);
 
   if (rounds !== 1 && rounds !== 2) {
     return "error";
@@ -119,7 +106,7 @@ export async function addFixturesAuto(
     console.error("Error creating fixtures:", error);
     return "error";
   }
-  redirect(`/${user?.username ?? user?.url}/${tableId}`);
+  redirect(`/${user.username ?? user.url}/${tableId}`);
 }
 
 export async function addResults(
@@ -127,6 +114,8 @@ export async function addResults(
   formData: FormData,
 ) {
   const tableId = formData.get("tableId") as string;
+
+  const { table } = await assertTableOwner(tableId);
 
   const resultsByFixtureId: Record<
     string,
@@ -160,22 +149,14 @@ export async function addResults(
 
   try {
     const validResults = Object.entries(resultsByFixtureId).filter(
-      ([, { homeGoals, awayGoals }]) => {
-        if (homeGoals === "" || awayGoals === "") {
-          return false;
-        }
-        if (isNaN(Number(homeGoals)) || isNaN(Number(awayGoals))) {
-          return false;
-        }
-        return true;
-      },
+      ([, { homeGoals, awayGoals }]) =>
+        isValidScore(homeGoals) && isValidScore(awayGoals),
     );
 
     if (validResults.length === 0) {
       return "success";
     }
 
-    const table = (await getTableById({ tableId })) as Tables;
     const stats = (await getStatsByTableId({ tableId })) as TStats[];
 
     const fixtureIds = validResults.map(([id]) => id);
@@ -190,10 +171,18 @@ export async function addResults(
       stats.map((stat) => [stat.participantId, stat.stats as TStat[]]),
     );
     const updatedParticipantIds = new Set<string>();
+    const appliedResults: Array<
+      [string, { homeGoals: string; awayGoals: string }]
+    > = [];
 
     for (const [fixtureId, goals] of validResults) {
       const fixture = fixturesById.get(fixtureId);
       if (!fixture) {
+        continue;
+      }
+
+      // Already scored — skip so standings are not double-counted
+      if (fixture.homeGoals != null && fixture.awayGoals != null) {
         continue;
       }
 
@@ -209,9 +198,14 @@ export async function addResults(
       runningStats.set(fixture.awayTeamId, updatedStats.away);
       updatedParticipantIds.add(fixture.homeTeamId);
       updatedParticipantIds.add(fixture.awayTeamId);
+      appliedResults.push([fixtureId, goals]);
     }
 
-    const fixturesUpdates = validResults.map(([fixtureId, goals]) =>
+    if (appliedResults.length === 0) {
+      return "success";
+    }
+
+    const fixturesUpdates = appliedResults.map(([fixtureId, goals]) =>
       prisma.fixtures.update({
         where: { id: fixtureId },
         data: { homeGoals: goals.homeGoals, awayGoals: goals.awayGoals },

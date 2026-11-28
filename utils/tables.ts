@@ -179,11 +179,22 @@ export const getTableAndGroupedTablesById = async ({
   tableId,
 }: TGetTableAndGroupTableById) => {
   "use cache";
-  cacheTag(tableAndGroupedTablesByIdCacheKey(tableId)); // cache per table id
+  cacheTag(tableAndGroupedTablesByIdCacheKey(tableId));
   try {
+    const current = await prisma.tables.findUnique({
+      where: { id: tableId },
+    });
+
+    if (!current) return [];
+
+    const rootId = current.groupedWith || current.id;
+    if (rootId !== tableId) {
+      cacheTag(tableAndGroupedTablesByIdCacheKey(rootId));
+    }
+
     const tables = await prisma.tables.findMany({
       where: {
-        OR: [{ id: tableId }, { groupedWith: tableId }],
+        OR: [{ id: rootId }, { groupedWith: rootId }],
       },
     });
 

@@ -55,7 +55,7 @@ export const Actions: FC<IActions> = ({ table, isAdmin }) => {
   };
 
   const onConfirm = async () => {
-    const result = await deleteTable(table);
+    const result = await deleteTable(table.id);
     if (result.success) {
       onCloseModal();
       router.refresh();
