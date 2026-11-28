@@ -45,6 +45,13 @@ export async function createTable(formData: FormData) {
     throw new Error("errorMessages.duplicateTable");
   }
 
+  if (groupedWith) {
+    const ownsGroupedTable = tables.some((table) => table.id === groupedWith);
+    if (!ownsGroupedTable) {
+      throw new Error("Not table owner");
+    }
+  }
+
   const data = {
     name,
     season,

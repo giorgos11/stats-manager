@@ -28,7 +28,18 @@ export async function addFixture(
 
   await assertTableOwner(tableId);
 
-  if (homeTeamId === awayTeamId) {
+  if (!homeTeamId || !awayTeamId || homeTeamId === awayTeamId) {
+    throw new Error("errorMessages.wrongFixture");
+  }
+
+  const teamsOnTable = await prisma.participant.count({
+    where: {
+      tableId,
+      id: { in: [homeTeamId, awayTeamId] },
+    },
+  });
+
+  if (teamsOnTable !== 2) {
     throw new Error("errorMessages.wrongFixture");
   }
 
@@ -160,10 +171,18 @@ export async function addResults(
       stats.map((stat) => [stat.participantId, stat.stats as TStat[]]),
     );
     const updatedParticipantIds = new Set<string>();
+    const appliedResults: Array<
+      [string, { homeGoals: string; awayGoals: string }]
+    > = [];
 
     for (const [fixtureId, goals] of validResults) {
       const fixture = fixturesById.get(fixtureId);
       if (!fixture) {
+        continue;
+      }
+
+      // Already scored — skip so standings are not double-counted
+      if (fixture.homeGoals != null && fixture.awayGoals != null) {
         continue;
       }
 
@@ -179,9 +198,14 @@ export async function addResults(
       runningStats.set(fixture.awayTeamId, updatedStats.away);
       updatedParticipantIds.add(fixture.homeTeamId);
       updatedParticipantIds.add(fixture.awayTeamId);
+      appliedResults.push([fixtureId, goals]);
     }
 
-    const fixturesUpdates = validResults.map(([fixtureId, goals]) =>
+    if (appliedResults.length === 0) {
+      return "success";
+    }
+
+    const fixturesUpdates = appliedResults.map(([fixtureId, goals]) =>
       prisma.fixtures.update({
         where: { id: fixtureId },
         data: { homeGoals: goals.homeGoals, awayGoals: goals.awayGoals },
