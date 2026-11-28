@@ -1,6 +1,6 @@
 "use server";
 
-import { getUserByClerkID } from "@/utils/auth";
+import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { revalidateFixturesByTableId } from "@/utils/fixtures";
 import { revalidateParticipantsByTableId } from "@/utils/participants";
@@ -12,22 +12,10 @@ import {
   revalidateTableById,
   revalidateUserTablesById,
 } from "@/utils/tables";
-import { Tables } from "@prisma/client";
 
-export async function deleteTable(table: Tables) {
-  const tableId = table.id;
-  let user = null;
+export async function deleteTable(tableId: string) {
   try {
-    user = await getUserByClerkID();
-    if (!user) {
-      console.error("User not found");
-      throw new Error("Invalid user");
-    }
-
-    if (user.id !== table.userId) {
-      console.error("User not table owner");
-      throw new Error("Invalid user");
-    }
+    const { user } = await assertTableOwner(tableId);
 
     await prisma.stats.deleteMany({
       where: {

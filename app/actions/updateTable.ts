@@ -1,5 +1,6 @@
 "use server";
 
+import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { revalidateStatsByTableId } from "@/utils/stats";
 
@@ -23,6 +24,18 @@ export async function updateStats(updatedRow: TRow): Promise<TRow> {
     name: stat,
     value: updatedRow[stat],
   }));
+
+  const existing = await prisma.stats.findUnique({
+    where: {
+      participantId: updatedRow.id,
+    },
+  });
+
+  if (!existing) {
+    throw new Error("Stats not found");
+  }
+
+  await assertTableOwner(existing.tableId);
 
   try {
     const updatedStats = await prisma.stats.update({

@@ -6,7 +6,7 @@ import {
 } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
 import { TStat, TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { getUserByClerkID } from "@/utils/auth";
+import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { revalidateFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -15,8 +15,6 @@ import {
   getUpdatedStats,
   revalidateStatsByTableId,
 } from "@/utils/stats";
-import { getTableById, getUserTables } from "@/utils/tables";
-import { Tables } from "@prisma/client";
 import { redirect } from "next/navigation";
 
 export async function addFixture(
@@ -27,19 +25,7 @@ export async function addFixture(
   const homeTeamId = formData.get("homeTeam") as string;
   const awayTeamId = formData.get("awayTeam") as string;
 
-  const user = await getUserByClerkID();
-  if (!user) {
-    throw new Error("User don't found");
-  }
-
-  const tables = await getUserTables();
-
-  const isTableOwner = !!tables.find((table) => table.id === tableId);
-
-  if (!isTableOwner) {
-    console.error("Not table owner");
-    throw new Error("Not table owner");
-  }
+  await assertTableOwner(tableId);
 
   if (homeTeamId === awayTeamId) {
     throw new Error("errorMessages.wrongFixture");
@@ -68,18 +54,7 @@ export async function addFixturesAuto(
   const tableId = formData.get("tableId") as string;
   const rounds = Number(formData.get("rounds")) as TRoundRobinRounds;
 
-  const user = await getUserByClerkID();
-  if (!user) {
-    throw new Error("User don't found");
-  }
-
-  const tables = await getUserTables();
-  const isTableOwner = !!tables.find((table) => table.id === tableId);
-
-  if (!isTableOwner) {
-    console.error("Not table owner");
-    throw new Error("Not table owner");
-  }
+  const { user } = await assertTableOwner(tableId);
 
   if (rounds !== 1 && rounds !== 2) {
     return "error";
@@ -119,7 +94,7 @@ export async function addFixturesAuto(
     console.error("Error creating fixtures:", error);
     return "error";
   }
-  redirect(`/${user?.username ?? user?.url}/${tableId}`);
+  redirect(`/${user.username ?? user.url}/${tableId}`);
 }
 
 export async function addResults(
@@ -127,6 +102,8 @@ export async function addResults(
   formData: FormData,
 ) {
   const tableId = formData.get("tableId") as string;
+
+  const { table } = await assertTableOwner(tableId);
 
   const resultsByFixtureId: Record<
     string,
@@ -175,7 +152,6 @@ export async function addResults(
       return "success";
     }
 
-    const table = (await getTableById({ tableId })) as Tables;
     const stats = (await getStatsByTableId({ tableId })) as TStats[];
 
     const fixtureIds = validResults.map(([id]) => id);

@@ -1,10 +1,10 @@
 "use server";
 
 import { TStat, TStats } from "@/types/stats";
+import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
-import { getUserTables } from "@/utils/tables";
 
 export async function addCustomStats(
   _currentState: string | null,
@@ -12,14 +12,7 @@ export async function addCustomStats(
 ) {
   const tableId = formData.get("tableId") as string;
 
-  const tables = await getUserTables();
-
-  const table = tables.find((table) => table.id === tableId);
-
-  if (!table) {
-    console.error("Not table owner");
-    throw new Error("Not table owner");
-  }
+  const { table } = await assertTableOwner(tableId);
 
   if (table.type !== "custom") {
     console.error("Table type is not custom");
