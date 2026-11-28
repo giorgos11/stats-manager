@@ -1,4 +1,8 @@
 import { addParticipants } from "@/app/actions/participants";
+import {
+  formatActionFailureSnackbar,
+  isActionFailureMessage,
+} from "@/app/components/Snackbars/actionFailureMessage";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 import {
@@ -50,9 +54,12 @@ export const useAddParticipantsService = () => {
   );
 
   useEffect(() => {
-    if (message === "error") {
+    if (isActionFailureMessage(message)) {
       showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        formatActionFailureSnackbar(
+          message,
+          `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        ),
         true,
         "error",
       );

@@ -1,7 +1,9 @@
 "use server";
 
+import { ActionErrorCode, logActionError } from "@/utils/actionErrors";
 import { getUserByClerkID, revalidateUserById } from "@/utils/auth";
 import { prisma } from "@/utils/db";
+import { logger } from "@/utils/logger";
 
 const forbiddenUsernames = [
   "username",
@@ -18,7 +20,7 @@ const forbiddenUsernames = [
   "career",
   "faqs",
   "terms-and-conditions",
-]; // Prevent user from using one of apps routes or future urls as a username
+];
 
 export async function addUsername(
   _currentState: string | null,
@@ -28,11 +30,22 @@ export async function addUsername(
   const user = await getUserByClerkID();
 
   if (!username || !user) {
+    logger.warn({
+      action: "addUsername",
+      code: ActionErrorCode.VALIDATION,
+      message: "Missing username or user",
+    });
     return "";
   }
 
   const usernameRegex = /^[a-z0-9._-]+$/;
   if (!usernameRegex.test(username)) {
+    logActionError({
+      action: "addUsername",
+      code: ActionErrorCode.VALIDATION,
+      message: "errorMessages.invalidUsername",
+      context: { userId: user.id },
+    });
     return "errorMessages.invalidUsername";
   }
 
@@ -44,10 +57,22 @@ export async function addUsername(
     });
 
     if (match || forbiddenUsernames.includes(username)) {
+      logActionError({
+        action: "addUsername",
+        code: ActionErrorCode.CONFLICT,
+        message: "errorMessages.unavailableUsername",
+        context: { userId: user.id, username },
+      });
       return "errorMessages.unavailableUsername";
     }
   } catch (error) {
-    console.error("Error on finding user", error);
+    logActionError({
+      action: "addUsername",
+      code: ActionErrorCode.UNEXPECTED,
+      message: "errorMessages.somethingWentWrong",
+      cause: error,
+      context: { userId: user.id },
+    });
     return "errorMessages.somethingWentWrong";
   }
 
@@ -62,7 +87,13 @@ export async function addUsername(
 
     return "success";
   } catch (error) {
-    console.error("Error on updating user", error);
+    logActionError({
+      action: "addUsername",
+      code: ActionErrorCode.UNEXPECTED,
+      message: "errorMessages.somethingWentWrong",
+      cause: error,
+      context: { userId: user.id },
+    });
     return "errorMessages.somethingWentWrong";
   }
 }

@@ -1,5 +1,10 @@
 "use server";
 
+import {
+  ActionErrorCode,
+  ActionError,
+  raiseActionError,
+} from "@/utils/actionErrors";
 import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { revalidateFixturesByTableId } from "@/utils/fixtures";
@@ -55,8 +60,16 @@ export async function deleteTable(tableId: string) {
       await revalidateTableAndGroupedTablesById({ tableId: groupRootId });
     }
   } catch (error) {
-    console.error("Error deleting table:", error);
-    throw new Error("Error deleting table");
+    if (error instanceof ActionError) {
+      throw error;
+    }
+    raiseActionError({
+      action: "deleteTable",
+      code: ActionErrorCode.UNEXPECTED,
+      message: "Error deleting table",
+      cause: error,
+      context: { tableId },
+    });
   }
   return { success: true };
 }

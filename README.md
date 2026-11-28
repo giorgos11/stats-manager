@@ -77,6 +77,11 @@ loads the table from the database and checks `table.userId` against the signed-i
 Client-supplied owner fields are not trusted. Profile pages stay publicly readable by
 design.
 
+**Structured action errors.** Failures go through `utils/logger` (JSON lines) and
+`utils/actionErrors` with codes (`UNAUTHORIZED`, `FORBIDDEN`, `VALIDATION`, …) plus a
+short `errorId`. Form actions often return `error:<id>` so the UI can show a ref that
+matches the server log. No third-party APM yet — Vercel/host logs are enough for now.
+
 **i18n at the route.** Locale is the first path segment (`en` / `el`); dictionaries live
 under `dictionaries/`.
 

@@ -3,6 +3,7 @@
 import { defaultStatsPerType } from "@/constants/stats";
 import { TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
+import { toActionFailure } from "@/utils/actionErrors";
 import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import {
@@ -83,8 +84,7 @@ export async function addParticipants(
     await revalidateParticipantsByTableId({ tableId });
     await revalidateStatsByTableId({ tableId });
   } catch (error) {
-    console.error("Error creating table:", error);
-    return "error";
+    return toActionFailure("addParticipants", error, { tableId });
   }
   redirect(`/${user.username ?? user.url}/${tableId}`);
 }

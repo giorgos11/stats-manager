@@ -2,6 +2,11 @@
 
 import { supportedTypes } from "@/constants/tableTypes";
 import { TTableType } from "@/types/tableType";
+import {
+  ActionErrorCode,
+  ActionError,
+  raiseActionError,
+} from "@/utils/actionErrors";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import {
@@ -20,16 +25,29 @@ export async function createTable(formData: FormData) {
   const type = formData.get("type") as string;
 
   if (!name || !season || !type) {
-    throw new Error("Empty form data values");
+    raiseActionError({
+      action: "createTable",
+      code: ActionErrorCode.VALIDATION,
+      message: "Empty form data values",
+    });
   }
 
   if (!supportedTypes.includes(type as TTableType)) {
-    throw new Error("Invalid type");
+    raiseActionError({
+      action: "createTable",
+      code: ActionErrorCode.VALIDATION,
+      message: "Invalid type",
+      context: { type },
+    });
   }
 
   const user = await getUserByClerkID();
   if (!user) {
-    throw new Error("Invalid user");
+    raiseActionError({
+      action: "createTable",
+      code: ActionErrorCode.UNAUTHORIZED,
+      message: "Invalid user",
+    });
   }
 
   const tables = await getUserTables();
@@ -42,13 +60,23 @@ export async function createTable(formData: FormData) {
   );
 
   if (isDuplicate) {
-    throw new Error("errorMessages.duplicateTable");
+    raiseActionError({
+      action: "createTable",
+      code: ActionErrorCode.CONFLICT,
+      message: "errorMessages.duplicateTable",
+      context: { name, season, type, userId: user.id },
+    });
   }
 
   if (groupedWith) {
     const ownsGroupedTable = tables.some((table) => table.id === groupedWith);
     if (!ownsGroupedTable) {
-      throw new Error("Not table owner");
+      raiseActionError({
+        action: "createTable",
+        code: ActionErrorCode.FORBIDDEN,
+        message: "Not table owner",
+        context: { groupedWith, userId: user.id },
+      });
     }
   }
 
@@ -64,12 +92,18 @@ export async function createTable(formData: FormData) {
     table = await prisma.tables.create({ data });
     await revalidateProfileTables({ profileUrl: user.username ?? user.url });
     await revalidateUserTablesById();
-    // if user grouped the new table we should revalidate the request that returns
-    // grouped tables of that table
     await revalidateTableAndGroupedTablesById({ tableId: groupedWith });
   } catch (error) {
-    console.error("Error creating table:", error);
-    throw new Error("Failed to create the table. Please try again.");
+    if (error instanceof ActionError) {
+      throw error;
+    }
+    raiseActionError({
+      action: "createTable",
+      code: ActionErrorCode.UNEXPECTED,
+      message: "Failed to create the table. Please try again.",
+      cause: error,
+      context: { userId: user.id, type },
+    });
   }
   redirect(
     `/${user.username ?? user.url}/${table.id}/participants`,

@@ -24,6 +24,10 @@ import { User } from "@prisma/client";
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
+import {
+  formatActionFailureSnackbar,
+  isActionFailureMessage,
+} from "@/app/components/Snackbars/actionFailureMessage";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
 
@@ -54,9 +58,12 @@ export const AddCustomStats = ({ tableId, user }: IAddCustomStats) => {
       return;
     }
 
-    if (message === "error" && !isPending) {
+    if (isActionFailureMessage(message) && !isPending) {
       showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        formatActionFailureSnackbar(
+          message,
+          `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        ),
         true,
         "error",
       );
