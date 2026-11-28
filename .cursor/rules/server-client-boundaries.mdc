@@ -1,0 +1,19 @@
+---
+description: Next.js Server and Client Component boundaries
+alwaysApply: true
+---
+
+# Server and Client Component Boundaries
+
+- Never pass functions, callbacks, event handlers or other
+  non-serializable values from a Server Component to a
+  Client Component through props.
+- Keep interactive behaviour and event handlers inside
+  Client Components.
+- When a third-party component requires function props,
+  verify whether it must be rendered within a Client Component.
+- Do not add `"use client"` to an entire page or large
+  component tree unnecessarily. Isolate the interactive
+  functionality in the smallest appropriate Client Component.
+- Before completing a task, verify that Server/Client
+  Component boundaries follow Next.js serialization rules.

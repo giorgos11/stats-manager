@@ -2,12 +2,16 @@
   "name": "stats-manager",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,md,json,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,md,json,yml,yaml}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "postinstall": "prisma generate",
     "push:dev": "dotenv -e .env.local -- npx prisma db push",
     "push:prod": "dotenv -e .env -- npx prisma db push --accept-data-loss"
@@ -53,7 +57,8 @@
     "postcss": "^8.5.6",
     "prettier": "^3.7.3",
     "prisma": "^6.19.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
   },
   "overrides": {
     "@types/react": "19.2.14",
