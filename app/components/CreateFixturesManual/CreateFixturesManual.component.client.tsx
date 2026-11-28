@@ -5,6 +5,10 @@ import {
   formControl,
   menuItem,
 } from "@/app/components/CreateFixturesManual/CreateFixturesManual.styles";
+import {
+  formatActionFailureSnackbar,
+  isActionFailureMessage,
+} from "@/app/components/Snackbars/actionFailureMessage";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { IRootDictionary } from "@/types/dictionary";
@@ -41,9 +45,12 @@ export const CreateFixturesManual = ({
       return;
     }
 
-    if (message === "error" && !isPending) {
+    if (isActionFailureMessage(message) && !isPending) {
       showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        formatActionFailureSnackbar(
+          message,
+          `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        ),
         true,
         "error",
       );

@@ -1,7 +1,9 @@
 "use server";
 
+import { ActionErrorCode } from "@/utils/actionErrors";
 import { revalidateUserById } from "@/utils/auth";
 import { prisma } from "@/utils/db";
+import { logger } from "@/utils/logger";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
@@ -9,6 +11,11 @@ export const createNewUser = async () => {
   const user = await currentUser();
 
   if (!user?.id) {
+    logger.warn({
+      action: "createNewUser",
+      code: ActionErrorCode.UNAUTHORIZED,
+      message: "No Clerk session",
+    });
     redirect("/sign-in");
   }
 
@@ -26,6 +33,11 @@ export const createNewUser = async () => {
         firstName: user.firstName,
         lastName: user.lastName,
       },
+    });
+    logger.info({
+      action: "createNewUser",
+      message: "User created",
+      clerkId: user.id,
     });
   }
 

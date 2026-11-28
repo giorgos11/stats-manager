@@ -3,6 +3,10 @@
 import { addResults } from "@/app/actions/fixtures";
 import { addResultsFormControl } from "@/app/components/AddResults/AddResults.styles";
 import { FixtureRow } from "@/app/components/FixtureRow/FixtureRow.component";
+import {
+  formatActionFailureSnackbar,
+  isActionFailureMessage,
+} from "@/app/components/Snackbars/actionFailureMessage";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
@@ -37,9 +41,12 @@ export const AddResults = ({
       return;
     }
 
-    if (message === "error" && !isPending) {
+    if (isActionFailureMessage(message) && !isPending) {
       showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        formatActionFailureSnackbar(
+          message,
+          `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        ),
         true,
         "error",
       );

@@ -77,6 +77,15 @@ loads the table from the database and checks `table.userId` against the signed-i
 Client-supplied owner fields are not trusted. Profile pages stay publicly readable by
 design.
 
+**Structured action errors.** Failures go through `utils/logger` (JSON lines) and
+`utils/actionErrors` with codes (`UNAUTHORIZED`, `FORBIDDEN`, `VALIDATION`, …) plus a
+short `errorId`. Form actions often return `error:<id>` so the UI can show a ref that
+matches the server log. No third-party APM yet — Vercel/host logs are enough for now.
+
+**DB uniqueness where it matters.** `User.username` is unique. A table cannot repeat the
+same `userId + name + season + type`. Participant names are unique per table. Fixture
+home/away pairs are **not** unique — rematches are allowed for amateur leagues.
+
 **i18n at the route.** Locale is the first path segment (`en` / `el`); dictionaries live
 under `dictionaries/`.
 

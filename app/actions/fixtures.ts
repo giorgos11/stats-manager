@@ -7,6 +7,12 @@ import {
 import { isValidScore } from "@/domain/fixtures/isValidScore";
 import { TStat, TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
+import {
+  ActionErrorCode,
+  actionFailure,
+  raiseActionError,
+  toActionFailure,
+} from "@/utils/actionErrors";
 import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { revalidateFixturesByTableId } from "@/utils/fixtures";
@@ -29,7 +35,12 @@ export async function addFixture(
   await assertTableOwner(tableId);
 
   if (!homeTeamId || !awayTeamId || homeTeamId === awayTeamId) {
-    throw new Error("errorMessages.wrongFixture");
+    raiseActionError({
+      action: "addFixture",
+      code: ActionErrorCode.VALIDATION,
+      message: "errorMessages.wrongFixture",
+      context: { tableId, homeTeamId, awayTeamId },
+    });
   }
 
   const teamsOnTable = await prisma.participant.count({
@@ -40,22 +51,26 @@ export async function addFixture(
   });
 
   if (teamsOnTable !== 2) {
-    throw new Error("errorMessages.wrongFixture");
+    raiseActionError({
+      action: "addFixture",
+      code: ActionErrorCode.VALIDATION,
+      message: "errorMessages.wrongFixture",
+      context: { tableId, homeTeamId, awayTeamId },
+    });
   }
 
-  const data = {
-    homeTeamId,
-    awayTeamId,
-    tableId,
-  };
-
   try {
-    await prisma.fixtures.create({ data });
+    await prisma.fixtures.create({
+      data: {
+        homeTeamId,
+        awayTeamId,
+        tableId,
+      },
+    });
     await revalidateFixturesByTableId({ tableId });
     return "success";
   } catch (error) {
-    console.error("Error creating fixture:", error);
-    return "error";
+    return toActionFailure("addFixture", error, { tableId });
   }
 }
 
@@ -69,7 +84,12 @@ export async function addFixturesAuto(
   const { user } = await assertTableOwner(tableId);
 
   if (rounds !== 1 && rounds !== 2) {
-    return "error";
+    return actionFailure({
+      action: "addFixturesAuto",
+      code: ActionErrorCode.VALIDATION,
+      message: "Invalid rounds",
+      context: { tableId, rounds },
+    });
   }
 
   try {
@@ -78,13 +98,23 @@ export async function addFixturesAuto(
     });
 
     if (existingFixturesCount > 0) {
-      return "error";
+      return actionFailure({
+        action: "addFixturesAuto",
+        code: ActionErrorCode.CONFLICT,
+        message: "Fixtures already exist",
+        context: { tableId },
+      });
     }
 
     const participants = await getParticipantsByTableId({ tableId });
 
     if (participants.length < 2) {
-      return "error";
+      return actionFailure({
+        action: "addFixturesAuto",
+        code: ActionErrorCode.VALIDATION,
+        message: "Need at least two participants",
+        context: { tableId, participantCount: participants.length },
+      });
     }
 
     const fixtures = generateRoundRobinFixtures({
@@ -103,8 +133,7 @@ export async function addFixturesAuto(
 
     await revalidateFixturesByTableId({ tableId });
   } catch (error) {
-    console.error("Error creating fixtures:", error);
-    return "error";
+    return toActionFailure("addFixturesAuto", error, { tableId });
   }
   redirect(`/${user.username ?? user.url}/${tableId}`);
 }
@@ -181,7 +210,6 @@ export async function addResults(
         continue;
       }
 
-      // Already scored — skip so standings are not double-counted
       if (fixture.homeGoals != null && fixture.awayGoals != null) {
         continue;
       }
@@ -225,7 +253,6 @@ export async function addResults(
     await revalidateStatsByTableId({ tableId });
     return "success";
   } catch (error) {
-    console.error("Error on fixtures update", error);
-    return "error";
+    return toActionFailure("addResults", error, { tableId });
   }
 }

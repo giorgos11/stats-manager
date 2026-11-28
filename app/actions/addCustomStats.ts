@@ -1,6 +1,11 @@
 "use server";
 
 import { TStat, TStats } from "@/types/stats";
+import {
+  ActionErrorCode,
+  raiseActionError,
+  toActionFailure,
+} from "@/utils/actionErrors";
 import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { getParticipantsByTableId } from "@/utils/participants";
@@ -15,8 +20,12 @@ export async function addCustomStats(
   const { table } = await assertTableOwner(tableId);
 
   if (table.type !== "custom") {
-    console.error("Table type is not custom");
-    throw new Error("Table type is not custom");
+    raiseActionError({
+      action: "addCustomStats",
+      code: ActionErrorCode.VALIDATION,
+      message: "Table type is not custom",
+      context: { tableId, type: table.type },
+    });
   }
 
   const participants = await getParticipantsByTableId({ tableId });
@@ -28,6 +37,7 @@ export async function addCustomStats(
       stats.push({ name: (value as string).trim(), value: 0 });
     }
   }
+
   try {
     const statsUpdates = participants.map((participant) => {
       const participantCurrentStats = currentStats.find(
@@ -48,7 +58,6 @@ export async function addCustomStats(
 
     return "success";
   } catch (error) {
-    console.error("Error adding custom stats:", error);
-    return "error";
+    return toActionFailure("addCustomStats", error, { tableId });
   }
 }

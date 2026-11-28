@@ -8,6 +8,10 @@ import {
   previewTitle,
   root,
 } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.styles";
+import {
+  formatActionFailureSnackbar,
+  isActionFailureMessage,
+} from "@/app/components/Snackbars/actionFailureMessage";
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { TournamentFormatOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
@@ -54,9 +58,12 @@ export const CreateFixturesAuto = ({
   }, [participants, rounds, tableId, selected]);
 
   useEffect(() => {
-    if (message === "error") {
+    if (isActionFailureMessage(message)) {
       showSnackbar(
-        `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        formatActionFailureSnackbar(
+          message,
+          `${dict.errorMessages.somethingWentWrong} ${dict.errorMessages.tryAgain}`,
+        ),
         true,
         "error",
       );
