@@ -15,7 +15,7 @@ import {
   revalidateTableAndGroupedTablesById,
   revalidateUserTablesById,
 } from "@/utils/tables";
-
+import { Prisma } from "@prisma/client";
 import { redirect, RedirectType } from "next/navigation";
 
 export async function createTable(formData: FormData) {
@@ -96,6 +96,19 @@ export async function createTable(formData: FormData) {
   } catch (error) {
     if (error instanceof ActionError) {
       throw error;
+    }
+    // Race: two creates with the same userId+name+season+type
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      raiseActionError({
+        action: "createTable",
+        code: ActionErrorCode.CONFLICT,
+        message: "errorMessages.duplicateTable",
+        cause: error,
+        context: { name, season, type, userId: user.id },
+      });
     }
     raiseActionError({
       action: "createTable",

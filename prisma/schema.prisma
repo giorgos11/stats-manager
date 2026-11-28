@@ -39,6 +39,10 @@ model Tables {
   fixtures     Fixtures[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @default(now()) @updatedAt
+
+  // Same league name+season+type once per owner (matches createTable check).
+  // Fixture pairs are intentionally NOT unique — amateur leagues may rematch.
+  @@unique([userId, name, season, type])
 }
 
 model Participant {
@@ -49,6 +53,8 @@ model Participant {
   stats     Stats[]
   homeGames Fixtures[] @relation("HomeTeam")
   awayGames Fixtures[] @relation("AwayTeam")
+
+  @@unique([tableId, name])
 }
 
 model Stats {

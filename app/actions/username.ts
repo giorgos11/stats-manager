@@ -4,6 +4,7 @@ import { ActionErrorCode, logActionError } from "@/utils/actionErrors";
 import { getUserByClerkID, revalidateUserById } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import { logger } from "@/utils/logger";
+import { Prisma } from "@prisma/client";
 
 const forbiddenUsernames = [
   "username",
@@ -87,6 +88,20 @@ export async function addUsername(
 
     return "success";
   } catch (error) {
+    // username already has @unique — catch races the findFirst check can miss
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      logActionError({
+        action: "addUsername",
+        code: ActionErrorCode.CONFLICT,
+        message: "errorMessages.unavailableUsername",
+        cause: error,
+        context: { userId: user.id, username },
+      });
+      return "errorMessages.unavailableUsername";
+    }
     logActionError({
       action: "addUsername",
       code: ActionErrorCode.UNEXPECTED,

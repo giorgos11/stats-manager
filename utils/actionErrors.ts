@@ -75,11 +75,11 @@ export const logActionError = ({
   return errorId;
 };
 
-export const raiseActionError = (input: TActionErrorInput): never => {
+export function raiseActionError(input: TActionErrorInput): never {
   const errorId = createErrorId();
   logActionError({ ...input, errorId });
   throw new ActionError({ ...input, errorId });
-};
+}
 
 /** Client-facing failure token: `error:<id>` (UI can show the reference). */
 export const actionFailure = (input: TActionErrorInput): `error:${string}` => {
