@@ -1,0 +1,105 @@
+import {
+  container,
+  header,
+  title,
+} from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.styles";
+import { Actions } from "@/features/tables/components/Actions/Actions.component.client";
+import {
+  TLeagueTableColumn,
+  TLeagueTableRow,
+} from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
+import { PrefixedLeagueTableDataGrid } from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.component.client";
+import {
+  columnsPerType,
+  nameColumnWidth,
+  statsColumnWidth,
+} from "@/constants/tableColumns";
+import { IRootDictionary } from "@/types/dictionary";
+import { TStat } from "@/types/stats";
+import { TTableType } from "@/types/tableType";
+import { getColumnValue } from "@/features/standings/domain/getColumnValue";
+import { getParticipantsByTableId } from "@/lib/participants";
+import { getStatsByTableId } from "@/lib/stats";
+import { Box, Tooltip, Typography } from "@mui/material";
+import { Tables } from "@prisma/client";
+
+interface IPrefixedLeagueTable {
+  table: Tables;
+  isAdmin: boolean;
+  dict: IRootDictionary;
+}
+
+type TColumns = "football" | "basketball" | "volley" | "tennis";
+
+export const PrefixedLeagueTable = async ({
+  table,
+  isAdmin,
+  dict,
+}: IPrefixedLeagueTable) => {
+  const participants = await getParticipantsByTableId({ tableId: table.id });
+  const stats = await getStatsByTableId({ tableId: table.id });
+
+  const typeColumns: string[] = columnsPerType[table.type as TTableType];
+
+  const defaultSorting = typeColumns.includes("pts") ? "pts" : "w";
+
+  const tableColumns: TLeagueTableColumn[] = typeColumns.map((column) => ({
+    accessorKey: column,
+    header:
+      dict.tables.columns[table.type as keyof typeof dict.tables.columns][
+        column as keyof (typeof dict.tables.columns)[TColumns]
+      ],
+    size: statsColumnWidth,
+  }));
+
+  const columns: TLeagueTableColumn[] = [
+    {
+      accessorKey: "participant",
+      header: "",
+      size: nameColumnWidth,
+    },
+    ...tableColumns,
+  ];
+
+  const tableWidth = nameColumnWidth + statsColumnWidth * tableColumns.length;
+
+  const rows: TLeagueTableRow[] = participants.map((participant) => {
+    const participantStats = stats.find(
+      (stat) => stat.participantId === participant.id,
+    )?.stats as TStat[];
+
+    const values = typeColumns.reduce<Record<string, string | number>>(
+      (acc, column) => {
+        acc[column] = getColumnValue({ participantStats, column });
+        return acc;
+      },
+      {},
+    );
+
+    return { id: participant.id, participant: participant.name, ...values };
+  });
+
+  return (
+    <Box sx={container}>
+      <Box sx={header}>
+        <Tooltip title={`${table.name} - ${table.season}`}>
+          <Typography
+            variant="body1"
+            sx={{
+              ...title,
+              maxWidth: `calc(${tableWidth}px - 40px)`,
+            }}
+          >
+            {table.name} - {table.season}
+          </Typography>
+        </Tooltip>
+        <Actions table={table} isAdmin={isAdmin} />
+      </Box>
+      <PrefixedLeagueTableDataGrid
+        rows={rows}
+        columns={columns}
+        defaultSortField={defaultSorting}
+      />
+    </Box>
+  );
+};

@@ -38,38 +38,46 @@ CI (GitHub Actions) runs `format:check`, lint, test, and build on `main` and pul
 
 ## Architecture
 
-Next.js App Router is the composition edge: routes under `app/[lang]/`, Server Actions
-under `app/actions/`, UI under `app/components/`, Prisma access under `utils/`.
-
-Pure domain logic (no React / Prisma) lives under `domain/` so it can be unit-tested:
+Feature-first layout under `src/`, with pure domain kept next to each feature.
+Next.js App Router remains the composition edge (thin pages + Server Actions).
 
 ```
-domain/standings/   getUpdatedStats, getColumnValue
-domain/fixtures/    generateRoundRobinFixtures
+src/
+  app/                 routes, layouts, pages
+  features/
+    auth/              username, sign-in/up, clerk user bootstrap
+    tables/            create/delete, profile list, create form
+    participants/      roster
+    fixtures/          fixtures, results, round-robin
+    standings/         league/custom grids, custom stats
+    marketing/         landing page
+  components/          shared UI (Header, Snackbars, i18n, …)
+  lib/                 authz, cache readers, action errors, logger
+  services/            Prisma client, Clerk→user auth
+  types/ constants/ theme/ dictionaries/
 ```
 
-Existing call sites still import through thin re-exports (`utils/stats`,
-`utils/columns`, `CreateFixturesAuto.service`) to keep churn low.
+Each feature typically has `components/`, `actions/`, and `domain/` (Vitest, no
+React / Prisma / Clerk).
 
 ```
-Browser → App Router pages → Server Actions → Prisma / Clerk
-                              ↘ domain (standings, fixtures)
+Browser → src/app pages → feature actions → services (Prisma / Clerk)
+                              ↘ feature domain (pure policies)
 ```
 
 ## Key design decisions
 
 **Side project, real production user.** Built to learn backend, auth, and deployment as a
-front-end engineer — not as a venture product. Quality bar (docs, CI, a few domain tests)
-matters more than a full clean-architecture rewrite.
+front-end engineer — not as a venture product. Quality bar (docs, CI, domain tests)
+matters more than ports/adapters for every CRUD call.
 
-**Next as the composition root.** Unlike a Vite SPA with an explicit composition root and
-ports, this app wires Clerk, Prisma, and caching at the Next edge (layouts, middleware,
-Server Actions). Forcing `domain / application / infrastructure / presentation` folders
-onto every screen would be cargo-cult for mostly-CRUD flows.
+**Next as the composition root.** Clerk, Prisma, and caching wire at the Next edge
+(layouts, middleware, Server Actions). Features group UI + actions + domain; shared
+infra lives in `lib/` / `services/`.
 
-**Extract domain where rules are non-trivial.** Standings math after a result and
-round-robin fixture generation are pure and tested. Thin CRUD around participants /
-tables stays next to Prisma.
+**Domain inside features.** Standings, fixtures, username policy, table identity, and
+participant seeding are pure and tested under `src/features/*/domain`. Thin CRUD stays
+in feature actions next to Prisma.
 
 **Mutations require ownership.** Clerk authenticates the session; Server Actions that
 change tables, fixtures, results, participants, or stats call `assertTableOwner`, which
@@ -77,17 +85,17 @@ loads the table from the database and checks `table.userId` against the signed-i
 Client-supplied owner fields are not trusted. Profile pages stay publicly readable by
 design.
 
-**Structured action errors.** Failures go through `utils/logger` (JSON lines) and
-`utils/actionErrors` with codes (`UNAUTHORIZED`, `FORBIDDEN`, `VALIDATION`, …) plus a
+**Structured action errors.** Failures go through `lib/logger` (JSON lines) and
+`lib/actionErrors` with codes (`UNAUTHORIZED`, `FORBIDDEN`, `VALIDATION`, …) plus a
 short `errorId`. Form actions often return `error:<id>` so the UI can show a ref that
-matches the server log. No third-party APM yet — Vercel/host logs are enough for now.
+matches the server log. No third-party APM yet — host logs are enough for now.
 
 **DB uniqueness where it matters.** `User.username` is unique. A table cannot repeat the
 same `userId + name + season + type`. Participant names are unique per table. Fixture
 home/away pairs are **not** unique — rematches are allowed for amateur leagues.
 
 **i18n at the route.** Locale is the first path segment (`en` / `el`); dictionaries live
-under `dictionaries/`.
+under `src/dictionaries/`.
 
 **Sport column presets.** Football includes draws and points; other presets use a shared
 GP/W/L/GF/GA/GD set; custom tables use user-defined metrics.
