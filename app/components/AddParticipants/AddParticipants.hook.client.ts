@@ -1,3 +1,5 @@
+"use client";
+
 import { addParticipants } from "@/app/actions/participants";
 import {
   formatActionFailureSnackbar,
@@ -14,7 +16,7 @@ import {
   type KeyboardEvent,
 } from "react";
 
-export const useAddParticipantsService = () => {
+export const useAddParticipants = () => {
   const dict = useTranslation();
   const [name, setName] = useState("");
   const [participants, setParticipants] = useState<string[]>([]);

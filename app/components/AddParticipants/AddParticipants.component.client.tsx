@@ -1,6 +1,6 @@
 "use client";
 
-import { useAddParticipantsService } from "@/app/components/AddParticipants/AddParticipants.service";
+import { useAddParticipants } from "@/app/components/AddParticipants/AddParticipants.hook.client";
 import {
   addParticipantsAddButton,
   addParticipantsFormControl,
@@ -43,7 +43,7 @@ export const AddParticipants = ({ tableId }: IAddParticipants) => {
     commitDraft,
     deleteParticipant,
     handleKeyDownParticipantName,
-  } = useAddParticipantsService();
+  } = useAddParticipants();
 
   return (
     <Box sx={addParticipantsRoot}>

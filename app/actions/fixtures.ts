@@ -1,10 +1,18 @@
 "use server";
 
+import { applyResultsToStandings } from "@/domain/fixtures/applyResultsToStandings";
+import {
+  canAutoGenerateFixtures,
+  isValidFixturePairing,
+} from "@/domain/fixtures/fixtureInvariants";
 import {
   generateRoundRobinFixtures,
-  TRoundRobinRounds,
-} from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
-import { isValidScore } from "@/domain/fixtures/isValidScore";
+  type TRoundRobinRounds,
+} from "@/domain/fixtures/generateRoundRobinFixtures";
+import {
+  filterValidResultEntries,
+  parseResultsFormEntries,
+} from "@/domain/fixtures/parseResultsForm";
 import { TStat, TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import {
@@ -17,11 +25,7 @@ import { assertTableOwner } from "@/utils/authz";
 import { prisma } from "@/utils/db";
 import { revalidateFixturesByTableId } from "@/utils/fixtures";
 import { getParticipantsByTableId } from "@/utils/participants";
-import {
-  getStatsByTableId,
-  getUpdatedStats,
-  revalidateStatsByTableId,
-} from "@/utils/stats";
+import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
 import { redirect } from "next/navigation";
 
 export async function addFixture(
@@ -34,7 +38,7 @@ export async function addFixture(
 
   await assertTableOwner(tableId);
 
-  if (!homeTeamId || !awayTeamId || homeTeamId === awayTeamId) {
+  if (!isValidFixturePairing({ homeTeamId, awayTeamId })) {
     raiseActionError({
       action: "addFixture",
       code: ActionErrorCode.VALIDATION,
@@ -79,36 +83,39 @@ export async function addFixturesAuto(
   formData: FormData,
 ) {
   const tableId = formData.get("tableId") as string;
-  const rounds = Number(formData.get("rounds")) as TRoundRobinRounds;
+  const rounds = Number(formData.get("rounds"));
 
   const { user } = await assertTableOwner(tableId);
-
-  if (rounds !== 1 && rounds !== 2) {
-    return actionFailure({
-      action: "addFixturesAuto",
-      code: ActionErrorCode.VALIDATION,
-      message: "Invalid rounds",
-      context: { tableId, rounds },
-    });
-  }
 
   try {
     const existingFixturesCount = await prisma.fixtures.count({
       where: { tableId },
     });
-
-    if (existingFixturesCount > 0) {
-      return actionFailure({
-        action: "addFixturesAuto",
-        code: ActionErrorCode.CONFLICT,
-        message: "Fixtures already exist",
-        context: { tableId },
-      });
-    }
-
     const participants = await getParticipantsByTableId({ tableId });
 
-    if (participants.length < 2) {
+    const canGenerate = canAutoGenerateFixtures({
+      rounds,
+      existingFixturesCount,
+      participantCount: participants.length,
+    });
+
+    if (!canGenerate.ok) {
+      if (canGenerate.reason === "rounds") {
+        return actionFailure({
+          action: "addFixturesAuto",
+          code: ActionErrorCode.VALIDATION,
+          message: "Invalid rounds",
+          context: { tableId, rounds },
+        });
+      }
+      if (canGenerate.reason === "exists") {
+        return actionFailure({
+          action: "addFixturesAuto",
+          code: ActionErrorCode.CONFLICT,
+          message: "Fixtures already exist",
+          context: { tableId },
+        });
+      }
       return actionFailure({
         action: "addFixturesAuto",
         code: ActionErrorCode.VALIDATION,
@@ -120,7 +127,7 @@ export async function addFixturesAuto(
     const fixtures = generateRoundRobinFixtures({
       participants,
       tableId,
-      rounds,
+      rounds: rounds as TRoundRobinRounds,
     });
 
     await prisma.fixtures.createMany({
@@ -146,41 +153,17 @@ export async function addResults(
 
   const { table } = await assertTableOwner(tableId);
 
-  const resultsByFixtureId: Record<
-    string,
-    { homeGoals: string; awayGoals: string }
-  > = {};
-
+  const stringEntries: Array<[string, string]> = [];
   for (const [key, value] of formData.entries()) {
-    if (key.startsWith("homeGoals_")) {
-      const fixtureId = key.replace("homeGoals_", "");
-      const current = resultsByFixtureId[fixtureId] ?? {
-        homeGoals: "",
-        awayGoals: "",
-      };
-      resultsByFixtureId[fixtureId] = {
-        ...current,
-        homeGoals: value as string,
-      };
-    }
-    if (key.startsWith("awayGoals_")) {
-      const fixtureId = key.replace("awayGoals_", "");
-      const current = resultsByFixtureId[fixtureId] ?? {
-        homeGoals: "",
-        awayGoals: "",
-      };
-      resultsByFixtureId[fixtureId] = {
-        ...current,
-        awayGoals: value as string,
-      };
+    if (typeof value === "string") {
+      stringEntries.push([key, value]);
     }
   }
 
+  const resultsByFixtureId = parseResultsFormEntries(stringEntries);
+
   try {
-    const validResults = Object.entries(resultsByFixtureId).filter(
-      ([, { homeGoals, awayGoals }]) =>
-        isValidScore(homeGoals) && isValidScore(awayGoals),
-    );
+    const validResults = filterValidResultEntries(resultsByFixtureId);
 
     if (validResults.length === 0) {
       return "success";
@@ -196,38 +179,17 @@ export async function addResults(
       fixtures.map((fixture) => [fixture.id, fixture]),
     );
 
-    const runningStats = new Map<string, TStat[]>(
+    const initialStats = new Map<string, TStat[]>(
       stats.map((stat) => [stat.participantId, stat.stats as TStat[]]),
     );
-    const updatedParticipantIds = new Set<string>();
-    const appliedResults: Array<
-      [string, { homeGoals: string; awayGoals: string }]
-    > = [];
 
-    for (const [fixtureId, goals] of validResults) {
-      const fixture = fixturesById.get(fixtureId);
-      if (!fixture) {
-        continue;
-      }
-
-      if (fixture.homeGoals != null && fixture.awayGoals != null) {
-        continue;
-      }
-
-      const updatedStats = getUpdatedStats({
+    const { runningStats, updatedParticipantIds, appliedResults } =
+      applyResultsToStandings({
         type: table.type as TTableType,
-        homeParticipantStats: runningStats.get(fixture.homeTeamId),
-        awayParticipantStats: runningStats.get(fixture.awayTeamId),
-        homeGoals: goals.homeGoals,
-        awayGoals: goals.awayGoals,
+        fixturesById,
+        validResults,
+        initialStats,
       });
-
-      runningStats.set(fixture.homeTeamId, updatedStats.home);
-      runningStats.set(fixture.awayTeamId, updatedStats.away);
-      updatedParticipantIds.add(fixture.homeTeamId);
-      updatedParticipantIds.add(fixture.awayTeamId);
-      appliedResults.push([fixtureId, goals]);
-    }
 
     if (appliedResults.length === 0) {
       return "success";

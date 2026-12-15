@@ -1,8 +1,6 @@
 import { prisma } from "@/utils/db";
 import { cacheTag, updateTag } from "next/cache";
 
-export { getUpdatedStats } from "@/domain/standings/getUpdatedStats";
-
 type TStatsByTableId = {
   tableId: string;
 };

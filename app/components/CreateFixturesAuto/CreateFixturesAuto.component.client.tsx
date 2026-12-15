@@ -1,7 +1,6 @@
 "use client";
 
 import { addFixturesAuto } from "@/app/actions/fixtures";
-import { generateRoundRobinFixtures } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.service";
 import {
   formControl,
   previewList,
@@ -15,8 +14,9 @@ import {
 import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
 import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
 import { TournamentFormatOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
-import { TTournamentFormat } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.service";
+import { TTournamentFormat } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.options";
 import { UpcomingFixture } from "@/app/components/UpcomingFixture/UpcomingFixture.component";
+import { generateRoundRobinFixtures } from "@/domain/fixtures/generateRoundRobinFixtures";
 import { IRootDictionary } from "@/types/dictionary";
 import { Box, FormControl, Typography } from "@mui/material";
 import { Participant } from "@prisma/client";

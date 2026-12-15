@@ -1,3 +1,4 @@
+import { getGroupRootId } from "@/domain/tables/groupRoot";
 import { getUserByClerkID } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import { cacheTag, updateTag } from "next/cache";
@@ -187,7 +188,7 @@ export const getTableAndGroupedTablesById = async ({
 
     if (!current) return [];
 
-    const rootId = current.groupedWith || current.id;
+    const rootId = getGroupRootId(current);
     if (rootId !== tableId) {
       cacheTag(tableAndGroupedTablesByIdCacheKey(rootId));
     }

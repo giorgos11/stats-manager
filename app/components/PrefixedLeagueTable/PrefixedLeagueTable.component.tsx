@@ -17,7 +17,7 @@ import {
 import { IRootDictionary } from "@/types/dictionary";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { getColumnValue } from "@/utils/columns";
+import { getColumnValue } from "@/domain/standings/getColumnValue";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
 import { Box, Tooltip, Typography } from "@mui/material";

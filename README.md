@@ -38,38 +38,45 @@ CI (GitHub Actions) runs `format:check`, lint, test, and build on `main` and pul
 
 ## Architecture
 
-Next.js App Router is the composition edge: routes under `app/[lang]/`, Server Actions
-under `app/actions/`, UI under `app/components/`, Prisma access under `utils/`.
+Layered “hexagonal-lite” — not a feature-folder rewrite. Next.js App Router is the
+composition edge.
 
-Pure domain logic (no React / Prisma) lives under `domain/` so it can be unit-tested:
+| Layer          | Where                            | Role                                               |
+| -------------- | -------------------------------- | -------------------------------------------------- |
+| Presentation   | `app/[lang]/`, `app/components/` | Pages + UI; clients own interactivity              |
+| Edge           | `app/actions/`                   | Server Actions: FormData, authz, Prisma, redirects |
+| Domain         | `domain/`                        | Pure rules + Vitest (no React / Prisma / Clerk)    |
+| Infrastructure | `utils/`                         | Prisma, Clerk, cache tags, logging                 |
 
 ```
-domain/standings/   getUpdatedStats, getColumnValue
-domain/fixtures/    generateRoundRobinFixtures
+domain/
+  standings/      getUpdatedStats, getColumnValue
+  fixtures/       round-robin, scores, results parse/apply, invariants
+  participants/   name dedupe, initial stats seeding
+  tables/         duplicate identity, group ownership, group root
+  username/       format + forbidden slugs
 ```
-
-Existing call sites still import through thin re-exports (`utils/stats`,
-`utils/columns`, `CreateFixturesAuto.service`) to keep churn low.
 
 ```
 Browser → App Router pages → Server Actions → Prisma / Clerk
-                              ↘ domain (standings, fixtures)
+                              ↘ domain (pure policies)
 ```
 
 ## Key design decisions
 
 **Side project, real production user.** Built to learn backend, auth, and deployment as a
-front-end engineer — not as a venture product. Quality bar (docs, CI, a few domain tests)
+front-end engineer — not as a venture product. Quality bar (docs, CI, domain tests)
 matters more than a full clean-architecture rewrite.
 
 **Next as the composition root.** Unlike a Vite SPA with an explicit composition root and
 ports, this app wires Clerk, Prisma, and caching at the Next edge (layouts, middleware,
-Server Actions). Forcing `domain / application / infrastructure / presentation` folders
-onto every screen would be cargo-cult for mostly-CRUD flows.
+Server Actions). A `features/*/domain|application|infrastructure|presentation` tree for
+every screen would be cargo-cult for mostly-CRUD flows.
 
-**Extract domain where rules are non-trivial.** Standings math after a result and
-round-robin fixture generation are pure and tested. Thin CRUD around participants /
-tables stays next to Prisma.
+**Extract domain where rules are non-trivial.** Standings, fixtures, username policy,
+table identity, and participant seeding are pure and tested. Thin CRUD stays in actions
+next to Prisma. No separate `application/` use-case layer unless an action stays hard to
+read after domain extraction.
 
 **Mutations require ownership.** Clerk authenticates the session; Server Actions that
 change tables, fixtures, results, participants, or stats call `assertTableOwner`, which

@@ -1,6 +1,10 @@
 "use server";
 
 import { supportedTypes } from "@/constants/tableTypes";
+import {
+  isDuplicateTableIdentity,
+  ownsGroupedTable,
+} from "@/domain/tables/tableIdentity";
 import { TTableType } from "@/types/tableType";
 import {
   ActionErrorCode,
@@ -52,14 +56,13 @@ export async function createTable(formData: FormData) {
 
   const tables = await getUserTables();
 
-  const isDuplicate = tables.some(
-    (table) =>
-      table.type.toLocaleLowerCase() === type.toLocaleLowerCase() &&
-      table.name.toLocaleLowerCase() === name.toLocaleLowerCase() &&
-      table.season.toLocaleLowerCase() === season.toLocaleLowerCase(),
-  );
-
-  if (isDuplicate) {
+  if (
+    isDuplicateTableIdentity(tables, {
+      type,
+      name,
+      season,
+    })
+  ) {
     raiseActionError({
       action: "createTable",
       code: ActionErrorCode.CONFLICT,
@@ -68,16 +71,18 @@ export async function createTable(formData: FormData) {
     });
   }
 
-  if (groupedWith) {
-    const ownsGroupedTable = tables.some((table) => table.id === groupedWith);
-    if (!ownsGroupedTable) {
-      raiseActionError({
-        action: "createTable",
-        code: ActionErrorCode.FORBIDDEN,
-        message: "Not table owner",
-        context: { groupedWith, userId: user.id },
-      });
-    }
+  if (
+    !ownsGroupedTable(
+      tables.map((table) => table.id),
+      groupedWith,
+    )
+  ) {
+    raiseActionError({
+      action: "createTable",
+      code: ActionErrorCode.FORBIDDEN,
+      message: "Not table owner",
+      context: { groupedWith, userId: user.id },
+    });
   }
 
   const data = {

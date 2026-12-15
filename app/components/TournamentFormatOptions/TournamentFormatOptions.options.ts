@@ -1,5 +1,9 @@
-import { optionsIconsMap } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
 import { IRootDictionary } from "@/types/dictionary";
+import ChecklistIcon from "@mui/icons-material/Checklist";
+import FormatListNumberedIcon from "@mui/icons-material/FormatListNumbered";
+import LayersIcon from "@mui/icons-material/Layers";
+import LoopIcon from "@mui/icons-material/Loop";
+import type { SvgIconComponent } from "@mui/icons-material";
 
 export type TTournamentFormat =
   | "roundRobin"
@@ -7,11 +11,18 @@ export type TTournamentFormat =
   | "singleElim"
   | "doubleElim";
 
+export const optionsIconsMap: Record<TTournamentFormat, SvgIconComponent> = {
+  roundRobin: ChecklistIcon,
+  twoRounds: LoopIcon,
+  singleElim: FormatListNumberedIcon,
+  doubleElim: LayersIcon,
+};
+
 export type TOption = {
   id: TTournamentFormat;
   title: string;
   description: string;
-  Icon: (typeof optionsIconsMap)[keyof typeof optionsIconsMap];
+  Icon: SvgIconComponent;
 };
 
 const availableFormats: TTournamentFormat[] = ["roundRobin", "twoRounds"];

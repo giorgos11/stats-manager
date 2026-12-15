@@ -10,27 +10,13 @@ import {
   optionTitle,
   selectedBadge,
 } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.styles";
-import { getOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.service";
+import {
+  getOptions,
+  type TTournamentFormat,
+} from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.options";
 import { IRootDictionary } from "@/types/dictionary";
 import CheckIcon from "@mui/icons-material/Check";
-import ChecklistIcon from "@mui/icons-material/Checklist";
-import FormatListNumberedIcon from "@mui/icons-material/FormatListNumbered";
-import LayersIcon from "@mui/icons-material/Layers";
-import LoopIcon from "@mui/icons-material/Loop";
 import { Box, Typography } from "@mui/material";
-
-type TTournamentFormat =
-  | "roundRobin"
-  | "twoRounds"
-  | "singleElim"
-  | "doubleElim";
-
-export const optionsIconsMap = {
-  roundRobin: ChecklistIcon,
-  twoRounds: LoopIcon,
-  singleElim: FormatListNumberedIcon,
-  doubleElim: LayersIcon,
-};
 
 interface ITournamentFormatOptionsProps {
   selected: TTournamentFormat;

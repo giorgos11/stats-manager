@@ -7,7 +7,7 @@ import { nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
 import { IRootDictionary } from "@/types/dictionary";
 import { TStat, TStats } from "@/types/stats";
 import { getUserByClerkID } from "@/utils/auth";
-import { getColumnValue } from "@/utils/columns";
+import { getColumnValue } from "@/domain/standings/getColumnValue";
 import { getParticipantsByTableId } from "@/utils/participants";
 import { getStatsByTableId } from "@/utils/stats";
 import { Box, Tooltip, Typography } from "@mui/material";

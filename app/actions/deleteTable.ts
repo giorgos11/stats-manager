@@ -1,5 +1,6 @@
 "use server";
 
+import { getGroupRootId } from "@/domain/tables/groupRoot";
 import {
   ActionErrorCode,
   ActionError,
@@ -21,7 +22,7 @@ import {
 export async function deleteTable(tableId: string) {
   try {
     const { user, table } = await assertTableOwner(tableId);
-    const groupRootId = table.groupedWith || tableId;
+    const groupRootId = getGroupRootId(table);
 
     await prisma.stats.deleteMany({
       where: {

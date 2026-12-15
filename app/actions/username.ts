@@ -1,27 +1,14 @@
 "use server";
 
+import {
+  isForbiddenUsername,
+  isValidUsernameFormat,
+} from "@/domain/username/usernamePolicy";
 import { ActionErrorCode, logActionError } from "@/utils/actionErrors";
 import { getUserByClerkID, revalidateUserById } from "@/utils/auth";
 import { prisma } from "@/utils/db";
 import { logger } from "@/utils/logger";
 import { Prisma } from "@prisma/client";
-
-const forbiddenUsernames = [
-  "username",
-  "create",
-  "new-user",
-  "sign-in",
-  "sign-up",
-  "contact-us",
-  "about-us",
-  "admin",
-  "pricing",
-  "cookies",
-  "support",
-  "career",
-  "faqs",
-  "terms-and-conditions",
-];
 
 export async function addUsername(
   _currentState: string | null,
@@ -39,8 +26,7 @@ export async function addUsername(
     return "";
   }
 
-  const usernameRegex = /^[a-z0-9._-]+$/;
-  if (!usernameRegex.test(username)) {
+  if (!isValidUsernameFormat(username)) {
     logActionError({
       action: "addUsername",
       code: ActionErrorCode.VALIDATION,
@@ -57,7 +43,7 @@ export async function addUsername(
       },
     });
 
-    if (match || forbiddenUsernames.includes(username)) {
+    if (match || isForbiddenUsername(username)) {
       logActionError({
         action: "addUsername",
         code: ActionErrorCode.CONFLICT,

@@ -1,6 +1,7 @@
 "use server";
 
-import { defaultStatsPerType } from "@/constants/stats";
+import { buildInitialStatsForType } from "@/domain/participants/initialStats";
+import { collectUniqueParticipantNames } from "@/domain/participants/participantNames";
 import { TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import { toActionFailure } from "@/utils/actionErrors";
@@ -29,27 +30,20 @@ export async function addParticipants(
     const currentParticipants = await getParticipantsByTableId({ tableId });
     const currentStats = (await getStatsByTableId({ tableId })) as TStats[];
 
-    const currentParticipantsNames = currentParticipants.map((participant) =>
-      participant.name.toLocaleLowerCase(),
-    );
-
-    const participants: string[] = [];
+    const submittedNames: string[] = [];
     for (const [key, value] of formData.entries()) {
       if (key.startsWith("participant_")) {
-        if (
-          currentParticipantsNames.includes(
-            (value as string).trim().toLocaleLowerCase(),
-          ) ||
-          participants.includes((value as string).trim().toLocaleLowerCase())
-        ) {
-          continue;
-        }
-        participants.push((value as string).trim());
+        submittedNames.push(value as string);
       }
     }
 
+    const participants = collectUniqueParticipantNames({
+      existingNames: currentParticipants.map((participant) => participant.name),
+      submittedNames,
+    });
+
     const data: TParticipantsWithoutId[] = participants.map((participant) => ({
-      name: participant as string,
+      name: participant,
       tableId,
     }));
 
@@ -65,17 +59,14 @@ export async function addParticipants(
       return participants.includes(participant.name);
     });
 
-    const initialStats = defaultStatsPerType[table.type as TTableType];
-
-    const customTableCurrentStats = currentStats[0]?.stats ?? [];
-    const initialCustomStats = customTableCurrentStats.map((stat) => ({
-      name: stat.name,
-      value: 0,
-    }));
+    const initialStats = buildInitialStatsForType({
+      tableType: table.type as TTableType,
+      existingCustomStats: currentStats[0]?.stats ?? [],
+    });
 
     const newParticipantsWithStats = newParticipants.map((participant) => ({
       tableId,
-      stats: table.type === "custom" ? initialCustomStats : initialStats,
+      stats: initialStats,
       participantId: participant.id,
     }));
 
