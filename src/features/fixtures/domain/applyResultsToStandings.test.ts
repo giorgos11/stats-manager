@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyResultsToStandings } from "@/domain/fixtures/applyResultsToStandings";
+import { applyResultsToStandings } from "@/features/fixtures/domain/applyResultsToStandings";
 
 describe("applyResultsToStandings", () => {
   const fixturesById = new Map([

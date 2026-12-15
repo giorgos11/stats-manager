@@ -1,4 +1,4 @@
-import { isValidScore } from "@/domain/fixtures/isValidScore";
+import { isValidScore } from "@/features/fixtures/domain/isValidScore";
 
 export type TFixtureGoals = {
   homeGoals: string;

@@ -4,7 +4,7 @@ import {
   pulseDot,
   secondaryCta,
   sectionInner,
-} from "@/app/components/HomePage/home.shared.styles";
+} from "@/features/marketing/components/HomePage/home.shared.styles";
 import {
   badge,
   heroAccent,
@@ -13,8 +13,8 @@ import {
   heroSubtitle,
   heroTitle,
   trustText,
-} from "@/app/components/HomePage/HomeHero/HomeHero.styles";
-import { HomePreview } from "@/app/components/HomePage/HomePreview/HomePreview.component";
+} from "@/features/marketing/components/HomePage/HomeHero/HomeHero.styles";
+import { HomePreview } from "@/features/marketing/components/HomePage/HomePreview/HomePreview.component";
 import { IHome, IRootDictionary } from "@/types/dictionary";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import PlayCircleOutlinedIcon from "@mui/icons-material/PlayCircleOutlined";

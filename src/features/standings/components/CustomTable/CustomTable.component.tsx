@@ -2,20 +2,20 @@ import {
   container,
   header,
   title,
-} from "@/app/components/CustomTable/CustomTable.styles";
+} from "@/features/standings/components/CustomTable/CustomTable.styles";
 import { nameColumnWidth, statsColumnWidth } from "@/constants/tableColumns";
 import { IRootDictionary } from "@/types/dictionary";
 import { TStat, TStats } from "@/types/stats";
-import { getUserByClerkID } from "@/utils/auth";
-import { getColumnValue } from "@/domain/standings/getColumnValue";
-import { getParticipantsByTableId } from "@/utils/participants";
-import { getStatsByTableId } from "@/utils/stats";
+import { getUserByClerkID } from "@/services/auth";
+import { getColumnValue } from "@/features/standings/domain/getColumnValue";
+import { getParticipantsByTableId } from "@/lib/participants";
+import { getStatsByTableId } from "@/lib/stats";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { GridColDef, GridRowsProp } from "@mui/x-data-grid";
 import { Tables } from "@prisma/client";
-import { Actions } from "@/app/components/Actions/Actions.component.client";
-import { EmptyTable } from "@/app/components/EmptyTable/EmptyTable.component";
-import { CustomTableDataGrid } from "@/app/components/CustomTable/CustomTableDataGrid.component.client";
+import { Actions } from "@/features/tables/components/Actions/Actions.component.client";
+import { EmptyTable } from "@/features/standings/components/EmptyTable/EmptyTable.component";
+import { CustomTableDataGrid } from "@/features/standings/components/CustomTable/CustomTableDataGrid.component.client";
 
 interface ICustomTable {
   table: Tables;

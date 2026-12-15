@@ -2,12 +2,12 @@ import {
   container,
   errorButton,
 } from "@/app/[lang]/[profileUrl]/[tableId]/table.page.styles";
-import { CustomTable } from "@/app/components/CustomTable/CustomTable.component";
-import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { PrefixedLeagueTable } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { getTableAndGroupedTablesById } from "@/utils/tables";
-import { getIsAdmin } from "@/utils/users";
+import { CustomTable } from "@/features/standings/components/CustomTable/CustomTable.component";
+import { ErrorHandler } from "@/components/ErrorHandler/ErrorHandler.component";
+import { PrefixedLeagueTable } from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.component";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { getTableAndGroupedTablesById } from "@/lib/tables";
+import { getIsAdmin } from "@/lib/users";
 import { Box, Button } from "@mui/material";
 import { Fragment } from "react";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";

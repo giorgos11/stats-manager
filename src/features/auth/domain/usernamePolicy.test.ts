@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isForbiddenUsername,
   isValidUsernameFormat,
-} from "@/domain/username/usernamePolicy";
+} from "@/features/auth/domain/usernamePolicy";
 
 describe("isValidUsernameFormat", () => {
   it("accepts lowercase alphanumeric with . _ -", () => {

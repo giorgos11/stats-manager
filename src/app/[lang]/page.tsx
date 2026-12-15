@@ -1,5 +1,5 @@
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { HomePage } from "@/app/components/HomePage/HomePage.component";
+import { HomePage } from "@/features/marketing/components/HomePage/HomePage.component";
 
 interface IHome {
   params: Promise<{ lang: TLocale }>;

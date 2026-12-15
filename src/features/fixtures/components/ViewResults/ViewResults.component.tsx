@@ -1,4 +1,4 @@
-import { FixtureRow } from "@/app/components/FixtureRow/FixtureRow.component";
+import { FixtureRow } from "@/features/fixtures/components/FixtureRow/FixtureRow.component";
 import { Fixtures, Participant } from "@prisma/client";
 import { Fragment } from "react";
 

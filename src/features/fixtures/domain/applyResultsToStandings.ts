@@ -1,5 +1,5 @@
-import { getUpdatedStats } from "@/domain/standings/getUpdatedStats";
-import { TFixtureGoals } from "@/domain/fixtures/parseResultsForm";
+import { getUpdatedStats } from "@/features/standings/domain/getUpdatedStats";
+import { TFixtureGoals } from "@/features/fixtures/domain/parseResultsForm";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 

@@ -1,18 +1,18 @@
 "use server";
 
-import { applyResultsToStandings } from "@/domain/fixtures/applyResultsToStandings";
+import { applyResultsToStandings } from "@/features/fixtures/domain/applyResultsToStandings";
 import {
   canAutoGenerateFixtures,
   isValidFixturePairing,
-} from "@/domain/fixtures/fixtureInvariants";
+} from "@/features/fixtures/domain/fixtureInvariants";
 import {
   generateRoundRobinFixtures,
   type TRoundRobinRounds,
-} from "@/domain/fixtures/generateRoundRobinFixtures";
+} from "@/features/fixtures/domain/generateRoundRobinFixtures";
 import {
   filterValidResultEntries,
   parseResultsFormEntries,
-} from "@/domain/fixtures/parseResultsForm";
+} from "@/features/fixtures/domain/parseResultsForm";
 import { TStat, TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
 import {
@@ -20,12 +20,12 @@ import {
   actionFailure,
   raiseActionError,
   toActionFailure,
-} from "@/utils/actionErrors";
-import { assertTableOwner } from "@/utils/authz";
-import { prisma } from "@/utils/db";
-import { revalidateFixturesByTableId } from "@/utils/fixtures";
-import { getParticipantsByTableId } from "@/utils/participants";
-import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
+} from "@/lib/actionErrors";
+import { assertTableOwner } from "@/lib/authz";
+import { prisma } from "@/services/db";
+import { revalidateFixturesByTableId } from "@/lib/fixtures";
+import { getParticipantsByTableId } from "@/lib/participants";
+import { getStatsByTableId, revalidateStatsByTableId } from "@/lib/stats";
 import { redirect } from "next/navigation";
 
 export async function addFixture(

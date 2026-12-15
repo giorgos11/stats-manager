@@ -1,6 +1,5 @@
 "use client";
 
-import { roboto } from "@/theme/theme.constants";
 import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
@@ -8,7 +7,8 @@ const theme = createTheme({
     mode: "dark",
   },
   typography: {
-    fontFamily: roboto.style.fontFamily,
+    // Set by next/font on <html> via --font-roboto (see theme.constants.ts)
+    fontFamily: "var(--font-roboto), Roboto, Helvetica, Arial, sans-serif",
     fontWeightLight: 300,
     fontWeightRegular: 400,
     fontWeightMedium: 500,

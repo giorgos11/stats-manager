@@ -2,14 +2,14 @@ import {
   ctaRow,
   primaryCta,
   secondaryCta,
-} from "@/app/components/HomePage/home.shared.styles";
+} from "@/features/marketing/components/HomePage/home.shared.styles";
 import {
   finalCtaInner,
   finalCtaSection,
   perkRow,
-} from "@/app/components/HomePage/HomeFinalCta/HomeFinalCta.styles";
-import { sectionTitle } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
-import { SignInWrapper } from "@/app/components/SignInWrapper/SignInWrapper.component";
+} from "@/features/marketing/components/HomePage/HomeFinalCta/HomeFinalCta.styles";
+import { sectionTitle } from "@/features/marketing/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
+import { SignInWrapper } from "@/features/auth/components/SignInWrapper/SignInWrapper.component";
 import { IHome } from "@/types/dictionary";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";

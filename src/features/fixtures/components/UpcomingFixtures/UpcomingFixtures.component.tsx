@@ -1,7 +1,7 @@
-import { title } from "@/app/components/UpcomingFixtures/UpcomingFixtures.styles";
-import { UpcomingFixture } from "@/app/components/UpcomingFixture/UpcomingFixture.component";
+import { title } from "@/features/fixtures/components/UpcomingFixtures/UpcomingFixtures.styles";
+import { UpcomingFixture } from "@/features/fixtures/components/UpcomingFixture/UpcomingFixture.component";
 import { IRootDictionary } from "@/types/dictionary";
-import { getFixturesByTableId } from "@/utils/fixtures";
+import { getFixturesByTableId } from "@/lib/fixtures";
 import { Typography } from "@mui/material";
 import { Participant } from "@prisma/client";
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { container } from "@/app/[lang]/new-user/NewUserSetup.styles";
-import { createNewUser } from "@/app/actions/addNewUser";
+import { container } from "@/features/auth/components/NewUserSetup.styles";
+import { createNewUser } from "@/features/auth/actions/addNewUser";
 import { Box, CircularProgress } from "@mui/material";
 import { useEffect, useRef } from "react";
 

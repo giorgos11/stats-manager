@@ -1,6 +1,6 @@
 import { container, title } from "@/app/[lang]/create/create.page.styles";
-import { CreateNewForm } from "@/app/components/CreateNewForm/CreateNewForm.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { CreateNewForm } from "@/features/tables/components/CreateNewForm/CreateNewForm.component";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { TTableType } from "@/types/tableType";
 import { Box, Typography } from "@mui/material";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";

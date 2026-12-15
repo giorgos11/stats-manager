@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isValidScore } from "@/domain/fixtures/isValidScore";
+import { isValidScore } from "@/features/fixtures/domain/isValidScore";
 
 describe("isValidScore", () => {
   it("accepts zero and positive integers", () => {

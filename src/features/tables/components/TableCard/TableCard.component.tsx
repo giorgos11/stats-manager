@@ -4,12 +4,12 @@ import {
   row,
   typeName,
   viewButton,
-} from "@/app/components/TableCard/TableCard.styles";
-import { Actions } from "@/app/components/Actions/Actions.component.client";
-import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
+} from "@/features/tables/components/TableCard/TableCard.styles";
+import { Actions } from "@/features/tables/components/Actions/Actions.component.client";
+import { TableTypeIcon } from "@/features/tables/components/TableTypeIcon/TableTypeIcon.component";
 import { IRootDictionary } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";
-import { getIsAdmin } from "@/utils/users";
+import { getIsAdmin } from "@/lib/users";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import EventIcon from "@mui/icons-material/Event";
 import { Box, Button, Card, Typography } from "@mui/material";

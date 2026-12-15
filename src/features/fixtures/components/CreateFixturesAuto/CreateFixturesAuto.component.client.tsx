@@ -1,22 +1,22 @@
 "use client";
 
-import { addFixturesAuto } from "@/app/actions/fixtures";
+import { addFixturesAuto } from "@/features/fixtures/actions/fixtures";
 import {
   formControl,
   previewList,
   previewTitle,
   root,
-} from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.styles";
+} from "@/features/fixtures/components/CreateFixturesAuto/CreateFixturesAuto.styles";
 import {
   formatActionFailureSnackbar,
   isActionFailureMessage,
-} from "@/app/components/Snackbars/actionFailureMessage";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
-import { TournamentFormatOptions } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
-import { TTournamentFormat } from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.options";
-import { UpcomingFixture } from "@/app/components/UpcomingFixture/UpcomingFixture.component";
-import { generateRoundRobinFixtures } from "@/domain/fixtures/generateRoundRobinFixtures";
+} from "@/components/Snackbars/actionFailureMessage";
+import { useSnackbar } from "@/components/Snackbars/useSnackbar.hook.client";
+import { SubmitButton } from "@/components/SubmitButton/SubmitButton.component.client";
+import { TournamentFormatOptions } from "@/features/fixtures/components/TournamentFormatOptions/TournamentFormatOptions.component.clent";
+import { TTournamentFormat } from "@/features/fixtures/components/TournamentFormatOptions/TournamentFormatOptions.options";
+import { UpcomingFixture } from "@/features/fixtures/components/UpcomingFixture/UpcomingFixture.component";
+import { generateRoundRobinFixtures } from "@/features/fixtures/domain/generateRoundRobinFixtures";
 import { IRootDictionary } from "@/types/dictionary";
 import { Box, FormControl, Typography } from "@mui/material";
 import { Participant } from "@prisma/client";

@@ -4,13 +4,13 @@ import {
   title,
 } from "@/app/[lang]/[profileUrl]/[tableId]/fixtures/fixtures.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { CreateFixtures } from "@/app/components/CreateFixtures/CreateFixtures.component.client";
-import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { UpcomingFixtures } from "@/app/components/UpcomingFixtures/UpcomingFixtures.component";
-import { getUserByClerkID } from "@/utils/auth";
-import { getFixturesByTableId } from "@/utils/fixtures";
-import { getParticipantsByTableId } from "@/utils/participants";
+import { CreateFixtures } from "@/features/fixtures/components/CreateFixtures/CreateFixtures.component.client";
+import { ErrorHandler } from "@/components/ErrorHandler/ErrorHandler.component";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { UpcomingFixtures } from "@/features/fixtures/components/UpcomingFixtures/UpcomingFixtures.component";
+import { getUserByClerkID } from "@/services/auth";
+import { getFixturesByTableId } from "@/lib/fixtures";
+import { getParticipantsByTableId } from "@/lib/participants";
 import { Box, Button, Typography } from "@mui/material";
 
 interface IFixtures {

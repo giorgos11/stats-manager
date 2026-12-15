@@ -1,4 +1,4 @@
-import { loader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.styles";
+import { loader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.styles";
 import { Box, CircularProgress } from "@mui/material";
 import { Suspense, type ReactNode } from "react";
 

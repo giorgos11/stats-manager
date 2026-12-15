@@ -4,7 +4,7 @@ import {
   awayTeam,
   fixtureRow,
   homeTeam,
-} from "@/app/components/UpcomingFixture/UpcomingFixture.styles";
+} from "@/features/fixtures/components/UpcomingFixture/UpcomingFixture.styles";
 import { TFixture } from "@/types/fixtues";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { Participant } from "@prisma/client";

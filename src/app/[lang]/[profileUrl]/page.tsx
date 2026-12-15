@@ -3,11 +3,11 @@ import {
   noTablesText,
 } from "@/app/[lang]/[profileUrl]/profile.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { CreateNewOptions } from "@/app/components/CreateNewOptions/CreateNewOptions.component";
-import { ProfileTables } from "@/app/components/ProfileTables/ProfileTables.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { getUserByClerkID } from "@/utils/auth";
-import { getProfileTables } from "@/utils/tables";
+import { CreateNewOptions } from "@/features/tables/components/CreateNewOptions/CreateNewOptions.component";
+import { ProfileTables } from "@/features/tables/components/ProfileTables/ProfileTables.component";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { getUserByClerkID } from "@/services/auth";
+import { getProfileTables } from "@/lib/tables";
 import { Box, Typography } from "@mui/material";
 import { redirect } from "next/navigation";
 

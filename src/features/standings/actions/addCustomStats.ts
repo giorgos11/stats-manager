@@ -5,11 +5,11 @@ import {
   ActionErrorCode,
   raiseActionError,
   toActionFailure,
-} from "@/utils/actionErrors";
-import { assertTableOwner } from "@/utils/authz";
-import { prisma } from "@/utils/db";
-import { getParticipantsByTableId } from "@/utils/participants";
-import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
+} from "@/lib/actionErrors";
+import { assertTableOwner } from "@/lib/authz";
+import { prisma } from "@/services/db";
+import { getParticipantsByTableId } from "@/lib/participants";
+import { getStatsByTableId, revalidateStatsByTableId } from "@/lib/stats";
 
 export async function addCustomStats(
   _currentState: string | null,

@@ -1,7 +1,7 @@
 import {
   TLeagueTableColumn,
   TLeagueTableRow,
-} from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
+} from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
 import {
   footballColumns,
   nameColumnWidth,

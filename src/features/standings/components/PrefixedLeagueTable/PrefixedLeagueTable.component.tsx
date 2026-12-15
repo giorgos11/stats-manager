@@ -2,13 +2,13 @@ import {
   container,
   header,
   title,
-} from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.styles";
-import { Actions } from "@/app/components/Actions/Actions.component.client";
+} from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.styles";
+import { Actions } from "@/features/tables/components/Actions/Actions.component.client";
 import {
   TLeagueTableColumn,
   TLeagueTableRow,
-} from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
-import { PrefixedLeagueTableDataGrid } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.component.client";
+} from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
+import { PrefixedLeagueTableDataGrid } from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.component.client";
 import {
   columnsPerType,
   nameColumnWidth,
@@ -17,9 +17,9 @@ import {
 import { IRootDictionary } from "@/types/dictionary";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { getColumnValue } from "@/domain/standings/getColumnValue";
-import { getParticipantsByTableId } from "@/utils/participants";
-import { getStatsByTableId } from "@/utils/stats";
+import { getColumnValue } from "@/features/standings/domain/getColumnValue";
+import { getParticipantsByTableId } from "@/lib/participants";
+import { getStatsByTableId } from "@/lib/stats";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { Tables } from "@prisma/client";
 

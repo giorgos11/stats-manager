@@ -1,9 +1,9 @@
 "use server";
 
-import { ActionErrorCode, raiseActionError } from "@/utils/actionErrors";
-import { assertTableOwner } from "@/utils/authz";
-import { prisma } from "@/utils/db";
-import { revalidateStatsByTableId } from "@/utils/stats";
+import { ActionErrorCode, raiseActionError } from "@/lib/actionErrors";
+import { assertTableOwner } from "@/lib/authz";
+import { prisma } from "@/services/db";
+import { revalidateStatsByTableId } from "@/lib/stats";
 
 export type TRow = {
   id: string;

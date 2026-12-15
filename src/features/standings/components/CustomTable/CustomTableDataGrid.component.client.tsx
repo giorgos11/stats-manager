@@ -1,6 +1,6 @@
 "use client";
 
-import { TRow, updateStats } from "@/app/actions/updateTable";
+import { TRow, updateStats } from "@/features/standings/actions/updateTable";
 import { DataGrid, GridColDef, GridRowsProp } from "@mui/x-data-grid";
 
 interface ICustomTableDataGrid {

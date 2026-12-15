@@ -3,11 +3,11 @@
 import {
   isForbiddenUsername,
   isValidUsernameFormat,
-} from "@/domain/username/usernamePolicy";
-import { ActionErrorCode, logActionError } from "@/utils/actionErrors";
-import { getUserByClerkID, revalidateUserById } from "@/utils/auth";
-import { prisma } from "@/utils/db";
-import { logger } from "@/utils/logger";
+} from "@/features/auth/domain/usernamePolicy";
+import { ActionErrorCode, logActionError } from "@/lib/actionErrors";
+import { getUserByClerkID, revalidateUserById } from "@/services/auth";
+import { prisma } from "@/services/db";
+import { logger } from "@/lib/logger";
 import { Prisma } from "@prisma/client";
 
 export async function addUsername(

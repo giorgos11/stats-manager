@@ -5,8 +5,8 @@ import {
   fixtureTeamName,
   fixtureTeamsRow,
   fixturesPanel,
-} from "@/app/components/HomePage/HomePreviewFixtures/HomePreviewFixtures.styles";
-import { panelHeader } from "@/app/components/HomePage/home.shared.styles";
+} from "@/features/marketing/components/HomePage/HomePreviewFixtures/HomePreviewFixtures.styles";
+import { panelHeader } from "@/features/marketing/components/HomePage/home.shared.styles";
 import { IHomePreview } from "@/types/dictionary";
 import SportsScoreIcon from "@mui/icons-material/SportsScore";
 import { Box, Chip, Typography } from "@mui/material";

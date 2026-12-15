@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   filterValidResultEntries,
   parseResultsFormEntries,
-} from "@/domain/fixtures/parseResultsForm";
+} from "@/features/fixtures/domain/parseResultsForm";
 
 describe("parseResultsFormEntries", () => {
   it("merges home and away goals by fixture id", () => {

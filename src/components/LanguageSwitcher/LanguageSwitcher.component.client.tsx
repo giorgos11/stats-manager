@@ -6,7 +6,7 @@ import {
   icon,
   menuItem,
   select,
-} from "@/app/components/LanguageSwitcher/LanguageSwitcher.styles";
+} from "@/components/LanguageSwitcher/LanguageSwitcher.styles";
 import LanguageIcon from "@mui/icons-material/Language";
 import {
   Box,

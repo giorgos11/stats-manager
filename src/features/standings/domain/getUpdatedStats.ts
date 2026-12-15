@@ -1,7 +1,7 @@
 import { columnsPerType } from "@/constants/tableColumns";
 import { TStat } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { getColumnValue } from "@/domain/standings/getColumnValue";
+import { getColumnValue } from "@/features/standings/domain/getColumnValue";
 
 type TGetUpdatedStats = {
   type: TTableType;

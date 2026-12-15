@@ -1,4 +1,4 @@
-import { prisma } from "@/utils/db";
+import { prisma } from "@/services/db";
 import { cacheTag, updateTag } from "next/cache";
 
 type TParticipantsByTableId = {

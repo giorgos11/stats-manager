@@ -1,13 +1,13 @@
 import {
   customTablesInfoBox,
   infoBox,
-} from "@/app/components/CreateNewOptions/CreateNewOptions.styles";
+} from "@/features/tables/components/CreateNewOptions/CreateNewOptions.styles";
 import { prefixedOptions } from "@/constants/tableTypes";
 import { IRootDictionary } from "@/types/dictionary";
 import InfoIcon from "@mui/icons-material/Info";
 import { Box, Tooltip, Typography } from "@mui/material";
 import { Fragment } from "react";
-import { CreateNewCard } from "@/app/components/CreateNewCard/CreateNewCard.component";
+import { CreateNewCard } from "@/features/tables/components/CreateNewCard/CreateNewCard.component";
 
 interface ICreateNewOptions {
   dict: IRootDictionary;

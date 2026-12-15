@@ -1,4 +1,4 @@
-import { section } from "@/app/components/HomePage/home.shared.styles";
+import { section } from "@/features/marketing/components/HomePage/home.shared.styles";
 
 export const finalCtaSection = {
   ...section,

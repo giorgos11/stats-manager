@@ -1,6 +1,6 @@
 "use client";
 
-import { alert } from "@/app/components/Snackbars/SnackbarProvider.styles";
+import { alert } from "@/components/Snackbars/SnackbarProvider.styles";
 import { Alert, AlertProps, Snackbar } from "@mui/material";
 import {
   createContext,

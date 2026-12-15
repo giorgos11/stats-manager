@@ -1,10 +1,10 @@
 import {
   container,
   tableWrapper,
-} from "@/app/components/ProfileTables/ProfileTables.styles";
-import { TableCard } from "@/app/components/TableCard/TableCard.component";
+} from "@/features/tables/components/ProfileTables/ProfileTables.styles";
+import { TableCard } from "@/features/tables/components/TableCard/TableCard.component";
 import { IRootDictionary } from "@/types/dictionary";
-import { getProfileTables } from "@/utils/tables";
+import { getProfileTables } from "@/lib/tables";
 import { Box } from "@mui/material";
 
 interface IProfileTables {

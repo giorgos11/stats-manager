@@ -1,6 +1,6 @@
-import { getGroupRootId } from "@/domain/tables/groupRoot";
-import { getUserByClerkID } from "@/utils/auth";
-import { prisma } from "@/utils/db";
+import { getGroupRootId } from "@/features/tables/domain/groupRoot";
+import { getUserByClerkID } from "@/services/auth";
+import { prisma } from "@/services/db";
 import { cacheTag, updateTag } from "next/cache";
 
 type TGetUser = {

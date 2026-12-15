@@ -3,14 +3,14 @@ import {
   formControl,
   menuItem,
   tooltip,
-} from "@/app/components/CreateNewForm/CreateNewForm.styles";
-import { createTable } from "@/app/actions/create";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
+} from "@/features/tables/components/CreateNewForm/CreateNewForm.styles";
+import { createTable } from "@/features/tables/actions/create";
+import { SubmitButton } from "@/components/SubmitButton/SubmitButton.component.client";
 import { supportedTypes } from "@/constants/tableTypes";
 import { IRootDictionary } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";
-import { getUserByClerkID } from "@/utils/auth";
-import { getUserTables } from "@/utils/tables";
+import { getUserByClerkID } from "@/services/auth";
+import { getUserTables } from "@/lib/tables";
 import InfoIcon from "@mui/icons-material/Info";
 import {
   FormControl,

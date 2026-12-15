@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getActionErrorId, isActionFailureMessage } from "@/utils/actionErrors";
+import { getActionErrorId, isActionFailureMessage } from "@/lib/actionErrors";
 
 describe("action failure messages", () => {
   it("detects legacy and ref-prefixed failures", () => {

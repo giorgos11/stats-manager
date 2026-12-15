@@ -4,10 +4,10 @@ import {
   TLocale,
 } from "@/app/[lang]/dictionaries";
 import "@/app/[lang]/globals.css";
-import { Header } from "@/app/components/Header/Header.component";
-import { SnackbarProvider } from "@/app/components/Snackbars/SnackbarProvider.context.client";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { TranslationProvider } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import { Header } from "@/components/Header/Header.component";
+import { SnackbarProvider } from "@/components/Snackbars/SnackbarProvider.context.client";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { TranslationProvider } from "@/components/TranslationProvider/TranslationProvider.context";
 import { roboto } from "@/theme/theme.constants";
 import theme from "@/theme/theme.constants.client";
 import { elGR, enUS } from "@clerk/localizations";
@@ -52,7 +52,7 @@ export default async function RootLayout({ children, params }: IRootLayout) {
   return (
     <TranslationProvider dict={dict}>
       <ClerkProvider localization={clerkLocaleMap[langTyped]}>
-        <html lang={lang} className={roboto.className}>
+        <html lang={lang} className={`${roboto.variable} ${roboto.className}`}>
           <body>
             <AppRouterCacheProvider>
               <ThemeProvider theme={theme}>

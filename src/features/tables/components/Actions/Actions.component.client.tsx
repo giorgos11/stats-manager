@@ -6,9 +6,9 @@ import {
   modalActions,
   modalBox,
   modalTitle,
-} from "@/app/components/Actions/Actions.styles";
-import { deleteTable } from "@/app/actions/deleteTable";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+} from "@/features/tables/components/Actions/Actions.styles";
+import { deleteTable } from "@/features/tables/actions/deleteTable";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
   Box,

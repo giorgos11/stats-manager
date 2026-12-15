@@ -1,13 +1,13 @@
 import {
   section,
   sectionInner,
-} from "@/app/components/HomePage/home.shared.styles";
+} from "@/features/marketing/components/HomePage/home.shared.styles";
 import {
   audienceCard,
   audienceGrid,
-} from "@/app/components/HomePage/HomeAudience/HomeAudience.styles";
-import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
-import { sportIconBox } from "@/app/components/HomePage/HomeSportCard/HomeSportCard.styles";
+} from "@/features/marketing/components/HomePage/HomeAudience/HomeAudience.styles";
+import { HomeSectionHeader } from "@/features/marketing/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
+import { sportIconBox } from "@/features/marketing/components/HomePage/HomeSportCard/HomeSportCard.styles";
 import { IHome } from "@/types/dictionary";
 import CheckIcon from "@mui/icons-material/Check";
 import CoPresentOutlinedIcon from "@mui/icons-material/CoPresentOutlined";

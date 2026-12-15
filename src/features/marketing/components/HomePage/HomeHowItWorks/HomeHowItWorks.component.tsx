@@ -1,10 +1,10 @@
-import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
-import { HowItWorksStepCard } from "@/app/components/HomePage/HowItWorksStepCard/HowItWorksStepCard.component";
-import { stepsGrid } from "@/app/components/HomePage/HomeHowItWorks/HomeHowItWorks.styles";
+import { HomeSectionHeader } from "@/features/marketing/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
+import { HowItWorksStepCard } from "@/features/marketing/components/HomePage/HowItWorksStepCard/HowItWorksStepCard.component";
+import { stepsGrid } from "@/features/marketing/components/HomePage/HomeHowItWorks/HomeHowItWorks.styles";
 import {
   section,
   sectionInner,
-} from "@/app/components/HomePage/home.shared.styles";
+} from "@/features/marketing/components/HomePage/home.shared.styles";
 import { IHome } from "@/types/dictionary";
 import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";

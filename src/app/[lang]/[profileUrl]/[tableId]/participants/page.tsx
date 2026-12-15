@@ -4,11 +4,11 @@ import {
   title,
 } from "@/app/[lang]/[profileUrl]/[tableId]/participants/participants.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { AddParticipants } from "@/app/components/AddParticipants/AddParticipants.component.client";
-import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { getUserByClerkID } from "@/utils/auth";
-import { getUserTables } from "@/utils/tables";
+import { AddParticipants } from "@/features/participants/components/AddParticipants/AddParticipants.component.client";
+import { ErrorHandler } from "@/components/ErrorHandler/ErrorHandler.component";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { getUserByClerkID } from "@/services/auth";
+import { getUserTables } from "@/lib/tables";
 
 import { Box, Button, Typography } from "@mui/material";
 

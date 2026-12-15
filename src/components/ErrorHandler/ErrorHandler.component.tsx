@@ -3,7 +3,7 @@
 import {
   container,
   messageText,
-} from "@/app/components/ErrorHandler/ErrorHandler.styles";
+} from "@/components/ErrorHandler/ErrorHandler.styles";
 import { Box, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { addUsername } from "@/app/actions/username";
+import { addUsername } from "@/features/auth/actions/username";
 import {
   arrowIcon,
   body,
@@ -10,7 +10,7 @@ import {
   rules,
   textField,
   title,
-} from "@/app/components/Username/Username.styles";
+} from "@/features/auth/components/Username/Username.styles";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import {
   Box,
@@ -23,8 +23,8 @@ import {
 import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState, type ChangeEvent } from "react";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import { useSnackbar } from "@/components/Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 
 interface IUsername {
   existingUsername?: string;

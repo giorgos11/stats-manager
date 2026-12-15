@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getColumnValue } from "@/domain/standings/getColumnValue";
+import { getColumnValue } from "@/features/standings/domain/getColumnValue";
 
 describe("getColumnValue", () => {
   it("returns 0 when participantStats is undefined", () => {

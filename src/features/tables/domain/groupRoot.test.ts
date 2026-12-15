@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getGroupRootId } from "@/domain/tables/groupRoot";
+import { getGroupRootId } from "@/features/tables/domain/groupRoot";
 
 describe("getGroupRootId", () => {
   it("returns groupedWith when set", () => {

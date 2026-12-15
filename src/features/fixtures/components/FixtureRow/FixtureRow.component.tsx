@@ -5,7 +5,7 @@ import {
   fixtureRowInputBase,
   fixtureRowTeamBox,
   fixtureRowTeamName,
-} from "@/app/components/FixtureRow/FixtureRow.styles";
+} from "@/features/fixtures/components/FixtureRow/FixtureRow.styles";
 import { Box, TextField, Tooltip, Typography } from "@mui/material";
 import { Fixtures, Participant } from "@prisma/client";
 

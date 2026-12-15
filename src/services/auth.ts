@@ -1,4 +1,4 @@
-import { prisma } from "@/utils/db";
+import { prisma } from "@/services/db";
 import { auth } from "@clerk/nextjs/server";
 import { cacheTag, updateTag } from "next/cache";
 

@@ -1,10 +1,10 @@
 "use client";
 
-import { gridContainer } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.styles";
+import { gridContainer } from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.styles";
 import {
   TLeagueTableColumn,
   TLeagueTableRow,
-} from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
+} from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.types";
 import { Box } from "@mui/material";
 import {
   MaterialReactTable,

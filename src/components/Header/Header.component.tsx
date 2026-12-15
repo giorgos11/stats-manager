@@ -7,9 +7,9 @@ import {
   navLink,
   navLinks,
   toolbar,
-} from "@/app/components/Header/Header.styles";
+} from "@/components/Header/Header.styles";
 import logo from "@/app/favicon.ico";
-import { getUserByClerkID } from "@/utils/auth";
+import { getUserByClerkID } from "@/services/auth";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import { AppBar, Box, Button, Chip, Toolbar, Typography } from "@mui/material";
@@ -18,12 +18,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 const CustomUserButton = dynamic(() =>
-  import("../CustomUserButton/CustomUserButton.component.client").then(
+  import("@/features/auth/components/CustomUserButton/CustomUserButton.component.client").then(
     (mod) => mod.CustomUserButton,
   ),
 );
 const LanguageSwitcher = dynamic(() =>
-  import("../LanguageSwitcher/LanguageSwitcher.component.client").then(
+  import("@/components/LanguageSwitcher/LanguageSwitcher.component.client").then(
     (mod) => mod.LanguageSwitcher,
   ),
 );

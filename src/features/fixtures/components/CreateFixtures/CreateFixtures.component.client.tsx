@@ -3,9 +3,9 @@
 import {
   modeSelector,
   root,
-} from "@/app/components/CreateFixtures/CreateFixtures.styles";
-import { CreateFixturesAuto } from "@/app/components/CreateFixturesAuto/CreateFixturesAuto.component.client";
-import { CreateFixturesManual } from "@/app/components/CreateFixturesManual/CreateFixturesManual.component.client";
+} from "@/features/fixtures/components/CreateFixtures/CreateFixtures.styles";
+import { CreateFixturesAuto } from "@/features/fixtures/components/CreateFixturesAuto/CreateFixturesAuto.component.client";
+import { CreateFixturesManual } from "@/features/fixtures/components/CreateFixturesManual/CreateFixturesManual.component.client";
 import { IRootDictionary } from "@/types/dictionary";
 import { TFixture } from "@/types/fixtues";
 import { Box, Chip } from "@mui/material";

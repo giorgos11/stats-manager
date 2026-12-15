@@ -4,4 +4,5 @@ export const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
   subsets: ["latin", "greek"],
   display: "swap",
+  variable: "--font-roboto",
 });

@@ -1,16 +1,16 @@
 "use client";
 
-import { addFixture } from "@/app/actions/fixtures";
+import { addFixture } from "@/features/fixtures/actions/fixtures";
 import {
   formControl,
   menuItem,
-} from "@/app/components/CreateFixturesManual/CreateFixturesManual.styles";
+} from "@/features/fixtures/components/CreateFixturesManual/CreateFixturesManual.styles";
 import {
   formatActionFailureSnackbar,
   isActionFailureMessage,
-} from "@/app/components/Snackbars/actionFailureMessage";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
+} from "@/components/Snackbars/actionFailureMessage";
+import { useSnackbar } from "@/components/Snackbars/useSnackbar.hook.client";
+import { SubmitButton } from "@/components/SubmitButton/SubmitButton.component.client";
 import { IRootDictionary } from "@/types/dictionary";
 import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { Participant } from "@prisma/client";

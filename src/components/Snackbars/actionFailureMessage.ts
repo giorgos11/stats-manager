@@ -1,4 +1,4 @@
-import { getActionErrorId, isActionFailureMessage } from "@/utils/actionErrors";
+import { getActionErrorId, isActionFailureMessage } from "@/lib/actionErrors";
 
 export const formatActionFailureSnackbar = (
   message: string | null,

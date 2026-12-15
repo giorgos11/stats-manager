@@ -1,4 +1,4 @@
-import { pulseDot } from "@/app/components/HomePage/home.shared.styles";
+import { pulseDot } from "@/features/marketing/components/HomePage/home.shared.styles";
 import {
   metricCard,
   metricLabel,
@@ -10,9 +10,9 @@ import {
   previewDots,
   previewShell,
   previewSplit,
-} from "@/app/components/HomePage/HomePreview/HomePreview.styles";
-import { HomePreviewFixtures } from "@/app/components/HomePage/HomePreviewFixtures/HomePreviewFixtures.component";
-import { HomePreviewStandings } from "@/app/components/HomePage/HomePreviewStandings/HomePreviewStandings.component";
+} from "@/features/marketing/components/HomePage/HomePreview/HomePreview.styles";
+import { HomePreviewFixtures } from "@/features/marketing/components/HomePage/HomePreviewFixtures/HomePreviewFixtures.component";
+import { HomePreviewStandings } from "@/features/marketing/components/HomePage/HomePreviewStandings/HomePreviewStandings.component";
 import { IHome, IRootDictionary } from "@/types/dictionary";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import { Box, Chip, Typography } from "@mui/material";

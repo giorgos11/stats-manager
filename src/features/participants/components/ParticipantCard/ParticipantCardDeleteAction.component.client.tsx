@@ -1,6 +1,6 @@
 "use client";
 
-import { deleteButton } from "@/app/components/ParticipantCard/ParticipantCardDeleteAction.styles";
+import { deleteButton } from "@/features/participants/components/ParticipantCard/ParticipantCardDeleteAction.styles";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { IconButton } from "@mui/material";
 

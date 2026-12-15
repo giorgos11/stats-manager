@@ -3,9 +3,9 @@ import {
   container,
   content,
   titleText,
-} from "@/app/components/EmptyTable/EmptyTable.styles";
+} from "@/features/standings/components/EmptyTable/EmptyTable.styles";
 import { Box, Button, Tooltip, Typography } from "@mui/material";
-import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
+import { ErrorHandler } from "@/components/ErrorHandler/ErrorHandler.component";
 
 interface IEmptyTable {
   title: string;

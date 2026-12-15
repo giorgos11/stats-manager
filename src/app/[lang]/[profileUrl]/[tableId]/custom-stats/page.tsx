@@ -4,11 +4,11 @@ import {
   title,
 } from "@/app/[lang]/[profileUrl]/[tableId]/custom-stats/customStats.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { AddCustomStats } from "@/app/components/AddCustomStats/AddCustomStats.component.client";
-import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
-import { getUserByClerkID } from "@/utils/auth";
-import { getTableById } from "@/utils/tables";
+import { AddCustomStats } from "@/features/standings/components/AddCustomStats/AddCustomStats.component.client";
+import { ErrorHandler } from "@/components/ErrorHandler/ErrorHandler.component";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { getUserByClerkID } from "@/services/auth";
+import { getTableById } from "@/lib/tables";
 import { Box, Button, Typography } from "@mui/material";
 
 interface ICustomStats {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useAddParticipants } from "@/app/components/AddParticipants/AddParticipants.hook.client";
+import { useAddParticipants } from "@/features/participants/components/AddParticipants/AddParticipants.hook.client";
 import {
   addParticipantsAddButton,
   addParticipantsFormControl,
@@ -10,11 +10,11 @@ import {
   addParticipantsRosterCount,
   addParticipantsRosterHeaderStack,
   addParticipantsRosterTitle,
-} from "@/app/components/AddParticipants/AddParticipants.styles";
-import { ParticipantCard } from "@/app/components/ParticipantCard/ParticipantCard.component";
-import { ParticipantCardDeleteAction } from "@/app/components/ParticipantCard/ParticipantCardDeleteAction.component.client";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+} from "@/features/participants/components/AddParticipants/AddParticipants.styles";
+import { ParticipantCard } from "@/features/participants/components/ParticipantCard/ParticipantCard.component";
+import { ParticipantCardDeleteAction } from "@/features/participants/components/ParticipantCard/ParticipantCardDeleteAction.component.client";
+import { SubmitButton } from "@/components/SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 import AddIcon from "@mui/icons-material/Add";
 import {
   Box,

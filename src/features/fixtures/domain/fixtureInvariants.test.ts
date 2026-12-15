@@ -3,7 +3,7 @@ import {
   canAutoGenerateFixtures,
   isValidFixturePairing,
   isValidRoundRobinRounds,
-} from "@/domain/fixtures/fixtureInvariants";
+} from "@/features/fixtures/domain/fixtureInvariants";
 
 describe("isValidFixturePairing", () => {
   it("requires two distinct team ids", () => {

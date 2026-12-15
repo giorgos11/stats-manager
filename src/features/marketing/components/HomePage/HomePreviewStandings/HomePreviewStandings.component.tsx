@@ -2,14 +2,14 @@ import {
   standingsPanel,
   standingsPanelHeader,
   standingsTableWrap,
-} from "@/app/components/HomePage/HomePreviewStandings/HomePreviewStandings.styles";
+} from "@/features/marketing/components/HomePage/HomePreviewStandings/HomePreviewStandings.styles";
 import {
   mockStandingsColumns,
   mockStandingsRows,
-} from "@/app/components/HomePage/HomePreviewStandings/mockStandings.data";
-import { panelHeader } from "@/app/components/HomePage/home.shared.styles";
-import { container as tableContainer } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTable.styles";
-import { PrefixedLeagueTableDataGrid } from "@/app/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.component.client";
+} from "@/features/marketing/components/HomePage/HomePreviewStandings/mockStandings.data";
+import { panelHeader } from "@/features/marketing/components/HomePage/home.shared.styles";
+import { container as tableContainer } from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTable.styles";
+import { PrefixedLeagueTableDataGrid } from "@/features/standings/components/PrefixedLeagueTable/PrefixedLeagueTableDataGrid.component.client";
 import { IFootball, IHomePreview } from "@/types/dictionary";
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import { Box, Typography } from "@mui/material";

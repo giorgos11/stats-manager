@@ -1,6 +1,6 @@
-import { ActionErrorCode, raiseActionError } from "@/utils/actionErrors";
-import { getUserByClerkID } from "@/utils/auth";
-import { getTableById } from "@/utils/tables";
+import { ActionErrorCode, raiseActionError } from "@/lib/actionErrors";
+import { getUserByClerkID } from "@/services/auth";
+import { getTableById } from "@/lib/tables";
 import { Tables, User } from "@prisma/client";
 
 export async function assertTableOwner(tableId: string): Promise<{

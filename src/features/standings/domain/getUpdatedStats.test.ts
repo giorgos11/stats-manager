@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getUpdatedStats } from "@/domain/standings/getUpdatedStats";
+import { getUpdatedStats } from "@/features/standings/domain/getUpdatedStats";
 import { TStat } from "@/types/stats";
 
 const toMap = (stats: TStat[]) =>

@@ -1,4 +1,4 @@
-import { getUserByClerkID } from "@/utils/auth";
+import { getUserByClerkID } from "@/services/auth";
 import { ReactNode } from "react";
 
 interface ISignInWrapper {

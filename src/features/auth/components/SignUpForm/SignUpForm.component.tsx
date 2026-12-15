@@ -1,5 +1,5 @@
-import { container } from "@/app/components/SignUpForm/SignUpForm.styles";
-import { SuspenseWithLoader } from "@/app/components/SuspenseWithLoader/SuspenseWithLoader.component";
+import { container } from "@/features/auth/components/SignUpForm/SignUpForm.styles";
+import { SuspenseWithLoader } from "@/components/SuspenseWithLoader/SuspenseWithLoader.component";
 import { SignUp } from "@clerk/nextjs";
 import { Box } from "@mui/material";
 

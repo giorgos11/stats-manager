@@ -1,15 +1,15 @@
 "use client";
 
-import { addResults } from "@/app/actions/fixtures";
-import { addResultsFormControl } from "@/app/components/AddResults/AddResults.styles";
-import { FixtureRow } from "@/app/components/FixtureRow/FixtureRow.component";
+import { addResults } from "@/features/fixtures/actions/fixtures";
+import { addResultsFormControl } from "@/features/fixtures/components/AddResults/AddResults.styles";
+import { FixtureRow } from "@/features/fixtures/components/FixtureRow/FixtureRow.component";
 import {
   formatActionFailureSnackbar,
   isActionFailureMessage,
-} from "@/app/components/Snackbars/actionFailureMessage";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { SubmitButton } from "@/app/components/SubmitButton/SubmitButton.component.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+} from "@/components/Snackbars/actionFailureMessage";
+import { useSnackbar } from "@/components/Snackbars/useSnackbar.hook.client";
+import { SubmitButton } from "@/components/SubmitButton/SubmitButton.component.client";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 import { FormControl } from "@mui/material";
 import { Fixtures, Participant } from "@prisma/client";
 import Form from "next/form";

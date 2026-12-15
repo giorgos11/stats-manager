@@ -1,8 +1,8 @@
 "use client";
 
-import { icon } from "@/app/components/CustomUserButton/CustomUserButton.styles";
+import { icon } from "@/features/auth/components/CustomUserButton/CustomUserButton.styles";
 import { TLocale } from "@/app/[lang]/dictionaries";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 import { UserButton } from "@clerk/nextjs";
 import FingerprintIcon from "@mui/icons-material/Fingerprint";
 import Person2Icon from "@mui/icons-material/Person2";

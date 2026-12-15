@@ -1,9 +1,9 @@
 "use server";
 
-import { ActionErrorCode } from "@/utils/actionErrors";
-import { revalidateUserById } from "@/utils/auth";
-import { prisma } from "@/utils/db";
-import { logger } from "@/utils/logger";
+import { ActionErrorCode } from "@/lib/actionErrors";
+import { revalidateUserById } from "@/services/auth";
+import { prisma } from "@/services/db";
+import { logger } from "@/lib/logger";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 

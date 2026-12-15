@@ -1,4 +1,4 @@
-import { TRoundRobinRounds } from "@/domain/fixtures/generateRoundRobinFixtures";
+import { TRoundRobinRounds } from "@/features/fixtures/domain/generateRoundRobinFixtures";
 
 export const isValidFixturePairing = ({
   homeTeamId,

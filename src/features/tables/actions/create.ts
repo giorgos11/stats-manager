@@ -4,21 +4,21 @@ import { supportedTypes } from "@/constants/tableTypes";
 import {
   isDuplicateTableIdentity,
   ownsGroupedTable,
-} from "@/domain/tables/tableIdentity";
+} from "@/features/tables/domain/tableIdentity";
 import { TTableType } from "@/types/tableType";
 import {
   ActionErrorCode,
   ActionError,
   raiseActionError,
-} from "@/utils/actionErrors";
-import { getUserByClerkID } from "@/utils/auth";
-import { prisma } from "@/utils/db";
+} from "@/lib/actionErrors";
+import { getUserByClerkID } from "@/services/auth";
+import { prisma } from "@/services/db";
 import {
   getUserTables,
   revalidateProfileTables,
   revalidateTableAndGroupedTablesById,
   revalidateUserTablesById,
-} from "@/utils/tables";
+} from "@/lib/tables";
 import { Prisma } from "@prisma/client";
 import { redirect, RedirectType } from "next/navigation";
 

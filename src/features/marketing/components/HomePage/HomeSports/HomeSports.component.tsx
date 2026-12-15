@@ -1,10 +1,10 @@
-import { HomeSectionHeader } from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
-import { HomeSportCard } from "@/app/components/HomePage/HomeSportCard/HomeSportCard.component";
-import { sportsGrid } from "@/app/components/HomePage/HomeSports/HomeSports.styles";
+import { HomeSectionHeader } from "@/features/marketing/components/HomePage/HomeSectionHeader/HomeSectionHeader.component";
+import { HomeSportCard } from "@/features/marketing/components/HomePage/HomeSportCard/HomeSportCard.component";
+import { sportsGrid } from "@/features/marketing/components/HomePage/HomeSports/HomeSports.styles";
 import {
   section,
   sectionInner,
-} from "@/app/components/HomePage/home.shared.styles";
+} from "@/features/marketing/components/HomePage/home.shared.styles";
 import { prefixedOptions } from "@/constants/tableTypes";
 import { IHome, ISupportedTypes } from "@/types/dictionary";
 import { TTableType } from "@/types/tableType";

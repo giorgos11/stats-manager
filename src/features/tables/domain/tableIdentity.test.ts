@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isDuplicateTableIdentity,
   ownsGroupedTable,
-} from "@/domain/tables/tableIdentity";
+} from "@/features/tables/domain/tableIdentity";
 
 describe("isDuplicateTableIdentity", () => {
   const existing = [{ type: "football", name: "League A", season: "2024" }];

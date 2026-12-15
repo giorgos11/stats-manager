@@ -1,6 +1,6 @@
 "use client";
 
-import { addCustomStats } from "@/app/actions/addCustomStats";
+import { addCustomStats } from "@/features/standings/actions/addCustomStats";
 import {
   deleteButton,
   formControl,
@@ -8,7 +8,7 @@ import {
   root,
   statFormControl,
   textField,
-} from "@/app/components/AddCustomStats/AddCustomStats.styles";
+} from "@/features/standings/components/AddCustomStats/AddCustomStats.styles";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import {
@@ -27,9 +27,9 @@ import { useActionState, useEffect, useState } from "react";
 import {
   formatActionFailureSnackbar,
   isActionFailureMessage,
-} from "@/app/components/Snackbars/actionFailureMessage";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+} from "@/components/Snackbars/actionFailureMessage";
+import { useSnackbar } from "@/components/Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 
 interface IAddCustomStats {
   tableId: string;

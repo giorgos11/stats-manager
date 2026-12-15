@@ -5,8 +5,8 @@ import {
   footerGrid,
   footerHeading,
   footerLink,
-} from "@/app/components/HomePage/HomeFooter/HomeFooter.styles";
-import { SignInWrapper } from "@/app/components/SignInWrapper/SignInWrapper.component";
+} from "@/features/marketing/components/HomePage/HomeFooter/HomeFooter.styles";
+import { SignInWrapper } from "@/features/auth/components/SignInWrapper/SignInWrapper.component";
 import { IRootDictionary } from "@/types/dictionary";
 import QueryStatsIcon from "@mui/icons-material/QueryStats";
 import { Box, Typography } from "@mui/material";

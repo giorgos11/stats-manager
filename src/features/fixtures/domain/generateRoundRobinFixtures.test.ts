@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateRoundRobinFixtures } from "@/domain/fixtures/generateRoundRobinFixtures";
+import { generateRoundRobinFixtures } from "@/features/fixtures/domain/generateRoundRobinFixtures";
 
 const participants = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }];
 

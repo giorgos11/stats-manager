@@ -5,7 +5,7 @@ import {
   content,
   nameText,
   subtitleText,
-} from "@/app/components/ParticipantCard/ParticipantCard.styles";
+} from "@/features/participants/components/ParticipantCard/ParticipantCard.styles";
 import { Avatar, Box, Paper, Typography } from "@mui/material";
 import type { ReactNode } from "react";
 

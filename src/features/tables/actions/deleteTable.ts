@@ -1,23 +1,23 @@
 "use server";
 
-import { getGroupRootId } from "@/domain/tables/groupRoot";
+import { getGroupRootId } from "@/features/tables/domain/groupRoot";
 import {
   ActionErrorCode,
   ActionError,
   raiseActionError,
-} from "@/utils/actionErrors";
-import { assertTableOwner } from "@/utils/authz";
-import { prisma } from "@/utils/db";
-import { revalidateFixturesByTableId } from "@/utils/fixtures";
-import { revalidateParticipantsByTableId } from "@/utils/participants";
-import { revalidateStatsByTableId } from "@/utils/stats";
+} from "@/lib/actionErrors";
+import { assertTableOwner } from "@/lib/authz";
+import { prisma } from "@/services/db";
+import { revalidateFixturesByTableId } from "@/lib/fixtures";
+import { revalidateParticipantsByTableId } from "@/lib/participants";
+import { revalidateStatsByTableId } from "@/lib/stats";
 import {
   revalidateGroupedTablesById,
   revalidateProfileTables,
   revalidateTableAndGroupedTablesById,
   revalidateTableById,
   revalidateUserTablesById,
-} from "@/utils/tables";
+} from "@/lib/tables";
 
 export async function deleteTable(tableId: string) {
   try {

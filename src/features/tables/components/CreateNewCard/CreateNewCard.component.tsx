@@ -4,14 +4,14 @@ import {
   card,
   cardContent,
   typeRow,
-} from "@/app/components/CreateNewCard/CreateNewCard.styles";
+} from "@/features/tables/components/CreateNewCard/CreateNewCard.styles";
 import { TTableType } from "@/types/tableType";
 
 import { IRootDictionary } from "@/types/dictionary";
 import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import { Box, Card, Typography } from "@mui/material";
 import Link from "next/link";
-import { TableTypeIcon } from "@/app/components/TableTypeIcon/TableTypeIcon.component";
+import { TableTypeIcon } from "@/features/tables/components/TableTypeIcon/TableTypeIcon.component";
 
 interface ICreateNewCard {
   tableType: TTableType;

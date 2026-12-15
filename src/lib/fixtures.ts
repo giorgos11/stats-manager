@@ -1,7 +1,7 @@
 import { cacheTag, updateTag } from "next/cache";
 
 import { TFixture } from "@/types/fixtues";
-import { prisma } from "@/utils/db";
+import { prisma } from "@/services/db";
 
 type TFixturesByTableId = {
   tableId: string;

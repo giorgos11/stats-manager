@@ -1,17 +1,17 @@
 "use server";
 
-import { buildInitialStatsForType } from "@/domain/participants/initialStats";
-import { collectUniqueParticipantNames } from "@/domain/participants/participantNames";
+import { buildInitialStatsForType } from "@/features/participants/domain/initialStats";
+import { collectUniqueParticipantNames } from "@/features/participants/domain/participantNames";
 import { TStats } from "@/types/stats";
 import { TTableType } from "@/types/tableType";
-import { toActionFailure } from "@/utils/actionErrors";
-import { assertTableOwner } from "@/utils/authz";
-import { prisma } from "@/utils/db";
+import { toActionFailure } from "@/lib/actionErrors";
+import { assertTableOwner } from "@/lib/authz";
+import { prisma } from "@/services/db";
 import {
   getParticipantsByTableId,
   revalidateParticipantsByTableId,
-} from "@/utils/participants";
-import { getStatsByTableId, revalidateStatsByTableId } from "@/utils/stats";
+} from "@/lib/participants";
+import { getStatsByTableId, revalidateStatsByTableId } from "@/lib/stats";
 
 import { Participant } from "@prisma/client";
 import { redirect } from "next/navigation";

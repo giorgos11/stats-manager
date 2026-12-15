@@ -2,10 +2,10 @@ import {
   container,
   errorMessage,
   title,
-} from "@/app/components/DefaultError/DefaultError.styles";
+} from "@/components/DefaultError/DefaultError.styles";
 import { mappedErrors } from "@/constants/errors";
 import { Box, Button, Typography } from "@mui/material";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 
 interface IDefaultError {
   onClick: () => void;

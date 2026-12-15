@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildInitialStatsForType } from "@/domain/participants/initialStats";
+import { buildInitialStatsForType } from "@/features/participants/domain/initialStats";
 
 describe("buildInitialStatsForType", () => {
   it("zeros existing custom column names", () => {

@@ -5,12 +5,12 @@ import {
   viewTitle,
 } from "@/app/[lang]/[profileUrl]/[tableId]/results/results.page.styles";
 import { getDictionary, TLocale } from "@/app/[lang]/dictionaries";
-import { AddResults } from "@/app/components/AddResults/AddResults.component";
-import { ErrorHandler } from "@/app/components/ErrorHandler/ErrorHandler.component";
-import { ViewResults } from "@/app/components/ViewResults/ViewResults.component";
-import { getFixturesByTableId } from "@/utils/fixtures";
-import { getParticipantsByTableId } from "@/utils/participants";
-import { getIsAdmin } from "@/utils/users";
+import { AddResults } from "@/features/fixtures/components/AddResults/AddResults.component";
+import { ErrorHandler } from "@/components/ErrorHandler/ErrorHandler.component";
+import { ViewResults } from "@/features/fixtures/components/ViewResults/ViewResults.component";
+import { getFixturesByTableId } from "@/lib/fixtures";
+import { getParticipantsByTableId } from "@/lib/participants";
+import { getIsAdmin } from "@/lib/users";
 import { Box, Button, Typography } from "@mui/material";
 import { Fixtures } from "@prisma/client";
 

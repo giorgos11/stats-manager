@@ -9,11 +9,11 @@ import {
   optionIcon,
   optionTitle,
   selectedBadge,
-} from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.styles";
+} from "@/features/fixtures/components/TournamentFormatOptions/TournamentFormatOptions.styles";
 import {
   getOptions,
   type TTournamentFormat,
-} from "@/app/components/TournamentFormatOptions/TournamentFormatOptions.options";
+} from "@/features/fixtures/components/TournamentFormatOptions/TournamentFormatOptions.options";
 import { IRootDictionary } from "@/types/dictionary";
 import CheckIcon from "@mui/icons-material/Check";
 import { Box, Typography } from "@mui/material";

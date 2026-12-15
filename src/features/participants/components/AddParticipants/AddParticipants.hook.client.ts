@@ -1,12 +1,12 @@
 "use client";
 
-import { addParticipants } from "@/app/actions/participants";
+import { addParticipants } from "@/features/participants/actions/participants";
 import {
   formatActionFailureSnackbar,
   isActionFailureMessage,
-} from "@/app/components/Snackbars/actionFailureMessage";
-import { useSnackbar } from "@/app/components/Snackbars/useSnackbar.hook.client";
-import { useTranslation } from "@/app/components/TranslationProvider/TranslationProvider.context";
+} from "@/components/Snackbars/actionFailureMessage";
+import { useSnackbar } from "@/components/Snackbars/useSnackbar.hook.client";
+import { useTranslation } from "@/components/TranslationProvider/TranslationProvider.context";
 import {
   useActionState,
   useCallback,

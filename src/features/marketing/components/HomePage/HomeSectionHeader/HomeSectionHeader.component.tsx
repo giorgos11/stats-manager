@@ -3,7 +3,7 @@ import {
   sectionHeader,
   sectionSubtitle,
   sectionTitle,
-} from "@/app/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
+} from "@/features/marketing/components/HomePage/HomeSectionHeader/HomeSectionHeader.styles";
 import { Box, Typography } from "@mui/material";
 
 interface IHomeSectionHeader {
